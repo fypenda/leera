@@ -26,7 +26,7 @@ import 'learner_choices.dart';
 
 /// The welcome, once, before the first topic.
 ///
-/// A dark splash, then what Leera is; the level the person thinks they
+/// A turquoise splash where Leera's drop swims in, then what Leera is; the level the person thinks they
 /// have, why they learn, their first language, the themes they like and
 /// the week they will keep; free or Plus; and Day 1, which rolls the first
 /// topic. Leera's drop travels from screen to screen.
@@ -54,6 +54,11 @@ const _rhythmStep = 6;
 const _plusStep = 7;
 const _dayOne = 8;
 
+/// The icon's turquoise, lighter at the surface, deeper below.
+const _water = Color(0xFF76C6D1);
+const _waterLight = Color(0xFF8DD3DC);
+const _waterDeep = Color(0xFF63B6C2);
+
 /// The steps with a question, shown as segments at the top.
 const _firstQuestion = _levelStep;
 const _lastQuestion = _plusStep;
@@ -62,7 +67,7 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
   static const double _maxWidth = 560;
 
   /// How long the splash stays before moving on by itself.
-  static const _splashTime = Duration(milliseconds: 2200);
+  static const _splashTime = Duration(milliseconds: 3200);
 
   var _step = _splash;
   String? _level;
@@ -138,7 +143,8 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final dark = _step == _splash || _step == _dayOne;
+    // The splash and Day 1 are in the icon's turquoise, as in water.
+    final water = _step == _splash || _step == _dayOne;
     final motion = motionOn(context);
     final isPlus = switch (ref.watch(quotaProvider).value?.plan) {
       Plan.plus || Plan.dev => true,
@@ -151,7 +157,7 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
         if (!didPop) _back();
       },
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+        value: SystemUiOverlayStyle.dark,
         child: Scaffold(
           backgroundColor: AppColors.background,
           body: LayoutBuilder(
@@ -162,24 +168,20 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
 
               return Stack(
                 children: [
-                  // A dark ground for the splash and Day 1.
+                  // The water, for the splash and Day 1.
                   Positioned.fill(
                     child: IgnorePointer(
                       child: AnimatedOpacity(
                         duration: motion
                             ? const Duration(milliseconds: 600)
                             : Duration.zero,
-                        opacity: dark ? 1 : 0,
+                        opacity: water ? 1 : 0,
                         child: const DecoratedBox(
                           decoration: BoxDecoration(
                             gradient: RadialGradient(
                               center: Alignment(0, -0.24),
                               radius: 1.1,
-                              colors: [
-                                Color(0xFF3A5961),
-                                AppColors.ink,
-                                Color(0xFF1A252B),
-                              ],
+                              colors: [_waterLight, _water, _waterDeep],
                               stops: [0, 0.55, 1],
                             ),
                           ),
@@ -231,8 +233,8 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
                             nods: _nods,
                             // It pops in on the splash, with its sparks.
                             entrance: true,
-                            sparks: dark || _step == _hello,
-                            sparkColor: dark || _step == _hello
+                            sparks: water || _step == _hello,
+                            sparkColor: water || _step == _hello
                                 ? AppColors.background
                                 : AppColors.highlight,
                           ),
@@ -265,7 +267,7 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
         size: 150,
         visible: true,
       ),
-      // In the middle of the dark circle.
+      // In the middle of the turquoise circle.
       _hello => (
         left: centered(140),
         top: safeTop + _Hello.circleTop + 130 - 64,
@@ -555,7 +557,7 @@ class _Question extends StatelessWidget {
   );
 }
 
-/// The dark splash: the name, the promise. It moves on by itself, or with
+/// The splash, in turquoise: the name, the promise. It moves on by itself, or with
 /// a tap.
 class _Splash extends StatelessWidget {
   const _Splash({required this.textTop, required this.onTap});
@@ -574,7 +576,7 @@ class _Splash extends StatelessWidget {
       children: [
         SizedBox(height: textTop),
         const RiseIn(
-          delay: Duration(milliseconds: 500),
+          delay: Duration(milliseconds: 1800),
           child: Text(
             'leera',
             style: TextStyle(
@@ -582,26 +584,26 @@ class _Splash extends StatelessWidget {
               fontSize: 52,
               fontWeight: FontWeight.w800,
               letterSpacing: -1.5,
-              color: AppColors.background,
+              color: AppColors.ink,
             ),
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
         const RiseIn(
-          delay: Duration(milliseconds: 750),
+          delay: Duration(milliseconds: 2050),
           child: Text(
             'FLUENCY THROUGH REAL TOPICS',
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w800,
               letterSpacing: 3,
-              color: Color(0xFFBFE9EF),
+              color: Color(0xBF24323A),
             ),
           ),
         ),
         const Spacer(),
         const RiseIn(
-          delay: Duration(milliseconds: 1100),
+          delay: Duration(milliseconds: 2400),
           child: Padding(
             padding: EdgeInsets.only(bottom: AppSpacing.xxl),
             child: Text(
@@ -609,7 +611,7 @@ class _Splash extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF8FA3AB),
+                color: Color(0x9924323A),
               ),
             ),
           ),
@@ -620,7 +622,7 @@ class _Splash extends StatelessWidget {
   );
 }
 
-/// What Leera is: a dark circle holding the drop, a few things floating
+/// What Leera is: a turquoise circle holding the drop, a few things floating
 /// round it, and the promise.
 class _Hello extends StatelessWidget {
   const _Hello({required this.onStart});
@@ -664,7 +666,7 @@ class _Hello extends StatelessWidget {
                         shape: BoxShape.circle,
                         gradient: RadialGradient(
                           center: Alignment(0, -0.2),
-                          colors: [Color(0xFF3A5961), AppColors.ink],
+                          colors: [_waterLight, _water],
                           stops: [0, 0.72],
                         ),
                       ),
@@ -1146,7 +1148,7 @@ class _FreeOrPlus extends StatelessWidget {
   );
 }
 
-/// Day 1, on the dark ground: the week that starts today, what is known of
+/// Day 1, in turquoise: the week that starts today, what is known of
 /// the person, and the first topic to roll.
 class _DayOne extends ConsumerWidget {
   const _DayOne({
@@ -1168,7 +1170,7 @@ class _DayOne extends ConsumerWidget {
   static const _chip = TextStyle(
     fontSize: 13,
     fontWeight: FontWeight.w800,
-    color: AppColors.background,
+    color: AppColors.ink,
   );
 
   @override
@@ -1210,7 +1212,7 @@ class _DayOne extends ConsumerWidget {
               child: Container(
                 padding: const EdgeInsets.fromLTRB(7, 7, 14, 7),
                 decoration: BoxDecoration(
-                  color: AppColors.highlight,
+                  color: AppColors.background,
                   borderRadius: BorderRadius.circular(22),
                   boxShadow: const [
                     BoxShadow(
@@ -1268,7 +1270,7 @@ class _DayOne extends ConsumerWidget {
                         fontWeight: FontWeight.w800,
                         height: 1,
                         letterSpacing: -2,
-                        color: AppColors.highlight,
+                        color: AppColors.ink,
                       ),
                     ),
                   ),
@@ -1277,7 +1279,7 @@ class _DayOne extends ConsumerWidget {
                     delay: Duration(milliseconds: 800),
                     child: Text(
                       'Your first topic is waiting.',
-                      style: TextStyle(fontSize: 16, color: Color(0xFFD5DCE0)),
+                      style: TextStyle(fontSize: 16, color: Color(0xCC24323A)),
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xl),
@@ -1293,8 +1295,8 @@ class _DayOne extends ConsumerWidget {
                           vertical: 14,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0x0FFFFFFF),
-                          border: Border.all(color: const Color(0x14FFFFFF)),
+                          color: const Color(0x33FFFFFF),
+                          border: Border.all(color: const Color(0x40FFFFFF)),
                           borderRadius: BorderRadius.circular(22),
                         ),
                         child: Row(
@@ -1308,21 +1310,21 @@ class _DayOne extends ConsumerWidget {
                                     style: const TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w800,
-                                      color: Color(0xFF8FA3AB),
+                                      color: Color(0xB324323A),
                                     ),
                                   ),
                                   const SizedBox(height: AppSpacing.sm),
                                   if (day == today)
                                     const _Pulse(
                                       child: _WeekDot(
-                                        color: AppColors.highlight,
+                                        color: AppColors.background,
                                       ),
                                     )
                                   else
                                     _WeekDot(
                                       border: plan.days.contains(day)
-                                          ? const Color(0x59FFFFFF)
-                                          : const Color(0x1FFFFFFF),
+                                          ? const Color(0x8C24323A)
+                                          : const Color(0x2E24323A),
                                     ),
                                 ],
                               ),
@@ -1352,7 +1354,7 @@ class _DayOne extends ConsumerWidget {
                               vertical: 7,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0x14FFFFFF),
+                              color: const Color(0x4DFFFFFF),
                               borderRadius: BorderRadius.circular(14),
                             ),
                             child: Text(text, style: _chip),
@@ -1468,7 +1470,7 @@ class _PulseState extends State<_Pulse> with SingleTickerProviderStateMixin {
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
-              color: AppColors.highlight.withValues(alpha: 0.6 * (1 - t)),
+              color: AppColors.background.withValues(alpha: 0.7 * (1 - t)),
               spreadRadius: 12 * t,
             ),
           ],
@@ -1496,7 +1498,7 @@ class _LetterBurstState extends State<_LetterBurst>
 
   static const _bits = ['A', 'b', '?', '!', 'C1', 'ok', '“', 'hi', 'B2', '…'];
   static const _colors = [
-    AppColors.highlight,
+    AppColors.ink,
     AppColors.accent,
     AppColors.background,
   ];

@@ -50,7 +50,8 @@ class LeeraDrop extends StatefulWidget {
   /// Teal on cream, cream on a dark or teal ground.
   final Color sparkColor;
 
-  /// Pops in when it first appears, flashes its sparks, then hops.
+  /// Swims in when it first appears, from the bottom left, in waves and
+  /// leaving little bubbles; then flashes its sparks and hops.
   final bool entrance;
 
   final String? semanticLabel;
@@ -79,7 +80,7 @@ class _LeeraDropState extends State<LeeraDrop> with TickerProviderStateMixin {
   );
   late final _enter = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1600),
+    duration: const Duration(milliseconds: 2400),
     value: 1,
   );
   var _entered = false;
@@ -121,6 +122,25 @@ class _LeeraDropState extends State<LeeraDrop> with TickerProviderStateMixin {
   static double _part(double t, double start, double end) =>
       ((t - start) / (end - start)).clamp(0.0, 1.0);
 
+  /// Where the swim is at [t], from 0 to 1: an offset in widths from where
+  /// it ends, and a turn. It comes in waves from the bottom left.
+  static (double, double, double) _swimAt(double t) {
+    const stops = [0.0, 0.22, 0.46, 0.7, 0.88, 1.0];
+    const xs = [-2.4, -1.7, -0.95, -0.36, -0.06, 0.0];
+    const ys = [1.4, 0.55, 0.9, 0.18, 0.07, 0.0];
+    const turns = [25.0, -12.0, 16.0, -9.0, 4.0, 0.0];
+    if (t >= 1) return (0, 0, 0);
+    var i = 0;
+    while (i < stops.length - 2 && t > stops[i + 1]) {
+      i++;
+    }
+    final k = Curves.easeInOut.transform(
+      ((t - stops[i]) / (stops[i + 1] - stops[i])).clamp(0.0, 1.0),
+    );
+    double lerp(List<double> v) => v[i] + (v[i + 1] - v[i]) * k;
+    return (lerp(xs), lerp(ys), lerp(turns) * math.pi / 180);
+  }
+
   /// The nod: a tilt left, a smaller one right, back; a little bigger.
   static (double, double) _tilt(double t) {
     if (t <= 0 || t >= 1) return (0, 1);
@@ -157,13 +177,18 @@ class _LeeraDropState extends State<LeeraDrop> with TickerProviderStateMixin {
               ? 1 - 0.9 * (b - 0.92) / 0.03
               : 0.1 + 0.9 * (b - 0.95) / 0.05;
 
-          // The entrance: a pop, the sparks, a hop.
+          // The entrance: a swim, the sparks, a hop.
           final e = _enter.value;
-          final pop = e >= 1
-              ? 1.0
-              : Curves.easeOutBack.transform(_part(e, 0, 0.3)) * 0.8 + 0.2;
-          final flash = Curves.easeOutBack.transform(_part(e, 0.35, 0.55));
-          final hop = math.sin(_part(e, 0.65, 1) * math.pi);
+          final swimming = _part(e, 0, 0.7);
+          final (swimX, swimY, swimTurn) = _swimAt(
+            Curves.easeOutCubic.transform(swimming),
+          );
+          // A stroke: squashed and stretched, four times on the way.
+          final paddle = swimming < 1
+              ? 0.08 * math.sin(swimming * math.pi * 8)
+              : 0.0;
+          final flash = Curves.easeOutBack.transform(_part(e, 0.72, 0.84));
+          final hop = math.sin(_part(e, 0.85, 1) * math.pi);
 
           // Floating, bobbing, or neither.
           final dy = switch (mood) {
@@ -197,14 +222,19 @@ class _LeeraDropState extends State<LeeraDrop> with TickerProviderStateMixin {
 
           final (angle, scale) = _tilt(_nod.value);
           final h = widget.size * LeeraDrop.ratio;
-          return Transform.translate(
-            offset: Offset(0, (dy - 0.3 * hop) * h),
+          final w = widget.size;
+          final drop = Transform.translate(
+            offset: Offset(swimX * w, (dy - 0.3 * hop) * h + swimY * w),
             child: Transform.rotate(
-              angle: angle + sway - 0.12 * hop,
+              angle: angle + sway - 0.12 * hop + swimTurn,
               alignment: const Alignment(-0.45, 0.7),
-              child: Transform.scale(
-                scale: scale * pop,
+              child: Transform(
                 alignment: const Alignment(-0.45, 0.7),
+                transform: Matrix4.diagonal3Values(
+                  scale * (1 + paddle),
+                  scale * (1 - paddle),
+                  1,
+                ),
                 child: CustomPaint(
                   painter: _DropPainter(
                     eyes: eyes,
@@ -216,6 +246,18 @@ class _LeeraDropState extends State<LeeraDrop> with TickerProviderStateMixin {
               ),
             ),
           );
+          if (e >= 1) return drop;
+          // The bubbles it leaves behind stay where they were left.
+          return Stack(
+            clipBehavior: Clip.none,
+            fit: StackFit.expand,
+            children: [
+              CustomPaint(
+                painter: _BubblesPainter(progress: e, color: widget.sparkColor),
+              ),
+              drop,
+            ],
+          );
         },
       ),
     );
@@ -224,6 +266,51 @@ class _LeeraDropState extends State<LeeraDrop> with TickerProviderStateMixin {
         ? ExcludeSemantics(child: drawing)
         : Semantics(image: true, label: label, child: drawing);
   }
+}
+
+/// Little bubbles left along the swim, rising and fading, in widths from
+/// where the drop ends.
+class _BubblesPainter extends CustomPainter {
+  const _BubblesPainter({required this.progress, required this.color});
+
+  /// The entrance, from 0 to 1.
+  final double progress;
+  final Color color;
+
+  /// Where each is left, its size, when, and which way it drifts.
+  static const _bubbles = [
+    (-1.9, 1.25, 0.06, 0.06, -0.2),
+    (-1.45, 0.75, 0.045, 0.14, 0.15),
+    (-1.0, 0.95, 0.055, 0.24, -0.12),
+    (-0.6, 0.55, 0.04, 0.34, 0.2),
+    (-0.3, 0.35, 0.05, 0.44, -0.15),
+    (-0.05, 0.2, 0.03, 0.52, 0.12),
+  ];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    // The drop's head, where it ends.
+    final head = Offset(w * 52 / 120, size.height * 46 / 110);
+    for (final (x, y, r, start, drift) in _bubbles) {
+      final t = ((progress - start) / 0.45).clamp(0.0, 1.0);
+      if (t <= 0 || t >= 1) continue;
+      final opacity = t < 0.2 ? t / 0.2 : 1 - (t - 0.2) / 0.8;
+      final centre = head + Offset((x + drift * t) * w, (y - 0.9 * t) * w);
+      canvas.drawCircle(
+        centre,
+        r * w * (0.5 + 0.5 * t),
+        Paint()
+          ..color = color.withValues(alpha: 0.9 * opacity)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = w * 0.015,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_BubblesPainter old) =>
+      old.progress != progress || old.color != color;
 }
 
 class _DropPainter extends CustomPainter {

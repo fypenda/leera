@@ -25,7 +25,7 @@ Future<T> _read<T>(WidgetTester tester, Stream<T> stream) =>
 Future<void> _pastTheSplash(WidgetTester tester) async {
   expect(find.text('FLUENCY THROUGH REAL TOPICS'), findsOneWidget);
   // The splash moves on by itself.
-  await tester.pump(const Duration(milliseconds: 2300));
+  await tester.pump(const Duration(milliseconds: 3300));
   await settle(tester);
   expect(find.textContaining('Real fluency.', findRichText: true), findsOneWidget);
   await _tap(tester, _key('welcome-next'));
