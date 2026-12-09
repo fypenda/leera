@@ -20,8 +20,11 @@ const assets = `${root}/ios/Runner/Assets.xcassets`;
 // Inlined: a page set from a string may not load file:// fonts.
 const font = (file) =>
   `url(data:font/ttf;base64,${readFileSync(resolve(root, 'assets/fonts', file)).toString('base64')})`;
-const icon = readFileSync(`${root}/assets/brand/app_icon.svg`, 'utf8');
-const logo = readFileSync(`${root}/assets/brand/logo.svg`, 'utf8');
+// The icon is a picture: the L, the drop and the bubble, drawn by hand.
+const iconUrl = `data:image/png;base64,${readFileSync(`${root}/assets/brand/app_icon_source.png`).toString('base64')}`;
+// The full-bleed square at a size; the logo is the same with iOS-like corners.
+const iconAt = (px) => `<img src="${iconUrl}" width="${px}" height="${px}" style="display:block">`;
+const logoAt = (px) => `<img src="${iconUrl}" width="${px}" height="${px}" style="display:block;border-radius:${(px * 0.2237).toFixed(1)}px">`;
 
 const page = (body, w, h) => `<!doctype html><html><head><style>
 @font-face{font-family:Bricolage;src:${font('BricolageGrotesque-ExtraBold.ttf')};font-weight:800}
@@ -50,17 +53,16 @@ for (const [size, scales] of sizes) {
   const pt = parseFloat(size);
   for (const s of scales) {
     const px = Math.round(pt * s);
-    const svg = icon.replace('<svg ', `<svg width="${px}" height="${px}" `);
-    await shoot(page(svg, px, px), px, px, 1,
+    await shoot(page(iconAt(px), px, px), px, px, 1,
       `${assets}/AppIcon.appiconset/Icon-App-${size}@${s}x.png`, { opaque: true });
   }
 }
-await shoot(page(icon.replace('<svg ', '<svg width="1024" height="1024" '), 1024, 1024), 1024, 1024, 1,
+await shoot(page(iconAt(1024), 1024, 1024), 1024, 1024, 1,
   `${root}/assets/brand/app_icon_1024.png`, { opaque: true });
 
 // Launch: the logo, the wordmark and the tagline, as on the Splash artboard.
 const launch = `
-<div style="filter:drop-shadow(0 18px 30px rgba(36,50,58,0.18))">${logo.replace('<svg ', '<svg width="148" height="148" ')}</div>
+<div style="filter:drop-shadow(0 18px 30px rgba(36,50,58,0.18))">${logoAt(148)}</div>
 <div style="height:22px"></div>
 <div style="font-family:Bricolage;font-weight:800;font-size:52px;letter-spacing:-0.03em;line-height:1;color:#24323A">leera</div>
 <div style="height:6px"></div>
@@ -71,7 +73,7 @@ for (const [s, suffix] of [[1, ''], [2, '@2x'], [3, '@3x']]) {
 }
 
 // The logo inside the app (sign-in page), at three times its 120 pt size.
-await shoot(page(logo.replace('<svg ', '<svg width="120" height="120" '), 120, 120), 120, 120, 3,
+await shoot(page(logoAt(120), 120, 120), 120, 120, 3,
   `${root}/assets/brand/logo.png`);
 
 // Three bars that rise, in place of the dots.
