@@ -6,7 +6,7 @@ import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../core/common/widgets/load_failure.dart';
-import '../../../core/motion/leera_bubble.dart';
+import '../../../core/motion/leera_drop.dart';
 import '../../../core/motion/motion.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/time/clock.dart';
@@ -407,7 +407,7 @@ class _Message extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      // Leera's bubble, nodding as the message arrives.
+      // Leera's drop, nodding as the message arrives.
       const _NoddingBubble(),
       const SizedBox(height: AppSpacing.lg),
       Text(
@@ -455,11 +455,11 @@ class _NoddingBubbleState extends State<_NoddingBubble> {
 
   @override
   Widget build(BuildContext context) => RiseIn(
-    child: LeeraBubble(
-      key: const ValueKey('review-bubble'),
+    child: LeeraDrop(
+      key: const ValueKey('review-drop'),
       size: 96,
       nods: _nods,
-      color: AppColors.surface,
+      sparks: true,
     ),
   );
 }

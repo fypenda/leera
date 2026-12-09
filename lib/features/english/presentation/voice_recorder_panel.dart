@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_theme.dart';
+import '../../../core/motion/leera_drop.dart';
 import '../../../core/motion/motion.dart';
 import '../../../core/app_name.dart';
 import '../../../core/audio/audio_playback.dart';
@@ -314,28 +315,25 @@ class _Recording extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.xl),
-        // The logo's bars, following the voice: the three latest levels.
+        // Leera's drop, talking along: its sparks follow the voice.
         Center(
           child: Container(
-            key: const ValueKey('recording-bars'),
+            key: const ValueKey('recording-drop'),
             width: 190,
             height: 140,
-            padding: const EdgeInsets.only(bottom: 28),
-            alignment: Alignment.bottomCenter,
+            alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: AppColors.background,
+              color: AppColors.highlight,
               borderRadius: BorderRadius.circular(34),
             ),
-            child: LogoBars(
-              height: 84,
-              barWidth: 26,
-              levels: paused
-                  ? const [0, 0, 0]
-                  : [
-                      _levelAt(_VoiceRecorderPanelState._bars - 3),
-                      _levelAt(_VoiceRecorderPanelState._bars - 1),
-                      _levelAt(_VoiceRecorderPanelState._bars - 2),
-                    ],
+            child: LeeraDrop(
+              size: 124,
+              mood: paused ? DropMood.rest : DropMood.speak,
+              level: paused
+                  ? null
+                  : _levelAt(_VoiceRecorderPanelState._bars - 1),
+              sparkColor: AppColors.background,
+              semanticLabel: null,
             ),
           ),
         ),

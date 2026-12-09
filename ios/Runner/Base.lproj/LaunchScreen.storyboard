@@ -54,6 +54,6 @@
         <image name="LaunchImage" width="260" height="300"/>
         <image name="LaunchBlobPeach" width="260" height="260"/>
         <image name="LaunchBlobTeal" width="300" height="300"/>
-        <image name="LaunchDots" width="31" height="26"/>
+        <image name="LaunchDots" width="34" height="31"/>
     </resources>
 </document>

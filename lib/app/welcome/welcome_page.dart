@@ -9,7 +9,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/auth/auth_actions.dart';
 import '../../core/auth/quota.dart';
 import '../../core/auth/session.dart';
-import '../../core/motion/leera_bubble.dart';
+import '../../core/motion/leera_drop.dart';
 import '../../core/motion/motion.dart';
 import '../../core/settings/settings.dart';
 import '../../core/time/today.dart';
@@ -29,7 +29,7 @@ import 'learner_choices.dart';
 /// A dark splash, then what Leera is; the level the person thinks they
 /// have, why they learn, their first language, the themes they like and
 /// the week they will keep; free or Plus; and Day 1, which rolls the first
-/// topic. Leera's bubble travels from screen to screen.
+/// topic. Leera's drop travels from screen to screen.
 ///
 /// The level is shown until a correction estimates it. The level, the goal
 /// and the first language go with each correction, so it fits the person.
@@ -71,7 +71,7 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
   final _themes = <String>{};
   var _plan = WeeklyPlan.standard;
 
-  /// Changed at each choice: the bubble nods.
+  /// Changed at each choice: the drop nods.
   var _nods = 0;
   var _saving = false;
   Timer? _splashTimer;
@@ -99,7 +99,7 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
     if (_step > _hello) _go(_step - 1);
   }
 
-  /// A choice made: kept, and the bubble nods.
+  /// A choice made: kept, and the drop nods.
   void _choose(VoidCallback change) => setState(() {
     change();
     _nods++;
@@ -200,16 +200,16 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
                       ),
                     ),
                   ),
-                  // Letters bursting out of the bubble, on Day 1.
+                  // Letters bursting out of the drop, on Day 1.
                   if (_step == _dayOne && motion)
                     Positioned(
                       left: spot.left + spot.size / 2,
-                      top: spot.top + spot.size * LeeraBubble.ratio / 2,
+                      top: spot.top + spot.size * LeeraDrop.ratio / 2,
                       child: const IgnorePointer(
                         child: SizedBox.shrink(child: _LetterBurst()),
                       ),
                     ),
-                  // Leera's bubble: one, travelling from screen to screen.
+                  // Leera's drop: one, travelling from screen to screen.
                   AnimatedPositioned(
                     duration: motion
                         ? const Duration(milliseconds: 750)
@@ -218,7 +218,7 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
                     left: spot.left,
                     top: spot.top,
                     width: spot.size,
-                    height: spot.size * LeeraBubble.ratio,
+                    height: spot.size * LeeraDrop.ratio,
                     child: IgnorePointer(
                       child: AnimatedOpacity(
                         duration: motion
@@ -226,10 +226,15 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
                             : Duration.zero,
                         opacity: spot.visible ? 1 : 0,
                         child: FittedBox(
-                          child: LeeraBubble(
-                            key: const ValueKey('welcome-bubble'),
+                          child: LeeraDrop(
+                            key: const ValueKey('welcome-drop'),
                             nods: _nods,
-                            color: dark ? AppColors.background : AppColors.surface,
+                            // It pops in on the splash, with its sparks.
+                            entrance: true,
+                            sparks: dark || _step == _hello,
+                            sparkColor: dark || _step == _hello
+                                ? AppColors.background
+                                : AppColors.highlight,
                           ),
                         ),
                       ),
@@ -244,7 +249,7 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
     );
   }
 
-  /// Where the bubble sits on the current step, in the page.
+  /// Where the drop sits on the current step, in the page.
   ({double left, double top, double size, bool visible}) _spot(
     double width,
     double inner,
@@ -517,7 +522,7 @@ class _Question extends StatelessWidget {
     children: [
       RiseIn(
         child: Padding(
-          // Room for the bubble, by the title.
+          // Room for the drop, by the title.
           padding: const EdgeInsets.only(right: 60),
           child: Text(
             title,
@@ -555,7 +560,7 @@ class _Question extends StatelessWidget {
 class _Splash extends StatelessWidget {
   const _Splash({required this.textTop, required this.onTap});
 
-  /// Where the name starts, under the bubble.
+  /// Where the name starts, under the drop.
   final double textTop;
   final VoidCallback onTap;
 
@@ -615,7 +620,7 @@ class _Splash extends StatelessWidget {
   );
 }
 
-/// What Leera is: a dark circle holding the bubble, a few things floating
+/// What Leera is: a dark circle holding the drop, a few things floating
 /// round it, and the promise.
 class _Hello extends StatelessWidget {
   const _Hello({required this.onStart});
@@ -1195,7 +1200,7 @@ class _DayOne extends ConsumerWidget {
               ),
             ],
           ),
-          // Room for the bubble.
+          // Room for the drop.
           const SizedBox(height: 92),
           Align(
             alignment: const Alignment(0.62, 0),
@@ -1474,7 +1479,7 @@ class _PulseState extends State<_Pulse> with SingleTickerProviderStateMixin {
   );
 }
 
-/// Letters flying out of the bubble and fading, over and over.
+/// Letters flying out of the drop and fading, over and over.
 class _LetterBurst extends StatefulWidget {
   const _LetterBurst();
 
