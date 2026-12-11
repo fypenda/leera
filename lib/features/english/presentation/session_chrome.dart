@@ -30,6 +30,9 @@ class RoundIconButton extends StatelessWidget {
     excludeSemantics: true,
     child: Material(
       color: AppColors.surface,
+      elevation: 3,
+      shadowColor: AppShadows.materialColor,
+      surfaceTintColor: Colors.transparent,
       shape: const CircleBorder(),
       child: InkWell(
         customBorder: const CircleBorder(),
@@ -130,9 +133,15 @@ class BottomActionButton extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
+  Widget build(BuildContext context) => AnimatedContainer(
+    duration: const Duration(milliseconds: 200),
     height: 58,
     width: double.infinity,
+    // Lifted while it can be pressed; flat while it waits.
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(29),
+      boxShadow: onTap == null ? const [] : AppShadows.lifted,
+    ),
     child: FilledButton(
       key: buttonKey,
       onPressed: onTap,

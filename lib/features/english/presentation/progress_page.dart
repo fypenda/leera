@@ -130,6 +130,7 @@ class _Title extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12),
           decoration: BoxDecoration(
             color: AppColors.surface,
+            boxShadow: AppShadows.card,
             borderRadius: BorderRadius.circular(18),
           ),
           child: Row(
@@ -657,6 +658,7 @@ class _WhiteCard extends StatelessWidget {
     padding: padding,
     decoration: BoxDecoration(
       color: AppColors.surface,
+      boxShadow: AppShadows.card,
       borderRadius: BorderRadius.circular(radius),
     ),
     child: child,

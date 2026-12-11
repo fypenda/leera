@@ -638,6 +638,9 @@ class PracticeSessionTile extends ConsumerWidget {
     return Material(
       key: ValueKey('session-${session.id}'),
       color: AppColors.surface,
+      elevation: 3,
+      shadowColor: AppShadows.materialColor,
+      surfaceTintColor: Colors.transparent,
       borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: onOpen,
@@ -724,6 +727,7 @@ class _Panel extends StatelessWidget {
     padding: padding,
     decoration: BoxDecoration(
       color: AppColors.surface,
+      boxShadow: AppShadows.card,
       borderRadius: BorderRadius.circular(radius),
     ),
     child: child,

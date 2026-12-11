@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/auth/auth_actions.dart';
 import '../../core/auth/quota.dart';
 import '../../core/auth/session.dart';
+import '../../core/common/widgets/edge_swipe_back.dart';
 import '../../core/motion/leera_drop.dart';
 import '../../core/motion/motion.dart';
 import '../../core/settings/settings.dart';
@@ -160,7 +161,11 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
         value: SystemUiOverlayStyle.dark,
         child: Scaffold(
           backgroundColor: AppColors.background,
-          body: LayoutBuilder(
+          body: EdgeSwipeBack(
+// A swipe from the left edge goes back a step.
+enabled: _step > _hello,
+onBack: _back,
+child: LayoutBuilder(
             builder: (context, box) {
               final padding = MediaQuery.paddingOf(context);
               final inner = box.maxHeight - padding.top - padding.bottom;
@@ -246,6 +251,7 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
               );
             },
           ),
+),
         ),
       ),
     );
@@ -1080,6 +1086,7 @@ class _FreeOrPlus extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
         decoration: BoxDecoration(
           color: AppColors.surface,
+          boxShadow: AppShadows.card,
           borderRadius: BorderRadius.circular(24),
         ),
         child: Column(

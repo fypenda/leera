@@ -150,6 +150,9 @@ class _TopicTile extends ConsumerWidget {
 
     return Material(
       color: AppColors.surface,
+      elevation: 3,
+      shadowColor: AppShadows.materialColor,
+      surfaceTintColor: Colors.transparent,
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         key: ValueKey('topic-${topic.id}'),

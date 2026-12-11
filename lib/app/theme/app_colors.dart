@@ -42,3 +42,32 @@ abstract final class AppColors {
   /// Main call-to-action buttons: the darkest colour, under [surface] text.
   static const ink = text;
 }
+
+/// Soft shadows in ink, never grey: white cards float a little over the
+/// cream, and the main buttons a little more.
+abstract final class AppShadows {
+  /// Under a white card or a round button: a wide, faint glow and a thin
+  /// contact line.
+  static const card = [
+    BoxShadow(
+      color: Color(0x1A24323A),
+      blurRadius: 28,
+      spreadRadius: -8,
+      offset: Offset(0, 12),
+    ),
+    BoxShadow(color: Color(0x0F24323A), blurRadius: 3, offset: Offset(0, 1)),
+  ];
+
+  /// Under the dark buttons and what floats over a page.
+  static const lifted = [
+    BoxShadow(
+      color: Color(0x4024323A),
+      blurRadius: 22,
+      spreadRadius: -6,
+      offset: Offset(0, 12),
+    ),
+  ];
+
+  /// For a Material card, which draws its own shadow from an elevation.
+  static const materialColor = Color(0x5924323A);
+}

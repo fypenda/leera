@@ -265,6 +265,7 @@ class _SectionSwitch extends StatelessWidget {
     padding: const EdgeInsets.all(4),
     decoration: BoxDecoration(
       color: AppColors.surface,
+      boxShadow: AppShadows.card,
       borderRadius: BorderRadius.circular(24),
     ),
     child: Row(
@@ -545,6 +546,7 @@ class _Empty extends StatelessWidget {
     padding: const EdgeInsets.all(AppSpacing.xl),
     decoration: BoxDecoration(
       color: AppColors.surface,
+      boxShadow: AppShadows.card,
       borderRadius: BorderRadius.circular(24),
     ),
     child: Column(

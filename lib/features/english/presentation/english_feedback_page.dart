@@ -394,6 +394,7 @@ class _Card extends StatelessWidget {
     padding: padding,
     decoration: BoxDecoration(
       color: AppColors.surface,
+      boxShadow: AppShadows.card,
       borderRadius: BorderRadius.circular(22),
     ),
     child: child,

@@ -425,6 +425,9 @@ class _HiddenNotes extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
     color: AppColors.surface,
+    elevation: 3,
+    shadowColor: AppShadows.materialColor,
+    surfaceTintColor: Colors.transparent,
     borderRadius: BorderRadius.circular(20),
     child: InkWell(
       key: const ValueKey('video-show-notes'),
@@ -551,6 +554,7 @@ class _Notes extends ConsumerWidget {
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: AppColors.surface,
+                boxShadow: AppShadows.card,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Column(

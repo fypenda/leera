@@ -179,6 +179,7 @@ class _OpenedCard extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
     decoration: BoxDecoration(
       color: AppColors.surface,
+      boxShadow: AppShadows.card,
       borderRadius: BorderRadius.circular(24),
     ),
     child: Column(

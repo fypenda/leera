@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/common/widgets/edge_swipe_back.dart';
 import '../../core/auth/auth_actions.dart';
 import '../../core/purchases/purchases.dart';
 import '../../features/english/english_routes.dart';
@@ -76,7 +77,9 @@ class _PlusPageState extends ConsumerState<PlusPage> {
       ),
     );
 
-    return Scaffold(
+    return EdgeSwipeBack(
+      onBack: _leave,
+      child: Scaffold(
       body: Column(
         children: [
           Expanded(
@@ -210,6 +213,7 @@ class _PlusPageState extends ConsumerState<PlusPage> {
           ),
         ],
       ),
+    ),
     );
   }
 }
@@ -239,6 +243,9 @@ class _Header extends StatelessWidget {
             excludeSemantics: true,
             child: Material(
               color: AppColors.surface,
+              elevation: 3,
+              shadowColor: AppShadows.materialColor,
+              surfaceTintColor: Colors.transparent,
               shape: const CircleBorder(),
               child: InkWell(
                 key: const ValueKey('plus-close'),
@@ -452,6 +459,9 @@ class _PlanOption extends StatelessWidget {
       button: true,
       child: Material(
         color: AppColors.surface,
+        elevation: 3,
+        shadowColor: AppShadows.materialColor,
+        surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
           side: BorderSide(

@@ -199,6 +199,7 @@ class _PresentationState extends ConsumerState<_Presentation> {
                             padding: const EdgeInsets.all(AppSpacing.lg + 4),
                             decoration: BoxDecoration(
                               color: AppColors.surface,
+                              boxShadow: AppShadows.card,
                               borderRadius: BorderRadius.circular(28),
                             ),
                             child: _writing

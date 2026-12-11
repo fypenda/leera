@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/common/widgets/edge_swipe_back.dart';
 import '../../core/ai/backend_client.dart';
 import '../../core/auth/auth_actions.dart';
 import '../../core/auth/quota.dart';
@@ -109,7 +110,9 @@ class _AccountPageState extends ConsumerState<AccountPage> {
       _ => const _Card(child: LinearProgressIndicator()),
     };
 
-    return Scaffold(
+    return EdgeSwipeBack(
+      onBack: _leave,
+      child: Scaffold(
       body: SafeArea(
         child: Align(
           alignment: Alignment.topCenter,
@@ -224,6 +227,7 @@ class _AccountPageState extends ConsumerState<AccountPage> {
           ),
         ),
       ),
+    ),
     );
   }
 }
@@ -366,6 +370,7 @@ class _Card extends StatelessWidget {
     padding: padding,
     decoration: BoxDecoration(
       color: AppColors.surface,
+      boxShadow: AppShadows.card,
       borderRadius: BorderRadius.circular(24),
     ),
     child: child,

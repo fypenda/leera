@@ -152,6 +152,9 @@ class _ThemeTile extends StatelessWidget {
 
     return Material(
       color: AppColors.surface,
+      elevation: 3,
+      shadowColor: AppShadows.materialColor,
+      surfaceTintColor: Colors.transparent,
       borderRadius: BorderRadius.circular(22),
       child: InkWell(
         key: ValueKey('theme-$theme'),
@@ -436,6 +439,9 @@ class _Videos extends StatelessWidget {
               width: 220,
               child: Material(
                 color: AppColors.surface,
+                elevation: 3,
+                shadowColor: AppShadows.materialColor,
+                surfaceTintColor: Colors.transparent,
                 borderRadius: BorderRadius.circular(20),
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(

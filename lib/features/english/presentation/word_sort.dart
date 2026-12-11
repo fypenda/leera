@@ -154,6 +154,7 @@ class ReviewCardsToSort extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
             decoration: BoxDecoration(
               color: AppColors.surface,
+              boxShadow: AppShadows.card,
               borderRadius: BorderRadius.circular(18),
             ),
             child: Column(

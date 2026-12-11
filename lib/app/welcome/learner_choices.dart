@@ -415,6 +415,7 @@ class _RhythmPickerState extends State<RhythmPicker> {
             padding: const EdgeInsets.fromLTRB(18, 16, 18, 10),
             decoration: BoxDecoration(
               color: AppColors.surface,
+              boxShadow: AppShadows.card,
               borderRadius: BorderRadius.circular(22),
             ),
             child: Column(

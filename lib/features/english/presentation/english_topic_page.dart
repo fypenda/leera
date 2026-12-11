@@ -340,6 +340,7 @@ class _Chip extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
     decoration: BoxDecoration(
       color: AppColors.surface,
+      boxShadow: AppShadows.card,
       borderRadius: BorderRadius.circular(14),
     ),
     child: Text(
@@ -367,6 +368,7 @@ class _FormatRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
         color: AppColors.surface,
+        boxShadow: AppShadows.card,
         borderRadius: BorderRadius.circular(22),
       ),
       child: Row(
@@ -437,6 +439,7 @@ class _NotesCard extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         color: AppColors.surface,
+        boxShadow: AppShadows.card,
         borderRadius: BorderRadius.circular(22),
       ),
       child: Column(

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_theme.dart';
+import '../../../core/common/widgets/edge_swipe_back.dart';
 import '../../../core/common/widgets/load_failure.dart';
 import '../../../core/motion/leera_drop.dart';
 import '../../../core/motion/motion.dart';
@@ -211,7 +212,9 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
     final position = (_index + 1).clamp(0, total);
 
     final finished = queue != null && queue.isNotEmpty && _index >= queue.length;
-    return Scaffold(
+    return EdgeSwipeBack(
+      onBack: _leave,
+      child: Scaffold(
       body: Stack(
         children: [
           Positioned.fill(child: SafeArea(
@@ -297,6 +300,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
             ),
         ],
       ),
+    ),
     );
   }
 
@@ -337,6 +341,7 @@ class _Card extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.xl),
       decoration: BoxDecoration(
         color: AppColors.surface,
+        boxShadow: AppShadows.card,
         borderRadius: BorderRadius.circular(28),
       ),
       child: Column(

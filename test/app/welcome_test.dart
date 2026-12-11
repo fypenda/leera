@@ -153,6 +153,20 @@ void main() {
     expect(next.onPressed, isNotNull);
   });
 
+  appTest('a swipe from the left edge goes back a step', (tester) async {
+    await pumpEnglishApp(tester, iPhonePortrait, welcomed: false);
+
+    await _pastTheSplash(tester);
+    await _tap(tester, _key('welcome-level-A2'));
+    await _tap(tester, _key('welcome-next'));
+    expect(_key('welcome-goal-work'), findsOneWidget);
+
+    await tester.dragFrom(const Offset(4, 420), const Offset(220, 0));
+    await settle(tester);
+    expect(_key('welcome-level-A2'), findsOneWidget);
+    expect(_key('welcome-goal-work'), findsNothing);
+  });
+
   appTest('Leera Plus opens from the last question, and comes back to it', (
     tester,
   ) async {
