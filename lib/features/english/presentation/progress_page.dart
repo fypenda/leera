@@ -16,6 +16,7 @@ import '../domain/feedback_history.dart';
 import '../domain/practice_stats.dart';
 import '../domain/progress_summary.dart';
 import '../domain/session_feedback.dart';
+import 'journey_map.dart';
 
 /// "Progress" in the Leera design: the streak, the estimated level on the
 /// way to C1, the average score week by week, what was done, and what to
@@ -42,6 +43,9 @@ class ProgressPage extends ConsumerWidget {
           children: [
             _Title(streak: stats.streak),
             const SizedBox(height: AppSpacing.lg + 2),
+            // The path towards C1, as the redesign draws it.
+            const JourneyMap(),
+            const SizedBox(height: AppSpacing.lg + 2),
             _LevelCard(
               history: history,
               selfAssessed: ref.watch(selfAssessedLevelProvider).value,
@@ -61,6 +65,8 @@ class ProgressPage extends ConsumerWidget {
               const SizedBox(height: AppSpacing.lg + 2),
               _FocusCard(focus: focus),
             ],
+            const SizedBox(height: AppSpacing.lg + 2),
+            const BadgesCard(),
           ],
         ),
       (AsyncError(), _) || (_, AsyncError()) => Column(
@@ -112,7 +118,7 @@ class _Title extends StatelessWidget {
     children: [
       const Expanded(
         child: Text(
-          'Progress',
+          'Your journey',
           style: TextStyle(
             fontFamily: displayFontFamily,
             fontSize: 34,

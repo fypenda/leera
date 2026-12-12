@@ -76,6 +76,10 @@ abstract final class SettingKeys {
   /// The days kept by a freeze, `YYYY-MM-DD`, comma separated.
   static const frozenDays = 'frozen_days';
 
+  /// The journey's chests opened: the sessions counted at each, comma
+  /// separated (5,10…).
+  static const journeyChests = 'journey_chests';
+
   /// The badges unlocked: their ids, comma separated.
   static const badges = 'badges';
 
@@ -168,4 +172,10 @@ final frozenDaysSettingProvider = StreamProvider<String?>(
 /// The badges unlocked, as stored.
 final badgesSettingProvider = StreamProvider<String?>(
   (ref) => ref.watch(settingsRepositoryProvider).watch(SettingKeys.badges),
+);
+
+/// The journey's chests opened, as stored.
+final journeyChestsSettingProvider = StreamProvider<String?>(
+  (ref) =>
+      ref.watch(settingsRepositoryProvider).watch(SettingKeys.journeyChests),
 );

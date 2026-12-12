@@ -73,4 +73,15 @@ void main() {
     expect(parseCount(null), 0);
     expect(parseCount('x'), 0);
   });
+
+  test('a journey chest waits every five topics, opened once', () {
+    expect(JourneyChests.ready(4, const {}), isNull);
+    expect(JourneyChests.ready(5, const {}), 5);
+    expect(JourneyChests.ready(7, const {}), 5);
+    expect(JourneyChests.ready(7, const {5}), isNull);
+    expect(JourneyChests.ready(10, const {5}), 10);
+    expect(JourneyChests.toNext(7), 3);
+    expect(JourneyChests.toNext(10), 5);
+    expect(JourneyChests.parse('5,10,x'), {5, 10});
+  });
 }

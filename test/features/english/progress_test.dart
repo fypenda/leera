@@ -25,6 +25,10 @@ void main() {
     await _tap(tester, _key('nav-progress'));
 
     expect(find.byType(ProgressPage), findsOneWidget);
+    // The journey: nothing done yet, the first chest five topics away.
+    expect(_key('journey-map'), findsOneWidget);
+    expect(find.text('5 more topics'), findsOneWidget);
+    expect(find.text('Badges'), findsOneWidget);
     expect(find.text('No level yet'), findsOneWidget);
     expect(_key('progress-chart-empty'), findsOneWidget);
     expect(_key('progress-streak'), findsNothing);

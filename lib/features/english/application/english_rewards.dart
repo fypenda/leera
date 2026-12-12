@@ -159,6 +159,19 @@ class RewardActions {
     return (gems: gems, badges: fresh);
   }
 
+  /// Opens the journey's chest reached at [milestone] topics: its gems,
+  /// once. Returns them, or 0 when it was opened already.
+  Future<int> openJourneyChest(int milestone) async {
+    final opened = JourneyChests.parse(await _read(SettingKeys.journeyChests));
+    if (opened.contains(milestone)) return 0;
+    await _settings.write(
+      SettingKeys.journeyChests,
+      [...opened, milestone].join(','),
+    );
+    await earn(JourneyChests.gems);
+    return JourneyChests.gems;
+  }
+
   /// Opens [quest]'s chest today: its gems, once. Returns them, or 0 when
   /// it was already opened.
   Future<int> claim(Quest quest, CalendarDate today) async {

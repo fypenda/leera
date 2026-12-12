@@ -156,3 +156,25 @@ List<CalendarDate> daysToFreeze({
   }
   return missed;
 }
+
+/// The journey's chests: one every [every] topics explained.
+abstract final class JourneyChests {
+  static const every = 5;
+  static const gems = 50;
+
+  /// The chest that can be opened now, as the topics counted at it, or
+  /// null when none is waiting.
+  static int? ready(int explained, Set<int> opened) {
+    final milestone = explained ~/ every * every;
+    if (milestone < every || opened.contains(milestone)) return null;
+    return milestone;
+  }
+
+  /// Topics still to explain before the next chest.
+  static int toNext(int explained) => every - explained % every;
+
+  static Set<int> parse(String? stored) => {
+    for (final part in (stored ?? '').split(','))
+      if (int.tryParse(part) case final count?) count,
+  };
+}
