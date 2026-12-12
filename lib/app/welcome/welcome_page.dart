@@ -10,7 +10,7 @@ import '../../core/auth/auth_actions.dart';
 import '../../core/auth/quota.dart';
 import '../../core/auth/session.dart';
 import '../../core/common/widgets/edge_swipe_back.dart';
-import '../../core/motion/leera_drop.dart';
+import '../../core/motion/lee.dart';
 import '../../core/motion/motion.dart';
 import '../../core/settings/settings.dart';
 import '../../core/time/today.dart';
@@ -27,10 +27,10 @@ import 'learner_choices.dart';
 
 /// The welcome, once, before the first topic.
 ///
-/// A turquoise splash where Leera's drop swims in, then what Leera is; the level the person thinks they
+/// A turquoise splash where Lee swims in, then what Leera is; the level the person thinks they
 /// have, why they learn, their first language, the themes they like and
 /// the week they will keep; free or Plus; and Day 1, which rolls the first
-/// topic. Leera's drop travels from screen to screen.
+/// topic. Lee travels from screen to screen.
 ///
 /// The level is shown until a correction estimates it. The level, the goal
 /// and the first language go with each correction, so it fits the person.
@@ -77,7 +77,7 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
   final _themes = <String>{};
   var _plan = WeeklyPlan.standard;
 
-  /// Changed at each choice: the drop nods.
+  /// Changed at each choice: Lee nods.
   var _nods = 0;
   var _saving = false;
   Timer? _splashTimer;
@@ -105,7 +105,7 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
     if (_step > _hello) _go(_step - 1);
   }
 
-  /// A choice made: kept, and the drop nods.
+  /// A choice made: kept, and Lee nods.
   void _choose(VoidCallback change) => setState(() {
     change();
     _nods++;
@@ -207,16 +207,16 @@ child: LayoutBuilder(
                       ),
                     ),
                   ),
-                  // Letters bursting out of the drop, on Day 1.
+                  // Letters bursting out of Lee, on Day 1.
                   if (_step == _dayOne && motion)
                     Positioned(
                       left: spot.left + spot.size / 2,
-                      top: spot.top + spot.size * LeeraDrop.ratio / 2,
+                      top: spot.top + spot.size / 2,
                       child: const IgnorePointer(
                         child: SizedBox.shrink(child: _LetterBurst()),
                       ),
                     ),
-                  // Leera's drop: one, travelling from screen to screen.
+                  // Lee: one, travelling from screen to screen.
                   AnimatedPositioned(
                     duration: motion
                         ? const Duration(milliseconds: 750)
@@ -225,7 +225,7 @@ child: LayoutBuilder(
                     left: spot.left,
                     top: spot.top,
                     width: spot.size,
-                    height: spot.size * LeeraDrop.ratio,
+                    height: spot.size,
                     child: IgnorePointer(
                       child: AnimatedOpacity(
                         duration: motion
@@ -233,15 +233,14 @@ child: LayoutBuilder(
                             : Duration.zero,
                         opacity: spot.visible ? 1 : 0,
                         child: FittedBox(
-                          child: LeeraDrop(
-                            key: const ValueKey('welcome-drop'),
+                          child: Lee(
+                            key: const ValueKey('welcome-lee'),
                             nods: _nods,
-                            // It pops in on the splash, with its sparks.
+                            // It swims in on the splash.
                             entrance: true,
-                            sparks: water || _step == _hello,
-                            sparkColor: water || _step == _hello
-                                ? AppColors.background
-                                : AppColors.highlight,
+                            mood: _step == _dayOne
+                                ? LeeMood.celebrating
+                                : LeeMood.happy,
                           ),
                         ),
                       ),
@@ -257,7 +256,7 @@ child: LayoutBuilder(
     );
   }
 
-  /// Where the drop sits on the current step, in the page.
+  /// Where Lee sits on the current step, in the page.
   ({double left, double top, double size, bool visible}) _spot(
     double width,
     double inner,
@@ -276,7 +275,7 @@ child: LayoutBuilder(
       // In the middle of the turquoise circle.
       _hello => (
         left: centered(140),
-        top: safeTop + _Hello.circleTop + 130 - 64,
+        top: safeTop + _Hello.circleTop + 130 - 70,
         size: 140,
         visible: true,
       ),
@@ -530,7 +529,7 @@ class _Question extends StatelessWidget {
     children: [
       RiseIn(
         child: Padding(
-          // Room for the drop, by the title.
+          // Room for Lee, by the title.
           padding: const EdgeInsets.only(right: 60),
           child: Text(
             title,
@@ -568,7 +567,7 @@ class _Question extends StatelessWidget {
 class _Splash extends StatelessWidget {
   const _Splash({required this.textTop, required this.onTap});
 
-  /// Where the name starts, under the drop.
+  /// Where the name starts, under Lee.
   final double textTop;
   final VoidCallback onTap;
 
@@ -628,7 +627,7 @@ class _Splash extends StatelessWidget {
   );
 }
 
-/// What Leera is: a turquoise circle holding the drop, a few things floating
+/// What Leera is: a turquoise circle holding Lee, a few things floating
 /// round it, and the promise.
 class _Hello extends StatelessWidget {
   const _Hello({required this.onStart});
@@ -1209,8 +1208,8 @@ class _DayOne extends ConsumerWidget {
               ),
             ],
           ),
-          // Room for the drop.
-          const SizedBox(height: 92),
+          // Room for Lee.
+          const SizedBox(height: 100),
           Align(
             alignment: const Alignment(0.62, 0),
             child: _PopFloat(
@@ -1488,7 +1487,7 @@ class _PulseState extends State<_Pulse> with SingleTickerProviderStateMixin {
   );
 }
 
-/// Letters flying out of the drop and fading, over and over.
+/// Letters flying out of Lee and fading, over and over.
 class _LetterBurst extends StatefulWidget {
   const _LetterBurst();
 

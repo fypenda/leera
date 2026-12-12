@@ -7,7 +7,7 @@ import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../core/common/widgets/edge_swipe_back.dart';
 import '../../../core/common/widgets/load_failure.dart';
-import '../../../core/motion/leera_drop.dart';
+import '../../../core/motion/lee.dart';
 import '../../../core/motion/motion.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/time/clock.dart';
@@ -412,7 +412,7 @@ class _Message extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      // Leera's drop, nodding as the message arrives.
+      // Lee, celebrating as the message arrives.
       const _NoddingBubble(),
       const SizedBox(height: AppSpacing.lg),
       Text(
@@ -460,11 +460,11 @@ class _NoddingBubbleState extends State<_NoddingBubble> {
 
   @override
   Widget build(BuildContext context) => RiseIn(
-    child: LeeraDrop(
-      key: const ValueKey('review-drop'),
+    child: Lee(
+      key: const ValueKey('review-lee'),
       size: 96,
       nods: _nods,
-      sparks: true,
+      mood: LeeMood.celebrating,
     ),
   );
 }

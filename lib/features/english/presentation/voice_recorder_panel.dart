@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_theme.dart';
-import '../../../core/motion/leera_drop.dart';
+import '../../../core/motion/lee.dart';
 import '../../../core/motion/motion.dart';
 import '../../../core/app_name.dart';
 import '../../../core/audio/audio_playback.dart';
@@ -315,10 +315,10 @@ class _Recording extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.xl),
-        // Leera's drop, talking along: its sparks follow the voice.
+        // Lee, listening: its mouth and sprout follow the voice.
         Center(
           child: Container(
-            key: const ValueKey('recording-drop'),
+            key: const ValueKey('recording-lee'),
             width: 190,
             height: 140,
             alignment: Alignment.center,
@@ -326,13 +326,13 @@ class _Recording extends StatelessWidget {
               color: AppColors.highlight,
               borderRadius: BorderRadius.circular(34),
             ),
-            child: LeeraDrop(
-              size: 124,
-              mood: paused ? DropMood.rest : DropMood.speak,
+            child: Lee(
+              size: 120,
+              mood: paused ? LeeMood.happy : LeeMood.listening,
               level: paused
                   ? null
                   : _levelAt(_VoiceRecorderPanelState._bars - 1),
-              sparkColor: AppColors.background,
+              color: const Color(0xFFFCF6F1),
               semanticLabel: null,
             ),
           ),

@@ -14,7 +14,7 @@ import '../../../core/auth/session.dart';
 import '../../../core/audio/transcriber.dart';
 import '../../../core/common/widgets/edge_swipe_back.dart';
 import '../../../core/common/widgets/load_failure.dart';
-import '../../../core/motion/leera_drop.dart';
+import '../../../core/motion/lee.dart';
 import '../../../core/motion/motion.dart';
 import '../application/english_feedback.dart';
 import '../application/english_recordings.dart';
@@ -427,14 +427,14 @@ class _SectionTitle extends StatelessWidget {
 }
 
 /// A short message card, with an optional action under it.
-/// Leera's loading sign: the drop thinking, its sparks pulsing.
+/// Leera's loading sign: Lee thinking, its sprout swaying.
 class _ThinkingBars extends StatelessWidget {
   const _ThinkingBars();
 
   @override
   Widget build(BuildContext context) => Center(
     child: Container(
-      key: const ValueKey('thinking-drop'),
+      key: const ValueKey('thinking-lee'),
       width: 150,
       height: 120,
       alignment: Alignment.center,
@@ -442,10 +442,10 @@ class _ThinkingBars extends StatelessWidget {
         color: AppColors.highlight,
         borderRadius: BorderRadius.circular(30),
       ),
-      child: const LeeraDrop(
+      child: const Lee(
         size: 100,
-        mood: DropMood.think,
-        sparkColor: AppColors.background,
+        mood: LeeMood.thinking,
+        color: Color(0xFFFCF6F1),
         semanticLabel: 'Claude is correcting',
       ),
     ),

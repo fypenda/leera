@@ -76,16 +76,15 @@ for (const [s, suffix] of [[1, ''], [2, '@2x'], [3, '@3x']]) {
 await shoot(page(logoAt(120), 120, 120), 120, 120, 3,
   `${root}/assets/brand/logo.png`);
 
-// Leera's drop with its sparks, under the logo: the mascot of the app.
-const drop = `<svg width="34" height="31" viewBox="0 0 120 110">
-<line x1="86" y1="31" x2="97" y2="19" stroke="#5FC4D2" stroke-width="6" stroke-linecap="round"/>
-<line x1="90" y1="52" x2="105" y2="46" stroke="#5FC4D2" stroke-width="6" stroke-linecap="round"/>
-<path d="M0 2.3 C -0.3 1.7 -1 1.15 -1 0 A1 1 0 0 1 1 0 C 1 1.15 0.3 1.7 0 2.3 Z" transform="translate(52 46) rotate(38) scale(26)" fill="#EC9A7A"/>
-<circle cx="45" cy="42" r="3.4" fill="#24323A"/><circle cx="59" cy="42" r="3.4" fill="#24323A"/>
-<circle cx="40" cy="51" r="3.6" fill="#F9CDB8"/><circle cx="64" cy="51" r="3.6" fill="#F9CDB8"/>
-<path d="M47.5 51.5 Q52 56.5 56.5 51.5" fill="none" stroke="#24323A" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+// Lee, the mascot, under the logo.
+const drop = `<svg width="34" height="34" viewBox="0 0 120 120">
+<path d="M60 26c4-12 13-17 24-15-1 11-10 17-24 15z" fill="#F09669"/><path d="M60 30c0-6 1-10 4-14" stroke="#F09669" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M60 28c26 0 44 17 44 40s-18 38-44 38c-6 0-12-1-17-3l-18 9 6-17c-9-7-15-17-15-27 0-23 18-40 44-40z" fill="#FFFFFF" stroke="#E9DCCF" stroke-width="2"/>
+<ellipse cx="47" cy="64" rx="5.5" ry="7" fill="#24323A"/><ellipse cx="73" cy="64" rx="5.5" ry="7" fill="#24323A"/>
+<circle cx="37" cy="76" r="6" fill="#F09669" opacity=".55"/><circle cx="83" cy="76" r="6" fill="#F09669" opacity=".55"/>
+<path d="M52 78q8 8 16 0" stroke="#24323A" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg>`;
 for (const [s, suffix] of [[1, ''], [2, '@2x'], [3, '@3x']]) {
-  await shoot(page(drop, 34, 31), 34, 31, s,
+  await shoot(page(drop, 34, 34), 34, 34, s,
     `${assets}/LaunchDots.imageset/LaunchDots${suffix}.png`);
 }
 

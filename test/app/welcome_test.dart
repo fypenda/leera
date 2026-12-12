@@ -42,7 +42,7 @@ void main() {
     );
 
     expect(find.byType(WelcomePage), findsOneWidget);
-    expect(_key('welcome-drop'), findsOneWidget);
+    expect(_key('welcome-lee'), findsOneWidget);
     await _pastTheSplash(tester);
 
     // A level must be chosen to go on.

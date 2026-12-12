@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/motion/leera_drop.dart';
+import '../../core/motion/lee.dart';
 import '../../core/motion/motion.dart';
 import '../../features/english/domain/learner_profile.dart';
 import '../../features/english/domain/study_pace.dart';
@@ -289,12 +289,7 @@ class _RhythmPickerState extends State<RhythmPicker> {
                         color: AppColors.highlight,
                         shape: BoxShape.circle,
                       ),
-                      child: const LeeraDrop(
-                        size: 44,
-                        sparks: true,
-                        sparkColor: AppColors.background,
-                        semanticLabel: null,
-                      ),
+                      child: const Lee(size: 44, semanticLabel: null),
                     ),
                     const Spacer(),
                     ExcludeSemantics(
