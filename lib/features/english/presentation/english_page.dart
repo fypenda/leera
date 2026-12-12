@@ -27,10 +27,11 @@ import '../domain/study_pace.dart';
 import 'daily_challenge_card.dart';
 import 'idiom_gift.dart';
 import 'session_navigation.dart';
+import 'today_rewards.dart';
 
-/// The home page, "Today" in the Leera design: a greeting, the week and its
-/// streak, today's challenge, the level and the words kept, and the latest
-/// topics.
+/// The home page, "Today" in the redesign: the streak and gems, today's
+/// challenge, the daily quests, the topic worlds, today's expression, the
+/// week, the level and the words kept, and the latest topics.
 class EnglishPage extends ConsumerWidget {
   const EnglishPage({super.key});
 
@@ -63,33 +64,14 @@ class EnglishPage extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  // Keeps the streak with a freeze, on a day just missed.
+                  const FreezeKeeper(),
                   _Header(
                     date: formatLongDate(DateTime(today.year, today.month, today.day)),
                     greeting: _greeting(hour),
                     onOpenAccount: () => context.pushNamed(accountRouteName),
                   ),
-                  const SizedBox(height: AppSpacing.xl - 4),
-                  switch (stats) {
-                    AsyncData(value: final week) => _WeekCard(
-                      stats: week,
-                      plan: WeeklyPlan.stored(
-                        plan: ref.watch(weeklyPlanSettingProvider).value,
-                        pace: ref.watch(studyPaceSettingProvider).value,
-                      ),
-                      reviewDays: reviewDaysThisWeek(
-                        parseReviewDays(
-                          ref.watch(reviewDaysSettingProvider).value,
-                        ),
-                        today,
-                      ),
-                    ),
-                    AsyncError() => LoadFailure(
-                      message: 'Your sessions could not be loaded.',
-                      onRetry: () => ref.invalidate(practiceSessionsProvider),
-                    ),
-                    _ => const SizedBox.shrink(),
-                  },
-                  const SizedBox(height: AppSpacing.xl - 4),
+                  const SizedBox(height: AppSpacing.lg),
                   DailyChallengeCard(
                     continuing: inProgress != null,
                     // Straight after the welcome, the first topic rolls.
@@ -117,9 +99,34 @@ class EnglishPage extends ConsumerWidget {
                         ),
                       ),
                   ],
-                  const SizedBox(height: AppSpacing.xl - 4),
+                  const SizedBox(height: AppSpacing.lg),
+                  const DailyQuestsCard(),
+                  const SizedBox(height: AppSpacing.lg),
+                  const ExploreWorldsRow(),
+                  const SizedBox(height: AppSpacing.lg),
                   // Today's expression, a gift opened by the day's work.
                   const IdiomGiftCard(),
+                  const SizedBox(height: AppSpacing.xl - 4),
+                  switch (stats) {
+                    AsyncData(value: final week) => _WeekCard(
+                      stats: week,
+                      plan: WeeklyPlan.stored(
+                        plan: ref.watch(weeklyPlanSettingProvider).value,
+                        pace: ref.watch(studyPaceSettingProvider).value,
+                      ),
+                      reviewDays: reviewDaysThisWeek(
+                        parseReviewDays(
+                          ref.watch(reviewDaysSettingProvider).value,
+                        ),
+                        today,
+                      ),
+                    ),
+                    AsyncError() => LoadFailure(
+                      message: 'Your sessions could not be loaded.',
+                      onRetry: () => ref.invalidate(practiceSessionsProvider),
+                    ),
+                    _ => const SizedBox.shrink(),
+                  },
                   const SizedBox(height: AppSpacing.xl - 4),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -178,49 +185,51 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(date, style: textTheme.bodySmall),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                greeting,
-                style: const TextStyle(
-                  fontFamily: displayFontFamily,
-                  fontSize: 34,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.7,
-                  height: 1.05,
-                  color: AppColors.text,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: AppSpacing.md),
-        Semantics(
-          button: true,
-          label: 'Your account',
-          child: Material(
-            color: AppColors.accent,
-            shape: const CircleBorder(),
-            child: InkWell(
-              key: const ValueKey('open-account'),
-              customBorder: const CircleBorder(),
-              onTap: onOpenAccount,
-              child: const SizedBox(
-                width: 44,
-                height: 44,
-                child: Icon(
-                  Icons.person_outline_rounded,
-                  color: AppColors.ink,
+        Row(
+          children: [
+            Expanded(child: Text(date, style: textTheme.bodySmall)),
+            const StreakAndGems(),
+            const SizedBox(width: AppSpacing.sm),
+            Semantics(
+              button: true,
+              label: 'Your account',
+              child: Material(
+                color: AppColors.accent,
+                shape: const CircleBorder(),
+                elevation: 3,
+                shadowColor: AppShadows.materialColor,
+                surfaceTintColor: Colors.transparent,
+                child: InkWell(
+                  key: const ValueKey('open-account'),
+                  customBorder: const CircleBorder(),
+                  onTap: onOpenAccount,
+                  child: const SizedBox(
+                    width: 38,
+                    height: 38,
+                    child: Icon(
+                      Icons.person_outline_rounded,
+                      size: 20,
+                      color: AppColors.ink,
+                    ),
+                  ),
                 ),
               ),
             ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          greeting,
+          style: const TextStyle(
+            fontFamily: displayFontFamily,
+            fontSize: 32,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.6,
+            height: 1.05,
+            color: AppColors.text,
           ),
         ),
       ],

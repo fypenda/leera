@@ -1,14 +1,17 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_theme.dart';
+import '../../../app/theme/illustrations.dart';
+import '../../../core/motion/lee.dart';
 import '../../../core/motion/motion.dart';
 
-/// The bright invitation to today's English session: a random topic to
-/// research, then present.
+/// Today's challenge, as the redesign draws it: a dusk scene with a die
+/// and Lee, and a white button to roll a topic to research, then present.
 ///
 /// Rolling a new topic rolls the die first, a second, with a tap of the
 /// phone at each end; continuing a session goes straight on.
@@ -85,102 +88,188 @@ class _DailyChallengeCardState extends State<DailyChallengeCard> {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
     final continuing = widget.continuing;
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final roomy = constraints.maxWidth >= 480;
-
-        return Container(
-          key: const ValueKey('daily-challenge'),
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            color: AppColors.highlight,
-            borderRadius: BorderRadius.circular(
-              roomy ? AppRadii.xl : AppRadii.lg + 4,
+    return Container(
+      key: const ValueKey('daily-challenge'),
+      height: 236,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: const Color(0xFF17505A),
+        borderRadius: BorderRadius.circular(28),
+        boxShadow: AppShadows.lifted,
+      ),
+      child: Stack(
+        children: [
+          // Dusk, a peach sun, two hills.
+          const Positioned.fill(
+            child: FittedBox(
+              fit: BoxFit.cover,
+              alignment: Alignment.bottomRight,
+              child: Illustration(challengeScene, width: 350, height: 236),
             ),
           ),
-          child: Stack(
-            children: [
-              Positioned(
-                right: roomy ? -50 : -40,
-                top: roomy ? -50 : -40,
-                child: Container(
-                  width: roomy ? 220 : 150,
-                  height: roomy ? 220 : 150,
-                  decoration: const BoxDecoration(
-                    color: AppColors.accent,
-                    shape: BoxShape.circle,
+          Positioned(
+            right: 70,
+            top: 56,
+            child: _HeroDie(rolling: _rolling),
+          ),
+          const Positioned(
+            right: 6,
+            bottom: 4,
+            child: Lee(size: 104, color: Color(0xFFFCF6F1)),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(22),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  "TODAY'S CHALLENGE",
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.5,
+                    color: AppColors.accentSoft,
                   ),
                 ),
-              ),
-              Positioned(
-                right: roomy ? 40 : 22,
-                top: roomy ? 36 : 22,
-                child: RollingDie(rolling: _rolling, size: roomy ? 76 : 52),
-              ),
-              Padding(
-                padding: EdgeInsets.all(roomy ? 32 : AppSpacing.xl),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "TODAY'S CHALLENGE",
-                      style: textTheme.labelSmall?.copyWith(
-                        color: AppColors.ink,
-                      ),
+                const SizedBox(height: AppSpacing.sm),
+                const SizedBox(
+                  width: 190,
+                  child: Text(
+                    'Roll a topic. Learn it. Explain it.',
+                    style: TextStyle(
+                      fontFamily: displayFontFamily,
+                      fontSize: 25,
+                      fontWeight: FontWeight.w800,
+                      height: 1.08,
+                      color: AppColors.surface,
                     ),
-                    const SizedBox(height: AppSpacing.lg),
-                    ConstrainedBox(
-                      constraints: BoxConstraints(
-                        maxWidth: roomy ? 400 : 230,
-                      ),
-                      child: Text(
-                        'A random topic. You research, you explain.',
-                        style: TextStyle(
-                          fontFamily: displayFontFamily,
-                          fontSize: roomy ? 36 : 27,
-                          fontWeight: FontWeight.w800,
-                          height: 1.05,
-                          letterSpacing: -0.6,
-                          color: AppColors.ink,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 420),
-                      child: Text(
-                        'Research without AI, then speak or write: '
-                        'the dice decides.',
-                        style: textTheme.bodyLarge?.copyWith(
-                          color: AppColors.ink,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.lg + 2),
-                    FilledButton(
-                      onPressed: _start,
-                      style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.surface,
-                        foregroundColor: AppColors.ink,
-                      ),
-                      child: Text(
-                        continuing
-                            ? 'Continue my session →'
-                            : _rolling
-                            ? 'Rolling…'
-                            : 'Roll my topic →',
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-            ],
+                const Spacer(),
+                _RollButton(
+                  label: continuing
+                      ? 'Continue my session'
+                      : _rolling
+                      ? 'Rolling…'
+                      : 'Roll my topic',
+                  onTap: _start,
+                ),
+              ],
+            ),
           ),
-        );
-      },
+        ],
+      ),
     );
   }
+}
+
+/// A white pill on a dark step, as if it could be pressed in.
+class _RollButton extends StatefulWidget {
+  const _RollButton({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  State<_RollButton> createState() => _RollButtonState();
+}
+
+class _RollButtonState extends State<_RollButton> {
+  var _down = false;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: widget.label,
+    excludeSemantics: true,
+    child: GestureDetector(
+      onTapDown: (_) => setState(() => _down = true),
+      onTapCancel: () => setState(() => _down = false),
+      onTapUp: (_) => setState(() => _down = false),
+      onTap: widget.onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 90),
+        height: 48,
+        padding: const EdgeInsets.fromLTRB(16, 0, 20, 0),
+        transform: Matrix4.translationValues(0, _down ? 4 : 0, 0),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFF0E3A41),
+              offset: Offset(0, _down ? 2 : 6),
+            ),
+          ],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.casino_outlined, size: 20, color: AppColors.ink),
+            const SizedBox(width: 8),
+            Text(
+              widget.label,
+              style: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+                color: AppColors.ink,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// The white die of the scene: rocking gently, or tumbling while it rolls.
+class _HeroDie extends StatefulWidget {
+  const _HeroDie({required this.rolling});
+
+  final bool rolling;
+
+  @override
+  State<_HeroDie> createState() => _HeroDieState();
+}
+
+class _HeroDieState extends State<_HeroDie> with SingleTickerProviderStateMixin {
+  late final _rock = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2600),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (motionOn(context)) {
+      if (!_rock.isAnimating) _rock.repeat();
+    } else {
+      _rock.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _rock.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _rock,
+    builder: (context, child) {
+      final t = _rock.value * 2 * math.pi;
+      final angle = widget.rolling
+          ? _rock.value * 8 * math.pi
+          : (-2 + 24 * (1 + math.sin(t)) / 2 - 12) * math.pi / 180;
+      final lift = widget.rolling ? -14.0 : -8 * (1 + math.sin(t)) / 2;
+      return Transform.translate(
+        offset: Offset(0, lift),
+        child: Transform.rotate(angle: angle, child: child),
+      );
+    },
+    child: const Illustration(challengeDie, width: 54, height: 54),
+  );
 }

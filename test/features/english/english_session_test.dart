@@ -53,7 +53,7 @@ final _writtenField = find.byKey(const ValueKey('written-presentation'));
 /// Draws a topic from the home page.
 Future<void> _drawTopic(WidgetTester tester) async {
   await openEnglishHome(tester);
-  await _tap(tester, find.text('Roll my topic →'));
+  await _tap(tester, find.text('Roll my topic'));
 }
 
 void main() {
@@ -153,7 +153,7 @@ void main() {
     await _tap(tester, find.byKey(const ValueKey('session-leave')));
     expect(find.byType(EnglishPage), findsOneWidget);
 
-    await _tap(tester, find.text('Continue my session →'));
+    await _tap(tester, find.text('Continue my session'));
     expect(find.byType(EnglishTopicPage), findsOneWidget);
     expect(_topicTitle(tester), title);
   });
@@ -198,7 +198,7 @@ void main() {
 
     // And they are there again when the session is reopened.
     await _tap(tester, find.byKey(const ValueKey('session-leave')));
-    await _tap(tester, find.text('Continue my session →'));
+    await _tap(tester, find.text('Continue my session'));
     expect(find.text('Ever Given, 2021'), findsOneWidget);
   });
 

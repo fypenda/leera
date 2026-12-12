@@ -121,7 +121,7 @@ void main() {
 
     // The daily topic, from Today: a philosophy topic.
     await _tap(tester, _key('nav-today'));
-    await _tap(tester, find.text('Roll my topic →'));
+    await _tap(tester, find.text('Roll my topic'));
     final topic = topicById((await _stored(tester, container)).single.topicId);
     expect(topic.themes, contains('Philosophy'));
   });

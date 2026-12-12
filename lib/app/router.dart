@@ -143,18 +143,18 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/journal',
-                name: journalRouteName,
-                builder: (context, state) => const JournalPage(),
+                path: '/progress',
+                name: progressRouteName,
+                builder: (context, state) => const ProgressPage(),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/progress',
-                name: progressRouteName,
-                builder: (context, state) => const ProgressPage(),
+                path: '/journal',
+                name: journalRouteName,
+                builder: (context, state) => const JournalPage(),
               ),
             ],
           ),

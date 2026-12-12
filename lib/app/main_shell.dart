@@ -3,8 +3,8 @@ import 'package:go_router/go_router.dart';
 
 import 'theme/app_colors.dart';
 
-/// The tabs at the bottom of the main pages: Today, Explore, Journal and
-/// Progress, as in the Leera design. Each tab keeps its own page, scrolled
+/// The tabs at the bottom of the main pages: Today, Explore, Journey and
+/// Words, as in the Leera redesign. Each tab keeps its own page, scrolled
 /// where it was.
 class MainShell extends StatelessWidget {
   const MainShell({super.key, required this.shell});
@@ -14,8 +14,8 @@ class MainShell extends StatelessWidget {
   static const _tabs = [
     (key: 'nav-today', label: 'Today', icon: Icons.wb_sunny_outlined),
     (key: 'nav-explore', label: 'Explore', icon: Icons.explore_outlined),
-    (key: 'nav-journal', label: 'Journal', icon: Icons.menu_book_outlined),
-    (key: 'nav-progress', label: 'Progress', icon: Icons.bar_chart_rounded),
+    (key: 'nav-progress', label: 'Journey', icon: Icons.route_rounded),
+    (key: 'nav-journal', label: 'Words', icon: Icons.bookmark_outline_rounded),
   ];
 
   @override
@@ -98,8 +98,18 @@ class _Tab extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 22, color: color),
-            const SizedBox(height: 3),
+            // The current tab sits in a soft pill.
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              width: 52,
+              height: 30,
+              decoration: BoxDecoration(
+                color: selected ? AppColors.primarySoft : Colors.transparent,
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: Icon(icon, size: 22, color: color),
+            ),
+            const SizedBox(height: 2),
             Text(
               label,
               style: TextStyle(

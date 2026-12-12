@@ -64,6 +64,18 @@ abstract final class SettingKeys {
   /// separated.
   static const videoWords = 'video_words';
 
+  /// The gems earned and not yet spent, as a number.
+  static const gems = 'gems';
+
+  /// Today's quest chests opened, as `encodeClaimed` writes them.
+  static const questsClaimed = 'quests_claimed';
+
+  /// The streak freezes in reserve, as a number.
+  static const streakFreezes = 'streak_freezes';
+
+  /// The days kept by a freeze, `YYYY-MM-DD`, comma separated.
+  static const frozenDays = 'frozen_days';
+
   /// The days a review round was finished, `YYYY-MM-DD`, comma separated.
   static const reviewDays = 'review_days';
 }
@@ -125,4 +137,24 @@ final idiomGiftsSettingProvider = StreamProvider<String?>(
 /// The talks whose expressions were kept, as stored.
 final videoWordsSettingProvider = StreamProvider<String?>(
   (ref) => ref.watch(settingsRepositoryProvider).watch(SettingKeys.videoWords),
+);
+
+/// The gems, as stored.
+final gemsSettingProvider = StreamProvider<String?>(
+  (ref) => ref.watch(settingsRepositoryProvider).watch(SettingKeys.gems),
+);
+
+/// Today's quest chests opened, as stored.
+final questsClaimedSettingProvider = StreamProvider<String?>(
+  (ref) => ref.watch(settingsRepositoryProvider).watch(SettingKeys.questsClaimed),
+);
+
+/// The streak freezes in reserve, as stored.
+final streakFreezesSettingProvider = StreamProvider<String?>(
+  (ref) => ref.watch(settingsRepositoryProvider).watch(SettingKeys.streakFreezes),
+);
+
+/// The days kept by a freeze, as stored.
+final frozenDaysSettingProvider = StreamProvider<String?>(
+  (ref) => ref.watch(settingsRepositoryProvider).watch(SettingKeys.frozenDays),
 );
