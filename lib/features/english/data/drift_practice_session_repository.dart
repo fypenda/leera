@@ -78,9 +78,10 @@ class DriftPracticeSessionRepository implements PracticeSessionRepository {
     String id, {
     required String topicId,
     required RestitutionFormat format,
+    bool paid = false,
   }) => _change(
     id,
-    (session) => session.rerolledTo(topicId, format, _now()),
+    (session) => session.rerolledTo(topicId, format, _now(), paid: paid),
   );
 
   @override

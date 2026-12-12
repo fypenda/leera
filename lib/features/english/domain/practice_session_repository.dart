@@ -35,6 +35,7 @@ abstract interface class PracticeSessionRepository {
     String id, {
     required String topicId,
     required RestitutionFormat format,
+    bool paid = false,
   });
 
   /// Ends the research: see [PracticeSession.startPresenting].

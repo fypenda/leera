@@ -72,8 +72,12 @@ class PracticeSessionActions {
   Future<PracticeSession> startOn(PracticeTopic topic) =>
       _repository.start(topicId: topic.id, format: drawFormat(_random));
 
-  /// Draws the session's one other topic, never the one it has now.
-  Future<PracticeSession> reroll(PracticeSession session) async {
+  /// Draws another topic for the session, never the one it has now: the
+  /// free one, or one [paid] with gems.
+  Future<PracticeSession> reroll(
+    PracticeSession session, {
+    bool paid = false,
+  }) async {
     final drawn = drawSession(
       catalog: topicCatalog,
       recentTopicIds: await _recentTopicIds(),
@@ -84,6 +88,7 @@ class PracticeSessionActions {
       session.id,
       topicId: drawn.topic.id,
       format: drawn.format,
+      paid: paid,
     );
   }
 

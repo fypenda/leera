@@ -7,19 +7,21 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_theme.dart';
+import '../../../app/theme/illustrations.dart';
 import '../../../core/common/widgets/edge_swipe_back.dart';
 import '../../../core/motion/motion.dart';
 import '../../../core/time/clock.dart';
+import '../application/english_rewards.dart';
 import '../application/english_sessions.dart';
 import '../data/practice_session_repository_provider.dart';
 import '../data/topic_catalog.dart';
 import '../domain/practice_session.dart';
 import '../domain/practice_session_repository.dart';
+import '../domain/rewards.dart';
 import '../domain/restitution_format.dart';
 import '../english_routes.dart';
 import 'session_chrome.dart';
 import 'session_navigation.dart';
-import 'theme_style.dart';
 
 /// Step 1 of a session: the topic and format drawn at random, the research
 /// timer, and notes taken without AI, saved as they are written.
@@ -123,6 +125,27 @@ class _ResearchState extends ConsumerState<_Research> {
     'Another topic could not be drawn.',
   );
 
+  /// Another roll after the free one, for gems.
+  Future<void> _anotherTopicPaid() => _run(() async {
+    final paid = await ref
+        .read(rewardActionsProvider)
+        .spend(GemPrices.reroll);
+    if (!paid) {
+      _say('You need ${GemPrices.reroll} gems for another roll.');
+      return;
+    }
+    Haptics.light();
+    try {
+      await ref
+          .read(practiceSessionActionsProvider)
+          .reroll(widget.session, paid: true);
+    } on Object {
+      // Nothing drawn: the gems come back.
+      await ref.read(rewardActionsProvider).earn(GemPrices.reroll);
+      rethrow;
+    }
+  }, 'Another topic could not be drawn.');
+
   Future<void> _doneResearching() => _run(() async {
     _pendingSave?.cancel();
     await _repository.saveNotes(widget.session.id, _notes.text);
@@ -141,10 +164,17 @@ class _ResearchState extends ConsumerState<_Research> {
     final elapsed = sinceStart.isNegative ? Duration.zero : sinceStart;
     void leave() => context.goNamed(englishRouteName);
 
+    final gems = ref.watch(gemsProvider);
+
     return EdgeSwipeBack(
       onBack: leave,
       child: Scaffold(
-        body: SafeArea(
+        // The reveal, on the icon's turquoise with a few bright bits.
+        backgroundColor: AppColors.highlight,
+        body: Stack(
+          children: [
+          const Positioned.fill(child: _RevealBackdrop()),
+          SafeArea(
           child: Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(
@@ -170,22 +200,29 @@ class _ResearchState extends ConsumerState<_Research> {
                                 label: 'Back to Today',
                                 onTap: leave,
                               ),
-                              const Expanded(child: StepDots(current: 0)),
-                              if (session.canReroll)
-                                RoundIconButton(
-                                  key: const ValueKey('another-topic'),
-                                  icon: Icons.casino_outlined,
-                                  label: 'Roll another topic',
-                                  onTap: _busy ? null : _anotherTopic,
-                                )
-                              else
-                                const SizedBox(width: 44),
+                              const Expanded(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Illustration(
+                                      challengeDie,
+                                      width: 28,
+                                      height: 28,
+                                    ),
+                                    SizedBox(width: AppSpacing.sm),
+                                    Text(
+                                      'The dice picked…',
+                                      style: TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w800,
+                                        color: AppColors.ink,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 44),
                             ],
-                          ),
-                          const SizedBox(height: AppSpacing.lg + 2),
-                          const StepEyebrow(
-                            icon: Icons.search_rounded,
-                            label: 'Step 1 · Research',
                           ),
                           const SizedBox(height: AppSpacing.lg + 2),
                           // Flips in on arrival, and again for another topic.
@@ -203,13 +240,37 @@ class _ResearchState extends ConsumerState<_Research> {
                             delay: const Duration(milliseconds: 450),
                             child: _FormatRow(format: session.format),
                           ),
+                          const SizedBox(height: AppSpacing.md),
+                          // Another roll: free once, then for gems.
+                          if (session.canReroll)
+                            _RerollButton(
+                              buttonKey: const ValueKey('another-topic'),
+                              label: 'Re-roll · 1 free',
+                              onTap: _busy ? null : _anotherTopic,
+                            )
+                          else if (session.canRerollPaid)
+                            _RerollButton(
+                              buttonKey: const ValueKey('another-topic-paid'),
+                              label: 'Re-roll · ${GemPrices.reroll} gems',
+                              onTap: _busy || gems < GemPrices.reroll
+                                  ? null
+                                  : _anotherTopicPaid,
+                            ),
                           const SizedBox(height: AppSpacing.lg + 2),
                           _NotesCard(
                             controller: _notes,
                             onChanged: _notesChanged,
                           ),
                           const SizedBox(height: AppSpacing.lg + 2),
-                          _ResearchTimer(elapsed: elapsed),
+                          Container(
+                            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                            decoration: BoxDecoration(
+                              color: AppColors.surface,
+                              borderRadius: BorderRadius.circular(22),
+                              boxShadow: AppShadows.card,
+                            ),
+                            child: _ResearchTimer(elapsed: elapsed),
+                          ),
                         ],
                       ),
                     ),
@@ -233,13 +294,70 @@ class _ResearchState extends ConsumerState<_Research> {
             ),
           ),
         ),
+          ],
+        ),
       ),
     );
   }
 }
 
-/// The topic drawn: its categories, title and what to find out, on the
-/// design's peach card.
+/// The turquoise behind the reveal: two lighter discs and a few bright
+/// bits, as in the redesign.
+class _RevealBackdrop extends StatelessWidget {
+  const _RevealBackdrop();
+
+  @override
+  Widget build(BuildContext context) => const IgnorePointer(
+    child: FittedBox(
+      fit: BoxFit.cover,
+      alignment: Alignment.topCenter,
+      child: Illustration(
+        '<svg viewBox="0 0 390 844">'
+        '<circle cx="360" cy="120" r="130" fill="#74CEDA"/>'
+        '<circle cx="20" cy="760" r="160" fill="#74CEDA"/>'
+        '<rect x="34" y="190" width="10" height="10" rx="2" fill="#FFC857" transform="rotate(20 39 195)"/>'
+        '<rect x="352" y="250" width="8" height="14" rx="2" fill="#F07A4A"/>'
+        '<circle cx="30" cy="480" r="5" fill="#FFFFFF"/>'
+        '<rect x="356" y="520" width="10" height="10" rx="2" fill="#FFFFFF"/>'
+        '<circle cx="348" cy="420" r="4" fill="#FFC857"/></svg>',
+        width: 390,
+        height: 844,
+      ),
+    ),
+  );
+}
+
+/// Another roll of the topic: an outlined pill.
+class _RerollButton extends StatelessWidget {
+  const _RerollButton({
+    required this.buttonKey,
+    required this.label,
+    required this.onTap,
+  });
+
+  final Key buttonKey;
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => OutlinedButton.icon(
+    key: buttonKey,
+    onPressed: onTap,
+    icon: const Icon(Icons.casino_outlined, size: 18),
+    label: Text(label),
+    style: OutlinedButton.styleFrom(
+      minimumSize: const Size.fromHeight(48),
+      foregroundColor: AppColors.ink,
+      side: const BorderSide(color: AppColors.ink, width: 2),
+      shape: const StadiumBorder(),
+      textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+    ),
+  );
+}
+
+/// The topic drawn, as the redesign reveals it: a white card on a
+/// turquoise step, the drawing of its world on top, then its themes, title
+/// and what to find out.
 class _TopicCard extends StatelessWidget {
   const _TopicCard({
     required this.title,
@@ -251,72 +369,124 @@ class _TopicCard extends StatelessWidget {
   final String prompt;
   final List<String> categories;
 
+  static const _chips = [
+    (AppColors.primarySoft, AppColors.primary),
+    (AppColors.accentSoft, AppColors.accentStrong),
+    (AppColors.coralSoft, AppColors.coralStrong),
+  ];
+
   @override
   Widget build(BuildContext context) {
-    // The colour and the faint icon of its first theme.
-    final style = themeStyle(
+    final world = TopicWorld.of(
       categories.isEmpty ? '' : categoryName(categories.first),
     );
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: style.card,
-        borderRadius: BorderRadius.circular(28),
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(30),
+        boxShadow: const [
+          BoxShadow(color: Color(0xFF2A9DAD), offset: Offset(0, 14)),
+        ],
       ),
-      child: Stack(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Positioned(
-            right: -44,
-            bottom: -44,
-            child: ExcludeSemantics(
-              child: Icon(
-                style.icon,
-                size: 140,
-                color: const Color(0x1F24323A),
-              ),
+          // Its world: a sun, two hills, and the world's drawing.
+          Container(
+            height: 170,
+            color: world.background,
+            child: Stack(
+              children: [
+                const Positioned(
+                  right: 44,
+                  top: 22,
+                  child: CircleAvatar(
+                    radius: 26,
+                    backgroundColor: Color(0xFFFFC857),
+                  ),
+                ),
+                const Positioned.fill(
+                  child: FittedBox(
+                    fit: BoxFit.cover,
+                    alignment: Alignment.bottomCenter,
+                    child: Illustration(
+                      '<svg viewBox="0 0 342 170">'
+                      '<path d="M0 120c60-20 120-24 180-10s110 16 162-4v64H0z" fill="#FFFFFF" opacity=".55"/>'
+                      '<path d="M0 142c80-16 160-14 240 0s70 8 102 2v26H0z" fill="#FFFFFF" opacity=".8"/></svg>',
+                      width: 342,
+                      height: 170,
+                    ),
+                  ),
+                ),
+                Center(
+                  child: Illustration(
+                    world.svg,
+                    width: 96,
+                    height: 96,
+                    semanticLabel: world.label,
+                  ),
+                ),
+              ],
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(AppSpacing.xl),
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Wrap(
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.sm,
+                  spacing: 6,
+                  runSpacing: 6,
                   children: [
-                    for (final category in categories)
-                      _Chip(label: categoryName(category)),
+                    for (final (index, category) in categories.indexed)
+                      _Chip(
+                        label: categoryName(category),
+                        colors: _chips[index % _chips.length],
+                      ),
                   ],
                 ),
-                const SizedBox(height: AppSpacing.md + 2),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 300),
-                  child: Text(
-                    title,
-                    key: const ValueKey('topic-title'),
-                    style: const TextStyle(
-                      fontFamily: displayFontFamily,
-                      fontSize: 30,
-                      fontWeight: FontWeight.w800,
-                      height: 1.05,
-                      letterSpacing: -0.6,
-                      color: AppColors.ink,
-                    ),
+                const SizedBox(height: AppSpacing.md),
+                Text(
+                  title,
+                  key: const ValueKey('topic-title'),
+                  style: const TextStyle(
+                    fontFamily: displayFontFamily,
+                    fontSize: 26,
+                    fontWeight: FontWeight.w800,
+                    height: 1.08,
+                    letterSpacing: -0.3,
+                    color: AppColors.ink,
                   ),
                 ),
-                const SizedBox(height: AppSpacing.md + 2),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 240),
-                  child: Text(
-                    prompt,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      height: 1.5,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.ink,
-                    ),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  prompt,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    height: 1.5,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.ink,
                   ),
+                ),
+                const SizedBox(height: AppSpacing.sm + 2),
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.timer_outlined,
+                      size: 16,
+                      color: AppColors.textMuted,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      '${researchTime.inMinutes} min research · then explain it',
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textMuted,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -331,97 +501,95 @@ class _TopicCard extends StatelessWidget {
 String categoryName(String category) => themeName(category);
 
 class _Chip extends StatelessWidget {
-  const _Chip({required this.label});
+  const _Chip({required this.label, required this.colors});
 
   final String label;
 
+  /// Its background, and its text.
+  final (Color, Color) colors;
+
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+    height: 26,
+    padding: const EdgeInsets.symmetric(horizontal: 10),
+    alignment: Alignment.center,
     decoration: BoxDecoration(
-      color: AppColors.surface,
-      boxShadow: AppShadows.card,
-      borderRadius: BorderRadius.circular(14),
+      color: colors.$1,
+      borderRadius: BorderRadius.circular(13),
     ),
     child: Text(
       label,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.w800,
-        color: AppColors.ink,
+        color: colors.$2,
       ),
     ),
   );
 }
 
-/// The format the dice chose: spoken or written, and how long.
+/// The format the dice chose, on a dark pill: "The dice says you'll" and
+/// what, spoken or written, and how long.
 class _FormatRow extends StatelessWidget {
   const _FormatRow({required this.format});
 
   final RestitutionFormat format;
 
   @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        boxShadow: AppShadows.card,
-        borderRadius: BorderRadius.circular(22),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: AppColors.coralSoft,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Icon(
-              format.spoken ? Icons.mic_none_rounded : Icons.edit_outlined,
-              color: AppColors.coralStrong,
-            ),
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.fromLTRB(18, 8, 8, 8),
+    decoration: BoxDecoration(
+      color: AppColors.ink,
+      borderRadius: BorderRadius.circular(28),
+      boxShadow: AppShadows.lifted,
+    ),
+    child: Row(
+      children: [
+        Text(
+          "The dice says you'll",
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+            color: AppColors.surface,
           ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        Expanded(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+            decoration: BoxDecoration(
+              color: AppColors.accent,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Row(
               children: [
-                Row(
-                  children: [
-                    Text('Rolled format', style: textTheme.bodySmall),
-                    const SizedBox(width: AppSpacing.sm),
-                    const Icon(
-                      Icons.auto_awesome_rounded,
-                      size: 12,
-                      color: AppColors.coralStrong,
-                    ),
-                    const SizedBox(width: 3),
-                    const Text(
-                      'Surprise',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.coralStrong,
-                      ),
-                    ),
-                  ],
+                Icon(
+                  format.spoken ? Icons.mic_none_rounded : Icons.edit_outlined,
+                  size: 18,
+                  color: AppColors.ink,
                 ),
-                Text(
-                  format.summary,
-                  key: const ValueKey('topic-format'),
-                  style: textTheme.titleMedium,
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    format.summary,
+                    key: const ValueKey('topic-format'),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                      height: 1.2,
+                      color: AppColors.ink,
+                    ),
+                  ),
                 ),
               ],
             ),
           ),
-        ],
-      ),
-    );
-  }
+        ),
+      ],
+    ),
+  );
 }
 
 /// The notes, taken without AI and saved as they are written.

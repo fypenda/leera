@@ -93,14 +93,20 @@ class PracticeSession {
     return _copy(notes: notes, updatedAt: at);
   }
 
+  /// Whether another topic can still be drawn, paid with gems: while
+  /// researching, after the free one.
+  bool get canRerollPaid => status == PracticeSessionStatus.researching;
+
   /// This session on another topic and format, drawn once while
-  /// researching. The research starts again, and so do the notes.
+  /// researching, or again when [paid] with gems. The research starts
+  /// again, and so do the notes.
   PracticeSession rerolledTo(
     String topicId,
     RestitutionFormat format,
-    DateTime at,
-  ) {
-    if (!canReroll) {
+    DateTime at, {
+    bool paid = false,
+  }) {
+    if (!(paid ? canRerollPaid : canReroll)) {
       throw StateError('Another topic can be drawn once, while researching.');
     }
     return _copy(

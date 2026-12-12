@@ -10,6 +10,7 @@ import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/illustrations.dart';
 import '../../../core/motion/motion.dart';
 import '../../../core/settings/settings.dart';
+import '../../../core/time/clock.dart';
 import '../../../core/time/today.dart';
 import '../application/english_rewards.dart';
 import '../application/english_sessions.dart';
@@ -163,8 +164,7 @@ class DailyQuestsCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final quests = ref.watch(questsProvider);
     if (quests == null) return const SizedBox.shrink();
-    final now = DateTime.now();
-    final left = 24 - now.hour;
+    final left = 24 - ref.watch(clockProvider)().toLocal().hour;
 
     return Container(
       key: const ValueKey('daily-quests'),

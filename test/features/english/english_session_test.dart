@@ -212,6 +212,10 @@ void main() {
     expect(_topicTitle(tester), isNot(first));
     expect(find.byKey(const ValueKey('another-topic')), findsNothing);
     expect((await _stored(tester, container)).single.rerolled, isTrue);
+    // Another one costs gems, and there are none yet.
+    final paid = find.byKey(const ValueKey('another-topic-paid'));
+    await tester.ensureVisible(paid);
+    expect(tester.widget<OutlinedButton>(paid).onPressed, isNull);
   });
 
   appTest('an address with an unknown session says so', (tester) async {
