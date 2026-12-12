@@ -76,6 +76,12 @@ abstract final class SettingKeys {
   /// The days kept by a freeze, `YYYY-MM-DD`, comma separated.
   static const frozenDays = 'frozen_days';
 
+  /// The badges unlocked: their ids, comma separated.
+  static const badges = 'badges';
+
+  /// The sessions whose correction gave its gems: ids, comma separated.
+  static const rewardedSessions = 'rewarded_sessions';
+
   /// The days a review round was finished, `YYYY-MM-DD`, comma separated.
   static const reviewDays = 'review_days';
 }
@@ -157,4 +163,9 @@ final streakFreezesSettingProvider = StreamProvider<String?>(
 /// The days kept by a freeze, as stored.
 final frozenDaysSettingProvider = StreamProvider<String?>(
   (ref) => ref.watch(settingsRepositoryProvider).watch(SettingKeys.frozenDays),
+);
+
+/// The badges unlocked, as stored.
+final badgesSettingProvider = StreamProvider<String?>(
+  (ref) => ref.watch(settingsRepositoryProvider).watch(SettingKeys.badges),
 );

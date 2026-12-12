@@ -3,10 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/time/calendar_date.dart';
 import '../../../core/time/today.dart';
+import '../../../app/theme/illustrations.dart';
+import '../data/topic_catalog.dart';
+import '../domain/badges.dart';
 import '../domain/rewards.dart';
 import 'english_idioms.dart';
 import 'english_reviews.dart';
+import 'english_feedback.dart';
 import 'english_sessions.dart';
+
+/// Whether a correction shows its reward screen. Off in tests, which look
+/// at the correction itself.
+final showRewardsProvider = Provider<bool>((ref) => true);
 
 /// The gems earned and not yet spent.
 final gemsProvider = Provider<int>(
@@ -51,6 +59,43 @@ final questsProvider = Provider.autoDispose<List<QuestProgress>?>((ref) {
   );
 });
 
+/// The badges unlocked, in the order they are shown.
+final badgesProvider = Provider<List<LeeraBadge>>((ref) {
+  final ids = (ref.watch(badgesSettingProvider).value ?? '').split(',').toSet();
+  return [
+    for (final badge in LeeraBadge.all)
+      if (ids.contains(badge.id)) badge,
+  ];
+});
+
+/// The badges earned by the work done so far, unlocked or not yet.
+final badgesEarnedProvider = Provider.autoDispose<List<LeeraBadge>?>((ref) {
+  final stats = ref.watch(practiceStatsProvider).value;
+  final feedbacks = ref.watch(feedbacksProvider).value;
+  final words = ref.watch(keptWordsProvider).value;
+  final streak = ref.watch(streakProvider);
+  if (stats == null || feedbacks == null || words == null || streak == null) {
+    return null;
+  }
+  final byWorld = <TopicWorld, int>{};
+  for (final session in stats.completed) {
+    final themes = topicById(session.topicId).themes;
+    if (themes.isEmpty) continue;
+    final world = TopicWorld.of(themes.first);
+    byWorld[world] = (byWorld[world] ?? 0) + 1;
+  }
+  return badgesEarned(
+    corrections: feedbacks.length,
+    topicsExplained: stats.completed.length,
+    streak: streak,
+    wordsKept: words.length,
+    topicsByWorld: byWorld,
+  );
+});
+
+/// What a correction gave: its gems, and the badges it unlocked.
+typedef CorrectionReward = ({int gems, List<LeeraBadge> badges});
+
 final rewardActionsProvider = Provider<RewardActions>(
   (ref) => RewardActions(ref.watch(settingsRepositoryProvider)),
 );
@@ -77,6 +122,41 @@ class RewardActions {
     if (gems < amount) return false;
     await _settings.write(SettingKeys.gems, '${gems - amount}');
     return true;
+  }
+
+  /// The reward for the correction of [sessionId], once: its gems, and the
+  /// badges in [earned] not unlocked before. Null when it was given already.
+  Future<CorrectionReward?> rewardCorrection({
+    required String sessionId,
+    required double average,
+    required List<LeeraBadge> earned,
+  }) async {
+    final rewarded = (await _read(SettingKeys.rewardedSessions) ?? '')
+        .split(',')
+        .where((id) => id.isNotEmpty)
+        .toSet();
+    if (rewarded.contains(sessionId)) return null;
+    await _settings.write(
+      SettingKeys.rewardedSessions,
+      [...rewarded, sessionId].join(','),
+    );
+    final gems = gemsForCorrection(average);
+    await earn(gems);
+    final unlocked = (await _read(SettingKeys.badges) ?? '')
+        .split(',')
+        .where((id) => id.isNotEmpty)
+        .toSet();
+    final fresh = [
+      for (final badge in earned)
+        if (!unlocked.contains(badge.id)) badge,
+    ];
+    if (fresh.isNotEmpty) {
+      await _settings.write(
+        SettingKeys.badges,
+        [...unlocked, for (final badge in fresh) badge.id].join(','),
+      );
+    }
+    return (gems: gems, badges: fresh);
   }
 
   /// Opens [quest]'s chest today: its gems, once. Returns them, or 0 when

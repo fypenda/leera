@@ -18,13 +18,17 @@ import '../../../core/motion/lee.dart';
 import '../../../core/motion/motion.dart';
 import '../application/english_feedback.dart';
 import '../application/english_recordings.dart';
+import '../application/english_rewards.dart';
 import '../application/english_transcriptions.dart';
+import '../data/topic_catalog.dart';
+import '../domain/badges.dart';
 import '../domain/kept_words.dart';
 import '../domain/practice_session.dart';
 import '../domain/session_feedback.dart';
 import '../english_routes.dart';
 import 'session_chrome.dart';
 import 'session_navigation.dart';
+import 'reward_screen.dart';
 import 'voice_recorder_panel.dart';
 import 'word_sort.dart';
 
@@ -145,10 +149,13 @@ class _FeedbackForSessionState extends ConsumerState<_FeedbackForSession> {
       _failure = null;
     });
     try {
-      await ref.read(feedbackActionsProvider).requestFor(widget.session);
+      final feedback = await ref
+          .read(feedbackActionsProvider)
+          .requestFor(widget.session);
       if (mounted) {
         Haptics.success();
         setState(() => _justReceived = true);
+        if (ref.read(showRewardsProvider)) unawaited(_reward(feedback));
       }
     } on BackendException catch (e) {
       debugPrint('Feedback request failed: $e');
@@ -162,6 +169,40 @@ class _FeedbackForSessionState extends ConsumerState<_FeedbackForSession> {
         ref.invalidate(quotaProvider);
         setState(() => _requesting = false);
       }
+    }
+  }
+
+  /// The gems, streak, words and badge a correction just gave, shown over
+  /// it, once per session.
+  Future<void> _reward(SessionFeedback feedback) async {
+    final session = widget.session;
+    try {
+      final known = ref.read(feedbacksProvider).value ?? const {};
+      final earned = [...?ref.read(badgesEarnedProvider)];
+      // The correction just stored may not be counted yet.
+      if (!known.containsKey(session.id) &&
+          !earned.contains(LeeraBadge.firstSteps)) {
+        earned.insert(0, LeeraBadge.firstSteps);
+      }
+      final reward = await ref
+          .read(rewardActionsProvider)
+          .rewardCorrection(
+            sessionId: session.id,
+            average: feedback.scores.average,
+            earned: earned,
+          );
+      if (reward == null || !mounted) return;
+      await showRewardScreen(
+        context,
+        score: feedback.scores.average,
+        topic: topicById(session.topicId).title,
+        gems: reward.gems,
+        streak: ref.read(streakProvider) ?? 0,
+        newWords: wordsOf(session.id, feedback).length,
+        badge: reward.badges.firstOrNull,
+      );
+    } on Object catch (e) {
+      debugPrint('The reward could not be shown: $e');
     }
   }
 

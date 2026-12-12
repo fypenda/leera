@@ -15,6 +15,7 @@ import 'package:leera/core/auth/session.dart';
 import 'package:leera/core/database/database_provider.dart';
 import 'package:leera/core/settings/settings.dart';
 import 'package:leera/core/time/clock.dart';
+import 'package:leera/features/english/application/english_rewards.dart';
 import 'package:leera/features/english/application/english_videos.dart';
 
 import 'fake_ai.dart';
@@ -82,6 +83,8 @@ Future<ProviderContainer> pumpEnglishApp(
         transcriberProvider.overrideWithValue(
           transcriber ?? FakeTranscriber(),
         ),
+        // The correction itself, without its reward screen over it.
+        showRewardsProvider.overrideWithValue(false),
         // No network, and no leaving the app.
         showVideoThumbnailsProvider.overrideWithValue(false),
         openExternalUrlProvider.overrideWithValue((uri) async {
