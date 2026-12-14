@@ -171,10 +171,12 @@ class JourneyMap extends ConsumerWidget {
                     color: AppColors.coralStrong,
                   ),
                 ),
+                // Below the chest's label and left of the first step,
+                // so Lee covers neither.
                 const Positioned(
-                  left: 70,
-                  top: 242,
-                  child: Lee(size: 92, color: Color(0xFFFCF6F1)),
+                  left: 12,
+                  top: 262,
+                  child: Lee(size: 80, color: Color(0xFFFCF6F1)),
                 ),
                 Positioned(
                   left: 212,

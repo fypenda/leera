@@ -113,10 +113,25 @@ abstract final class Rewards {
       '<path d="M7 3l2 6 3-6 3 6 2-6" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round" opacity=".7"/></svg>';
 
   /// A chest, gold once it can be opened, grey before.
-  static String chest({required bool ready}) =>
-      '<svg viewBox="0 0 32 32"><rect x="4" y="13" width="24" height="14" rx="3" fill="${ready ? '#FFC857' : '#E9DCCF'}"/>'
-      '<path d="M4 15c0-5 3-8 12-8s12 3 12 8z" fill="${ready ? '#F0A830' : '#D8C8B8'}"/>'
-      '<rect x="13.5" y="13" width="5" height="7" rx="1.5" fill="#24323A" opacity=".75"/></svg>';
+  static String chest({required bool ready}) {
+    final body = ready ? '#FFC857' : '#D9A06E';
+    final lid = ready ? '#F0A830' : '#C4854F';
+    final band = ready ? '#C9831A' : '#9A5E33';
+    final lock = ready ? '#24323A' : '#FFC857';
+    final sparkle = ready
+        ? '<path d="M27 3l.9 2.1L30 6l-2.1.9L27 9l-.9-2.1L24 6l2.1-.9z" fill="#FFC857"/>'
+            '<circle cx="5" cy="6" r="1.2" fill="#FFC857"/>'
+        : '';
+    return '<svg viewBox="0 0 32 32">'
+        '<rect x="4" y="14" width="24" height="14" rx="3" fill="$body"/>'
+        '<path d="M4 16c0-6 3-9 12-9s12 3 12 9z" fill="$lid"/>'
+        '<rect x="4" y="15" width="24" height="2.5" fill="$band"/>'
+        '<rect x="8" y="7.6" width="2.5" height="20.4" fill="$band"/>'
+        '<rect x="21.5" y="7.6" width="2.5" height="20.4" fill="$band"/>'
+        '<rect x="13.5" y="14" width="5" height="7" rx="1.5" fill="$lock"/>'
+        '<circle cx="16" cy="17.2" r="1" fill="$body"/>'
+        '$sparkle</svg>';
+  }
 
   /// A chest already opened: its lid thrown back, empty.
   static const chestOpen =
