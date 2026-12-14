@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_theme.dart';
+import '../../../app/theme/illustrations.dart';
 import '../../../core/auth/session.dart';
 import '../application/english_sessions.dart';
 import '../application/english_themes.dart';
@@ -103,7 +104,8 @@ class ExplorePage extends ConsumerWidget {
                   // Two columns of tiles, as many rows as needed.
                   for (var row = 0; row < themes.length; row += 2) ...[
                     if (row > 0) const SizedBox(height: AppSpacing.md),
-                    IntrinsicHeight(
+                    SizedBox(
+                      height: 150,
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -148,54 +150,77 @@ class _ThemeTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = themeStyle(theme);
-
+    // The same tiles as "Explore worlds" on Today, with the count and how
+    // far along the theme is.
     return Material(
-      color: AppColors.surface,
-      elevation: 3,
-      shadowColor: AppShadows.materialColor,
-      surfaceTintColor: Colors.transparent,
-      borderRadius: BorderRadius.circular(22),
+      color: ThemeArt.background(theme),
+      borderRadius: BorderRadius.circular(24),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         key: ValueKey('theme-$theme'),
-        borderRadius: BorderRadius.circular(22),
         onTap: () => context.goNamed(
           exploreThemeRouteName,
           pathParameters: {exploreThemeParameter: theme},
         ),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        child: SizedBox(
+          height: 150,
+          child: Stack(
             children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: style.background,
-                  borderRadius: BorderRadius.circular(13),
-                ),
-                child: Icon(style.icon, size: 20, color: style.foreground),
-              ),
-              const SizedBox(height: AppSpacing.md - 2),
-              Text(
-                theme,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.ink,
+              Positioned(
+                right: 12,
+                top: 12,
+                child: Illustration(
+                  ThemeArt.svg(theme),
+                  width: 60,
+                  height: 60,
                 ),
               ),
-              const SizedBox(height: 2),
-              Text(
-                [
-                  topics == 1 ? '1 topic' : '$topics topics',
-                  if (done > 0) '$done done',
-                ].join(' · '),
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textMuted,
+              Positioned(
+                left: 16,
+                right: 12,
+                bottom: 14,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      theme,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontFamily: displayFontFamily,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                        height: 1.1,
+                        color: AppColors.ink,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      [
+                        topics == 1 ? '1 topic' : '$topics topics',
+                        if (done > 0) '$done done',
+                      ].join(' · '),
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.ink.withValues(alpha: 0.6),
+                      ),
+                    ),
+                    if (done > 0) ...[
+                      const SizedBox(height: 8),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(3),
+                        child: LinearProgressIndicator(
+                          value: topics == 0 ? 0 : done / topics,
+                          minHeight: 5,
+                          color: AppColors.ink,
+                          backgroundColor: AppColors.surface.withValues(
+                            alpha: 0.7,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
             ],

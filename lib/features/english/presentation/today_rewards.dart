@@ -405,9 +405,8 @@ class ExploreWorldsRow extends ConsumerWidget {
             separatorBuilder: (_, _) => const SizedBox(width: 10),
             itemBuilder: (context, index) {
               final theme = themes[index];
-              final world = TopicWorld.of(theme);
               return Material(
-                color: world.background,
+                color: ThemeArt.background(theme),
                 borderRadius: BorderRadius.circular(20),
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(
@@ -423,7 +422,11 @@ class ExploreWorldsRow extends ConsumerWidget {
                         Positioned(
                           right: 10,
                           top: 10,
-                          child: Illustration(world.svg, width: 52, height: 52),
+                          child: Illustration(
+                            ThemeArt.svg(theme),
+                            width: 52,
+                            height: 52,
+                          ),
                         ),
                         Positioned(
                           left: 12,

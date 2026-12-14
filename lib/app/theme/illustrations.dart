@@ -102,6 +102,129 @@ enum TopicWorld {
   }
 }
 
+/// Each theme's own drawing, in the style of the worlds: a filled shape in
+/// the theme's colour and an ink line, on 48 by 48, on a soft background.
+abstract final class ThemeArt {
+  static const _art = <String, (String, String, String, Color)>{
+    'Africa': (
+      'M3 17c4-6 12-8 21-8s17 2 21 8c-4 3-12 5-21 5S7 20 3 17z',
+      '#5DB87F',
+      'M24 21v21M24 30l-8-8M24 27l8-6M10 42h28',
+      Color(0xFFFFF1CC),
+    ),
+    'History': (
+      'M6 18L24 7l18 11z',
+      '#E9B79C',
+      'M10 22v14M19 22v14M29 22v14M38 22v14M6 40h36',
+      Color(0xFFF3E4D8),
+    ),
+    'Technology': (
+      'M14 14h20v20H14z',
+      '#8E9BE0',
+      'M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6',
+      Color(0xFFE4E7F6),
+    ),
+    'Economy': (
+      'M30 9a7 7 0 1 0 14 0a7 7 0 1 0-14 0z',
+      '#FFC857',
+      'M6 8v32h36M12 32l8-9 7 5 9-11',
+      Color(0xFFDDF3F6),
+    ),
+    'Science': (
+      'M14 30h20l4 7a3 3 0 0 1-3 4H13a3 3 0 0 1-3-4z',
+      '#F07A4A',
+      'M18 6h12M20 6v12l-10 18a3 3 0 0 0 3 5h22a3 3 0 0 0 3-5L28 18V6',
+      Color(0xFFFCE3D6),
+    ),
+    'Society': (
+      'M6 40a10 10 0 0 1 20 0zM22 40a10 10 0 0 1 20 0z',
+      '#FFC857',
+      'M16 22a5 5 0 1 0 0-10a5 5 0 1 0 0 10zM32 22a5 5 0 1 0 0-10a5 5 0 1 0 0 10z',
+      Color(0xFFFFF1CC),
+    ),
+    'Geopolitics': (
+      'M24 6a18 18 0 1 0 0 36a18 18 0 1 0 0-36z',
+      '#5FC4D2',
+      'M24 6a18 18 0 1 0 0 36a18 18 0 1 0 0-36zM6 24h36M24 6c-7 6-7 30 0 36M24 6c7 6 7 30 0 36',
+      Color(0xFFDDF3F6),
+    ),
+    'Environment': (
+      'M10 38C8 20 20 8 40 8c0 20-12 32-30 30z',
+      '#5DB87F',
+      'M10 38L30 18',
+      Color(0xFFD6F0E0),
+    ),
+    'Health': (
+      'M24 41S7 31 7 18a8.5 8.5 0 0 1 17-3a8.5 8.5 0 0 1 17 3c0 13-17 23-17 23z',
+      '#F07A4A',
+      'M6 25h9l3-6 5 12 4-8 2 2h13',
+      Color(0xFFFCE3D6),
+    ),
+    'Psychology': (
+      'M14 8a10 10 0 0 1 18 1a9 9 0 0 1 8 14a9 9 0 0 1-12 10h-8a9 9 0 0 1-12-12a9 9 0 0 1 6-13z',
+      '#F4B6C2',
+      'M24 10v23M16 18c4 0 8 2 8 6M32 18c-4 0-8 2-8 6M20 33v9h8v-9',
+      Color(0xFFFBE4E8),
+    ),
+    'Arts & culture': (
+      'M24 6C13 6 6 13 6 22c0 8 6 12 12 12 3 0 4 2 4 4s2 4 6 4c8 0 14-9 14-20S35 6 24 6z',
+      '#F09669',
+      'M13 21a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0zM19 13a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0zM28 13a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0zM33 21a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0z',
+      Color(0xFFFCE3D6),
+    ),
+    'Business': (
+      'M6 16h36v22a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z',
+      '#2A9DAD',
+      'M18 16v-5a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v5M6 26h36',
+      Color(0xFFDDF3F6),
+    ),
+    'Space': (
+      'M24 4c8 6 10 16 6 28H18C14 20 16 10 24 4z',
+      '#8E9BE0',
+      'M18 26l-6 8h7M30 26l6 8h-7M21 37l3 6 3-6M24 14a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
+      Color(0xFFE4E7F6),
+    ),
+    'Language': (
+      'M10 8h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-8 7v-7a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z',
+      '#5FC4D2',
+      'M13 15h14M13 21h9M38 18a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4v6l-7-6h-9a4 4 0 0 1-4-4',
+      Color(0xFFDDF3F6),
+    ),
+    'Philosophy': (
+      'M24 6a12 12 0 0 0-7 22c2 2 3 4 3 6h8c0-2 1-4 3-6A12 12 0 0 0 24 6z',
+      '#FFC857',
+      'M19 39h10M21 44h6M24 28v-8M20 22l4-4 4 4',
+      Color(0xFFFFF1CC),
+    ),
+    'Food': (
+      'M6 24h36a18 16 0 0 1-36 0z',
+      '#F09669',
+      'M16 6c-3 4 3 6 0 10M24 4c-3 4 3 6 0 10M32 6c-3 4 3 6 0 10M14 43h20',
+      Color(0xFFF3E4D8),
+    ),
+    'Sport': (
+      'M24 6a18 18 0 1 0 0 36a18 18 0 1 0 0-36z',
+      '#FFFFFF',
+      'M24 6a18 18 0 1 0 0 36a18 18 0 1 0 0-36zM24 16l7 5-3 8h-8l-3-8zM24 6v10M31 21l10-3M28 29l5 9M20 29l-5 9M17 21l-10-3',
+      Color(0xFFD6F0E0),
+    ),
+  };
+
+  /// The theme's drawing; a theme without its own takes its world's.
+  static String svg(String theme) {
+    final art = _art[theme];
+    if (art == null) return TopicWorld.of(theme).svg;
+    final (fill, colour, line, _) = art;
+    return '<svg viewBox="0 0 48 48"><path d="$fill" fill="$colour"/>'
+        '<path d="$line" fill="none" stroke="#24323A" stroke-width="3" '
+        'stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+
+  /// The soft colour behind the drawing.
+  static Color background(String theme) =>
+      _art[theme]?.$4 ?? TopicWorld.of(theme).background;
+}
+
 /// The rewards' drawings.
 abstract final class Rewards {
   static const flame =

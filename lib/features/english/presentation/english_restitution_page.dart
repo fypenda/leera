@@ -195,24 +195,27 @@ class _PresentationState extends ConsumerState<_Presentation> {
                             ),
                           ),
                           const SizedBox(height: AppSpacing.lg + 4),
-                          Container(
-                            padding: const EdgeInsets.all(AppSpacing.lg + 4),
-                            decoration: BoxDecoration(
-                              color: AppColors.surface,
-                              boxShadow: AppShadows.card,
-                              borderRadius: BorderRadius.circular(28),
+                          // Writing sits on a white card; speaking brings
+                          // its own dark stage.
+                          if (_writing)
+                            Container(
+                              padding: const EdgeInsets.all(AppSpacing.lg + 4),
+                              decoration: BoxDecoration(
+                                color: AppColors.surface,
+                                boxShadow: AppShadows.card,
+                                borderRadius: BorderRadius.circular(28),
+                              ),
+                              child: _Writer(
+                                controller: _text,
+                                targetWords: _targetWords(session.format),
+                              ),
+                            )
+                          else
+                            VoiceRecorderPanel(
+                              session: session,
+                              onBusyChanged: (busy) =>
+                                  setState(() => _recordingBusy = busy),
                             ),
-                            child: _writing
-                                ? _Writer(
-                                    controller: _text,
-                                    targetWords: _targetWords(session.format),
-                                  )
-                                : VoiceRecorderPanel(
-                                    session: session,
-                                    onBusyChanged: (busy) =>
-                                        setState(() => _recordingBusy = busy),
-                                  ),
-                          ),
                           if (topic.outline.isNotEmpty) ...[
                             const SizedBox(height: AppSpacing.lg),
                             _Outline(questions: topic.outline),

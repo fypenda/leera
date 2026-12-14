@@ -260,13 +260,14 @@ class _FeedbackForSessionState extends ConsumerState<_FeedbackForSession> {
           _transcribedOnce = true;
           _soon(_transcribe);
         }
-        return const _Message(
+        return const _Waiting(
           key: ValueKey('transcribing'),
           title: 'Listening to your recording…',
           text:
               'It is turned into text on this device whenever it can be, '
               'then corrected like a written one.',
-          action: _ThinkingBars(),
+          steps: _spokenSteps,
+          current: 0,
         );
       }(),
       _ when session.presentation == null && transcript!.trim().isEmpty =>
@@ -316,12 +317,13 @@ class _FeedbackForSessionState extends ConsumerState<_FeedbackForSession> {
           _askedOnce = true;
           _soon(_request);
         }
-        return const _Message(
-          key: ValueKey('feedback-loading'),
+        return _Waiting(
+          key: const ValueKey('feedback-loading'),
           title: 'Claude is reading your presentation…',
           text: 'This takes a few seconds. Stay here, or come back later: '
               'your presentation is saved.',
-          action: _ThinkingBars(),
+          steps: session.presentation == null ? _spokenSteps : _writtenSteps,
+          current: session.presentation == null ? 1 : 0,
         );
       }(),
       _ => const SizedBox.shrink(),
@@ -398,8 +400,11 @@ class _FeedbackForSessionState extends ConsumerState<_FeedbackForSession> {
                     ),
                     child: BottomActionButton(
                       buttonKey: const ValueKey('feedback-done'),
-                      label: 'Done',
-                      icon: Icons.check_rounded,
+                      // While Claude works, leaving is "later", not "done".
+                      label: body is _Waiting ? 'Come back later' : 'Done',
+                      icon: body is _Waiting
+                          ? Icons.schedule_rounded
+                          : Icons.check_rounded,
                       onTap: close,
                     ),
                   ),
@@ -467,24 +472,216 @@ class _SectionTitle extends StatelessWidget {
   );
 }
 
-/// A short message card, with an optional action under it.
-/// Leera's loading sign: Lee thinking, its sprout swaying.
-class _ThinkingBars extends StatelessWidget {
-  const _ThinkingBars();
+const _spokenSteps = [
+  'Hearing your voice',
+  'Reading what you said',
+  'Writing your correction',
+];
+const _writtenSteps = ['Reading what you wrote', 'Writing your correction'];
+
+/// Waiting for the transcription or the correction: Lee thinking on the
+/// dusk stage of Today, and where the work has got to.
+class _Waiting extends StatelessWidget {
+  const _Waiting({
+    super.key,
+    required this.title,
+    required this.text,
+    required this.steps,
+    required this.current,
+  });
+
+  final String title;
+  final String text;
+  final List<String> steps;
+
+  /// The step under way; those before it are done.
+  final int current;
+
+  static const _dusk = Color(0xFF17505A);
+  static const _muted = Color(0xFFB9D6DA);
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.fromLTRB(22, 26, 22, 24),
+    decoration: BoxDecoration(
+      color: _dusk,
+      borderRadius: BorderRadius.circular(28),
+      boxShadow: AppShadows.lifted,
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const _ThinkingLee(),
+        const SizedBox(height: AppSpacing.lg),
+        Text(
+          title,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontFamily: displayFontFamily,
+            fontSize: 22,
+            height: 1.15,
+            fontWeight: FontWeight.w800,
+            color: AppColors.surface,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Text(
+          text,
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 14, height: 1.4, color: _muted),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        for (final (index, step) in steps.indexed)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            child: _WaitStep(
+              label: step,
+              done: index < current,
+              active: index == current,
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
+/// One line of the work: done, under way, or to come.
+class _WaitStep extends StatelessWidget {
+  const _WaitStep({
+    required this.label,
+    required this.done,
+    required this.active,
+  });
+
+  final String label;
+  final bool done;
+  final bool active;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    height: 46,
+    padding: const EdgeInsets.symmetric(horizontal: 14),
+    decoration: BoxDecoration(
+      color: active ? const Color(0xFF1F6470) : const Color(0x14FFFFFF),
+      borderRadius: BorderRadius.circular(23),
+    ),
+    child: Row(
+      children: [
+        SizedBox.square(
+          dimension: 22,
+          child: done
+              ? const DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: AppColors.highlight,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    Icons.check_rounded,
+                    size: 15,
+                    color: AppColors.ink,
+                  ),
+                )
+              : active
+              ? const _Dots()
+              : Center(
+                  child: Container(
+                    width: 8,
+                    height: 8,
+                    decoration: const BoxDecoration(
+                      color: Color(0x40FFFFFF),
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+              color: active || done
+                  ? AppColors.surface
+                  : AppColors.surface.withValues(alpha: 0.5),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Three peach dots taking turns: still working.
+class _Dots extends StatefulWidget {
+  const _Dots();
+
+  @override
+  State<_Dots> createState() => _DotsState();
+}
+
+class _DotsState extends State<_Dots> with SingleTickerProviderStateMixin {
+  late final _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1200),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (motionOn(context)) {
+      if (!_controller.isAnimating) _controller.repeat();
+    } else {
+      _controller.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _controller,
+    builder: (context, _) => Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var i = 0; i < 3; i++)
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 1),
+            width: 5,
+            height: 5,
+            decoration: BoxDecoration(
+              color: AppColors.accent.withValues(
+                alpha: ((_controller.value * 3).floor() % 3) == i ? 1 : 0.35,
+              ),
+              shape: BoxShape.circle,
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
+/// Leera's loading sign: Lee thinking in a soft glow, its sprout swaying.
+class _ThinkingLee extends StatelessWidget {
+  const _ThinkingLee();
 
   @override
   Widget build(BuildContext context) => Center(
     child: Container(
       key: const ValueKey('thinking-lee'),
-      width: 150,
-      height: 120,
+      width: 148,
+      height: 148,
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppColors.highlight,
-        borderRadius: BorderRadius.circular(30),
+      decoration: const BoxDecoration(
+        color: Color(0xFF1F6470),
+        shape: BoxShape.circle,
       ),
       child: const Lee(
-        size: 100,
+        size: 112,
         mood: LeeMood.thinking,
         color: Color(0xFFFCF6F1),
         semanticLabel: 'Claude is correcting',
@@ -493,6 +690,7 @@ class _ThinkingBars extends StatelessWidget {
   );
 }
 
+/// A short message card, with an optional action under it.
 class _Message extends StatelessWidget {
   const _Message({
     super.key,

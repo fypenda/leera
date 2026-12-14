@@ -182,39 +182,67 @@ class _VoiceRecorderPanelState extends ConsumerState<VoiceRecorderPanel> {
       ),
     };
 
-    final textTheme = Theme.of(context).textTheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        body,
-        if (_denied)
-          Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.md),
-            child: Text(
+    // The redesign's stage: one dark card for every state of the take, so
+    // starting, speaking and listening back feel like the same place.
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 250),
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 20),
+      decoration: BoxDecoration(
+        color: _stageColor,
+        borderRadius: BorderRadius.circular(28),
+        boxShadow: AppShadows.lifted,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AnimatedSize(
+            duration: const Duration(milliseconds: 250),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: body,
+          ),
+          if (_denied)
+            _StageNote(
+              key: const ValueKey('microphone-denied'),
               '$appName may not use the microphone. Allow it in the Settings '
               'app, under $appName › Microphone, or switch to writing ✍️.',
-              key: const ValueKey('microphone-denied'),
-              textAlign: TextAlign.center,
-              style: textTheme.bodyMedium?.copyWith(
-                color: AppColors.coralStrong,
-              ),
             ),
-          ),
-        if (_failed)
-          Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.md),
-            child: Text(
+          if (_failed)
+            const _StageNote(
+              key: ValueKey('recording-failed'),
               'The recording did not work. Try again.',
-              key: const ValueKey('recording-failed'),
-              textAlign: TextAlign.center,
-              style: textTheme.bodyMedium?.copyWith(
-                color: AppColors.coralStrong,
-              ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
+}
+
+/// The dark stage behind the recorder, and its raised parts.
+const _stageColor = Color(0xFF1B2830);
+const _stageRaised = Color(0xFF2A3A44);
+const _stageMuted = Color(0xFFB7C4CA);
+
+/// A short warning on the stage.
+class _StageNote extends StatelessWidget {
+  const _StageNote(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: AppSpacing.md),
+    child: Text(
+      text,
+      textAlign: TextAlign.center,
+      style: const TextStyle(
+        fontSize: 14,
+        height: 1.4,
+        fontWeight: FontWeight.w600,
+        color: Color(0xFFF7B49A),
+      ),
+    ),
+  );
 }
 
 class _Ready extends StatelessWidget {
@@ -225,19 +253,54 @@ class _Ready extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
     return Column(
       children: [
-        Text('Ready when you are', style: textTheme.titleMedium),
         const SizedBox(height: AppSpacing.sm),
+        // Lee waits, headphones on, for the first word.
+        SizedBox(
+          height: 150,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Container(
+                width: 150,
+                height: 150,
+                decoration: const BoxDecoration(
+                  color: Color(0xFF24414B),
+                  shape: BoxShape.circle,
+                ),
+              ),
+              const Lee(
+                size: 112,
+                mood: LeeMood.listening,
+                color: Color(0xFFFCF6F1),
+                semanticLabel: null,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        const Text(
+          'Ready when you are',
+          style: TextStyle(
+            fontFamily: displayFontFamily,
+            fontSize: 22,
+            fontWeight: FontWeight.w800,
+            color: AppColors.surface,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xs + 2),
         Text(
           'Aim for about ${formatRecordingLength(target)}. Take a breath, '
           'then tap to start.',
           textAlign: TextAlign.center,
-          style: textTheme.bodyMedium,
+          style: const TextStyle(
+            fontSize: 15,
+            height: 1.4,
+            color: _stageMuted,
+          ),
         ),
-        const SizedBox(height: AppSpacing.xl),
+        const SizedBox(height: AppSpacing.lg),
         _BigRoundButton(
           key: const ValueKey('start-recording'),
           label: 'Start recording',
@@ -270,25 +333,15 @@ class _Recording extends StatelessWidget {
   final VoidCallback onResume;
   final VoidCallback onFinish;
 
-  static const _stage = Color(0xFF1B2830);
-  static const _raised = Color(0xFF2A3A44);
-
   @override
   Widget build(BuildContext context) {
     final over = elapsed > target;
     final progress = math.min(1.0, elapsed.inMilliseconds / target.inMilliseconds);
     const shown = 22;
 
-    // The redesign's stage: dark, Lee listening in a ring that fills with
-    // the time, the voice as a wave under it.
-    return Container(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 20),
-      decoration: BoxDecoration(
-        color: _stage,
-        borderRadius: BorderRadius.circular(28),
-        boxShadow: AppShadows.lifted,
-      ),
-      child: Column(
+    // Lee listening in a ring that fills with the time, the voice as a
+    // wave under it.
+    return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
@@ -297,7 +350,7 @@ class _Recording extends StatelessWidget {
                 height: 32,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 decoration: BoxDecoration(
-                  color: _raised,
+                  color: _stageRaised,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Row(
@@ -469,7 +522,6 @@ class _Recording extends StatelessWidget {
             ],
           ),
         ],
-      ),
     );
   }
 
@@ -489,21 +541,76 @@ class _Recorded extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Your recording', style: textTheme.titleMedium),
-        const SizedBox(height: AppSpacing.md),
-        RecordingPlayer(recording: recording),
+        Row(
+          children: [
+            Container(
+              width: 76,
+              height: 76,
+              alignment: Alignment.center,
+              decoration: const BoxDecoration(
+                color: Color(0xFF24414B),
+                shape: BoxShape.circle,
+              ),
+              child: const Lee(
+                size: 62,
+                mood: LeeMood.celebrating,
+                color: Color(0xFFFCF6F1),
+                semanticLabel: null,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Your recording',
+                    style: TextStyle(
+                      fontFamily: displayFontFamily,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.surface,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    onRecordAgain == null
+                        ? 'Listen back to it.'
+                        : 'Listen back, then send it, or record a new take.',
+                    style: const TextStyle(
+                      fontSize: 14,
+                      height: 1.35,
+                      color: _stageMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        RecordingPlayer(recording: recording, dark: true),
         if (onRecordAgain case final recordAgain?) ...[
           const SizedBox(height: AppSpacing.md),
-          Center(
-            child: TextButton(
+          SizedBox(
+            height: 50,
+            child: OutlinedButton.icon(
               key: const ValueKey('record-again'),
               onPressed: recordAgain,
-              child: const Text('Record again'),
+              icon: const Icon(Icons.refresh_rounded, size: 20),
+              label: const Text('Record again'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.surface,
+                side: const BorderSide(color: Color(0xFF3E525D), width: 1.5),
+                shape: const StadiumBorder(),
+                textStyle: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
             ),
           ),
         ],
@@ -514,9 +621,16 @@ class _Recorded extends StatelessWidget {
 
 /// Listening to a kept recording: play or pause, and how far along it is.
 class RecordingPlayer extends ConsumerStatefulWidget {
-  const RecordingPlayer({super.key, required this.recording});
+  const RecordingPlayer({
+    super.key,
+    required this.recording,
+    this.dark = false,
+  });
 
   final SessionRecording recording;
+
+  /// On the recorder's dark stage rather than a white card.
+  final bool dark;
 
   @override
   ConsumerState<RecordingPlayer> createState() => _RecordingPlayerState();
@@ -603,11 +717,12 @@ class _RecordingPlayerState extends ConsumerState<RecordingPlayer> {
     final textTheme = Theme.of(context).textTheme;
     final length = widget.recording.duration;
 
+    final dark = widget.dark;
     return Container(
       key: const ValueKey('recording-player'),
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: AppColors.background,
+        color: dark ? _stageRaised : AppColors.background,
         borderRadius: BorderRadius.circular(AppRadii.md),
       ),
       child: Row(
@@ -616,6 +731,12 @@ class _RecordingPlayerState extends ConsumerState<RecordingPlayer> {
             key: const ValueKey('play-recording'),
             tooltip: _playing ? 'Pause' : 'Listen',
             onPressed: _toggle,
+            style: dark
+                ? IconButton.styleFrom(
+                    backgroundColor: AppColors.accent,
+                    foregroundColor: AppColors.ink,
+                  )
+                : null,
             icon: Icon(
               _playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
             ),
@@ -632,7 +753,10 @@ class _RecordingPlayerState extends ConsumerState<RecordingPlayer> {
                         _position.inMilliseconds / length.inMilliseconds,
                       ),
                 minHeight: 6,
-                backgroundColor: AppColors.surfaceMuted,
+                color: dark ? AppColors.accent : null,
+                backgroundColor: dark
+                    ? const Color(0xFF3E525D)
+                    : AppColors.surfaceMuted,
               ),
             ),
           ),
@@ -641,7 +765,13 @@ class _RecordingPlayerState extends ConsumerState<RecordingPlayer> {
             '${formatRecordingLength(_position)} / '
             '${formatRecordingLength(length)}',
             key: const ValueKey('recording-length'),
-            style: textTheme.bodyMedium,
+            style: dark
+                ? const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: _stageMuted,
+                  )
+                : textTheme.bodyMedium,
           ),
         ],
       ),
@@ -669,24 +799,85 @@ class _BigRoundButton extends StatelessWidget {
       child: Semantics(
         button: true,
         label: label,
-        child: Material(
-          color: onTap == null ? AppColors.surfaceMuted : AppColors.coral,
-          shape: const CircleBorder(
-            side: BorderSide(color: AppColors.coralSoft, width: 6),
-          ),
-          child: InkWell(
-            onTap: onTap,
-            customBorder: const CircleBorder(),
-            child: SizedBox(
-              width: 108,
-              height: 108,
-              child: Icon(icon, size: 40, color: AppColors.surface),
-            ),
+        child: SizedBox.square(
+          dimension: 132,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              if (onTap != null) const _Halo(),
+              Material(
+                color: onTap == null ? _stageRaised : AppColors.accent,
+                shape: const CircleBorder(),
+                elevation: 0,
+                child: InkWell(
+                  onTap: onTap,
+                  customBorder: const CircleBorder(),
+                  child: SizedBox(
+                    width: 96,
+                    height: 96,
+                    child: Icon(
+                      icon,
+                      size: 40,
+                      color: onTap == null ? _stageMuted : AppColors.ink,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
+}
+
+/// A peach halo breathing around the start button: tap me.
+class _Halo extends StatefulWidget {
+  const _Halo();
+
+  @override
+  State<_Halo> createState() => _HaloState();
+}
+
+class _HaloState extends State<_Halo> with SingleTickerProviderStateMixin {
+  late final _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1800),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (motionOn(context)) {
+      if (!_controller.isAnimating) _controller.repeat();
+    } else {
+      _controller.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: AnimatedBuilder(
+      animation: _controller,
+      builder: (context, _) {
+        final t = Curves.easeOut.transform(_controller.value);
+        return Container(
+          width: 96 + 36 * t,
+          height: 96 + 36 * t,
+          decoration: BoxDecoration(
+            color: AppColors.accent.withValues(alpha: 0.35 * (1 - t)),
+            shape: BoxShape.circle,
+          ),
+        );
+      },
+    ),
+  );
 }
 
 /// The ring around Lee: a dark track, filled in peach with the time.

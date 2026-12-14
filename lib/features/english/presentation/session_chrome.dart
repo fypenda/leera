@@ -148,6 +148,9 @@ class BottomActionButton extends StatelessWidget {
       style: FilledButton.styleFrom(
         backgroundColor: AppColors.ink,
         foregroundColor: AppColors.surface,
+        // Still readable while it waits, on cream as on teal.
+        disabledBackgroundColor: AppColors.ink.withValues(alpha: 0.14),
+        disabledForegroundColor: AppColors.ink.withValues(alpha: 0.55),
         shape: const StadiumBorder(),
         textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
       ),
