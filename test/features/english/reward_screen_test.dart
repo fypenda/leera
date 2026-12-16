@@ -9,9 +9,13 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
-        home: MediaQuery(
-          data: const MediaQueryData(disableAnimations: true),
-          child: Builder(
+        // Above the navigator, so the reward's own route has no looping
+        // motion either: around `home` only, it would not reach it.
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(disableAnimations: true),
+          child: child!,
+        ),
+        home: Builder(
             builder: (context) => Scaffold(
               body: TextButton(
                 onPressed: () => showRewardScreen(
@@ -27,7 +31,6 @@ void main() {
               ),
             ),
           ),
-        ),
       ),
     );
     await tester.tap(find.text('open'));
