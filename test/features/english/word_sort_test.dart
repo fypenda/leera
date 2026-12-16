@@ -48,10 +48,12 @@ void main() {
         ),
       );
     });
-    container.read(routerProvider).goNamed(
-      englishFeedbackRouteName,
-      pathParameters: {englishSessionParameter: session.id},
-    );
+    container
+        .read(routerProvider)
+        .goNamed(
+          englishFeedbackRouteName,
+          pathParameters: {englishSessionParameter: session.id},
+        );
     await settle(tester);
 
     expect(_key('review-cards'), findsOneWidget);

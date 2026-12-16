@@ -26,10 +26,10 @@ void main() {
     expect(weeks.last.average, closeTo(7.6, 0.001));
     expect(weeks[4].monday, CalendarDate(2026, 9, 14));
     expect(weeks[4].average, closeTo(7.6, 0.001));
-    expect(
-      [for (final (i, week) in weeks.indexed) if (i != 4 && i != 7) week.average],
-      everyElement(isNull),
-    );
+    expect([
+      for (final (i, week) in weeks.indexed)
+        if (i != 4 && i != 7) week.average,
+    ], everyElement(isNull));
   });
 
   test('no focus area before the first correction', () {

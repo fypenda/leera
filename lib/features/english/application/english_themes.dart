@@ -34,6 +34,7 @@ final catalogThemesProvider = Provider<List<(String, int)>>((ref) {
       counts[theme] = (counts[theme] ?? 0) + 1;
     }
   }
-  return [for (final MapEntry(:key, :value) in counts.entries) (key, value)]
-    ..sort((a, b) => b.$2 != a.$2 ? b.$2.compareTo(a.$2) : a.$1.compareTo(b.$1));
+  return [
+    for (final MapEntry(:key, :value) in counts.entries) (key, value),
+  ]..sort((a, b) => b.$2 != a.$2 ? b.$2.compareTo(a.$2) : a.$1.compareTo(b.$1));
 });

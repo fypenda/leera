@@ -45,7 +45,9 @@ class PracticeStats {
   int get completedThisWeek {
     final monday = today.startOfWeek;
     return completed.where((session) {
-      final offset = monday.daysUntil(CalendarDate.ofLocal(session.completedAt!));
+      final offset = monday.daysUntil(
+        CalendarDate.ofLocal(session.completedAt!),
+      );
       return offset >= 0 && offset < DateTime.daysPerWeek;
     }).length;
   }

@@ -24,10 +24,8 @@ class InMemorySessionStore implements SessionStore {
   Future<void> clear() async => session = null;
 }
 
-Session testSession() => Session(
-  accessToken: 'test-session',
-  expiresAt: DateTime.utc(2026, 11, 4),
-);
+Session testSession() =>
+    Session(accessToken: 'test-session', expiresAt: DateTime.utc(2026, 11, 4));
 
 Quota testQuota({Plan plan = Plan.free, int used = 0, int limit = 1}) => Quota(
   plan: plan,

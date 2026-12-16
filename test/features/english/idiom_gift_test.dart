@@ -43,7 +43,14 @@ void main() {
 
     final first = idiomBank.first;
     expect(_key('gift-card'), findsOneWidget);
-    expect(find.text(first.expression), findsOneWidget);
+    // On the card; Today, behind it, already shows it opened.
+    expect(
+      find.descendant(
+        of: _key('gift-card'),
+        matching: find.text(first.expression),
+      ),
+      findsOneWidget,
+    );
     await _tap(tester, _key('gift-keep'));
 
     // Back on Today, opened and kept.

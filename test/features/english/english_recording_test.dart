@@ -36,10 +36,12 @@ Future<PracticeSession> _presenting(
     () => repository.start(topicId: 'jazz', format: format),
   );
   await runInApp(tester, () => repository.startPresenting(session.id));
-  container.read(routerProvider).goNamed(
-    englishRestitutionRouteName,
-    pathParameters: {englishSessionParameter: session.id},
-  );
+  container
+      .read(routerProvider)
+      .goNamed(
+        englishRestitutionRouteName,
+        pathParameters: {englishSessionParameter: session.id},
+      );
   await settle(tester);
   return session;
 }
@@ -49,10 +51,8 @@ Future<Map<String, SessionRecording>> _stored(
   ProviderContainer container,
 ) => runInApp(
   tester,
-  () => container
-      .read(practiceSessionRepositoryProvider)
-      .watchRecordings()
-      .first,
+  () =>
+      container.read(practiceSessionRepositoryProvider).watchRecordings().first,
 );
 
 /// As if the take had run to [elapsed].
@@ -65,10 +65,8 @@ Future<void> _speak(
   await settle(tester);
 }
 
-String _recordingTime(WidgetTester tester) => tester
-    .widget<Text>(_key('recording-time'))
-    .textSpan!
-    .toPlainText();
+String _recordingTime(WidgetTester tester) =>
+    tester.widget<Text>(_key('recording-time')).textSpan!.toPlainText();
 
 bool _canSend(WidgetTester tester) =>
     tester.widget<FilledButton>(_key('send-for-feedback')).onPressed != null;

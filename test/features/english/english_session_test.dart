@@ -61,9 +61,7 @@ void main() {
     ('iPad', iPadLandscape),
     ('a phone', iPhonePortrait),
   ]) {
-    appTest('a whole session runs from the home page on $name', (
-      tester,
-    ) async {
+    appTest('a whole session runs from the home page on $name', (tester) async {
       final container = await _pumpApp(tester, size);
 
       await _drawTopic(tester);

@@ -242,7 +242,8 @@ class _FeedbackForSessionState extends ConsumerState<_FeedbackForSession> {
               'nothing to correct. Record or write your next one to get a '
               'correction.',
         ),
-      _ when session.presentation == null &&
+      _
+          when session.presentation == null &&
               transcript == null &&
               _transcriptionFailure != null =>
         _Message(
@@ -320,7 +321,8 @@ class _FeedbackForSessionState extends ConsumerState<_FeedbackForSession> {
         return _Waiting(
           key: const ValueKey('feedback-loading'),
           title: 'Claude is reading your presentation…',
-          text: 'This takes a few seconds. Stay here, or come back later: '
+          text:
+              'This takes a few seconds. Stay here, or come back later: '
               'your presentation is saved.',
           steps: session.presentation == null ? _spokenSteps : _writtenSteps,
           current: session.presentation == null ? 1 : 0,
@@ -337,82 +339,90 @@ class _FeedbackForSessionState extends ConsumerState<_FeedbackForSession> {
       child: Scaffold(
         body: Stack(
           children: [
-            Positioned.fill(child: SafeArea(
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: Column(
-                children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.xl,
-                        AppSpacing.md,
-                        AppSpacing.xl,
-                        AppSpacing.xl,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Row(
-                            children: [
-                              RoundIconButton(
-                                key: const ValueKey('session-leave'),
-                                icon: Icons.close_rounded,
-                                label: 'Close',
-                                onTap: close,
-                              ),
-                              const Expanded(child: StepDots(current: 2)),
-                              const SizedBox(width: 44),
-                            ],
-                          ),
-                          const SizedBox(height: AppSpacing.lg),
-                          if (body is _Correction) ...[
-                            body.header(context),
-                            const SizedBox(height: AppSpacing.lg),
-                            body,
-                          ] else ...[
-                            const StepEyebrow(
-                              icon: Icons.auto_awesome_rounded,
-                              label: 'Step 3 · Feedback',
+            Positioned.fill(
+              child: SafeArea(
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 560),
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.fromLTRB(
+                              AppSpacing.xl,
+                              AppSpacing.md,
+                              AppSpacing.xl,
+                              AppSpacing.xl,
                             ),
-                            const SizedBox(height: AppSpacing.md),
-                            body,
-                          ],
-                          if (session.presentation case final presentation?) ...[
-                            const SizedBox(height: AppSpacing.lg + 4),
-                            _WhatYouWrote(presentation),
-                          ] else if (player != null) ...[
-                            const SizedBox(height: AppSpacing.lg + 4),
-                            _WhatYouSaid(player: player, transcript: transcript),
-                          ],
-                        ],
-                      ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Row(
+                                  children: [
+                                    RoundIconButton(
+                                      key: const ValueKey('session-leave'),
+                                      icon: Icons.close_rounded,
+                                      label: 'Close',
+                                      onTap: close,
+                                    ),
+                                    const Expanded(child: StepDots(current: 2)),
+                                    const SizedBox(width: 44),
+                                  ],
+                                ),
+                                const SizedBox(height: AppSpacing.lg),
+                                if (body is _Correction) ...[
+                                  body.header(context),
+                                  const SizedBox(height: AppSpacing.lg),
+                                  body,
+                                ] else ...[
+                                  const StepEyebrow(
+                                    icon: Icons.auto_awesome_rounded,
+                                    label: 'Step 3 · Feedback',
+                                  ),
+                                  const SizedBox(height: AppSpacing.md),
+                                  body,
+                                ],
+                                if (session.presentation
+                                    case final presentation?) ...[
+                                  const SizedBox(height: AppSpacing.lg + 4),
+                                  _WhatYouWrote(presentation),
+                                ] else if (player != null) ...[
+                                  const SizedBox(height: AppSpacing.lg + 4),
+                                  _WhatYouSaid(
+                                    player: player,
+                                    transcript: transcript,
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(
+                            AppSpacing.xl,
+                            AppSpacing.sm,
+                            AppSpacing.xl,
+                            AppSpacing.lg,
+                          ),
+                          child: BottomActionButton(
+                            buttonKey: const ValueKey('feedback-done'),
+                            // While Claude works, leaving is "later", not "done".
+                            label: body is _Waiting
+                                ? 'Come back later'
+                                : 'Done',
+                            icon: body is _Waiting
+                                ? Icons.schedule_rounded
+                                : Icons.check_rounded,
+                            onTap: close,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.xl,
-                      AppSpacing.sm,
-                      AppSpacing.xl,
-                      AppSpacing.lg,
-                    ),
-                    child: BottomActionButton(
-                      buttonKey: const ValueKey('feedback-done'),
-                      // While Claude works, leaving is "later", not "done".
-                      label: body is _Waiting ? 'Come back later' : 'Done',
-                      icon: body is _Waiting
-                          ? Icons.schedule_rounded
-                          : Icons.check_rounded,
-                      onTap: close,
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
-          ),
-        )),
             // Earned: a mean of 7 or more, on a correction just received.
             if (celebrate)
               const Positioned.fill(
@@ -957,7 +967,9 @@ class _Correction extends StatelessWidget {
                   const SizedBox(height: AppSpacing.sm),
                   Text(
                     question,
-                    style: textTheme.bodyMedium?.copyWith(color: AppColors.text),
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: AppColors.text,
+                    ),
                   ),
                 ],
               ],
@@ -1122,28 +1134,34 @@ class _LevelBoxState extends State<_LevelBox> {
           color: AppColors.highlight,
           borderRadius: BorderRadius.circular(22),
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              _climbing ?? widget.level,
-              style: const TextStyle(
-                fontFamily: displayFontFamily,
-                fontSize: 28,
-                fontWeight: FontWeight.w800,
-                height: 1,
-                color: AppColors.ink,
+        padding: const EdgeInsets.all(6),
+        // Scaled down rather than cut off, for a long level or large text.
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                _climbing ?? widget.level,
+                maxLines: 1,
+                style: const TextStyle(
+                  fontFamily: displayFontFamily,
+                  fontSize: 28,
+                  fontWeight: FontWeight.w800,
+                  height: 1,
+                  color: AppColors.ink,
+                ),
               ),
-            ),
-            const Text(
-              'estimated',
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: AppColors.ink,
+              const Text(
+                'estimated',
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.ink,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -1221,10 +1239,7 @@ class _CorrectionCard extends StatelessWidget {
           line(
             Icons.lightbulb_outline_rounded,
             AppColors.textMuted,
-            Text(
-              correction.explanation,
-              style: base.copyWith(fontSize: 12),
-            ),
+            Text(correction.explanation, style: base.copyWith(fontSize: 12)),
           ),
         ],
       ),

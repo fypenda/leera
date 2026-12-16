@@ -34,17 +34,23 @@ void main() {
     });
 
     test('known again moves up a box, up to the last', () {
-      expect(_answer(_review('chokepoint', box: 2, dueOn: _today), knew: true)
-          .dueOn, CalendarDate(2026, 10, 19));
-      final last = _answer(_review('chokepoint', box: 5, dueOn: _today),
-          knew: true);
+      expect(
+        _answer(_review('chokepoint', box: 2, dueOn: _today), knew: true).dueOn,
+        CalendarDate(2026, 10, 19),
+      );
+      final last = _answer(
+        _review('chokepoint', box: 5, dueOn: _today),
+        knew: true,
+      );
       expect(last.box, 5);
       expect(last.dueOn, _today.addDays(60));
     });
 
     test('missed goes back to the first box: back tomorrow', () {
-      final review = _answer(_review('chokepoint', box: 4, dueOn: _today),
-          knew: false);
+      final review = _answer(
+        _review('chokepoint', box: 4, dueOn: _today),
+        knew: false,
+      );
       expect(review.box, 0);
       expect(review.dueOn, CalendarDate(2026, 10, 6));
     });
@@ -67,8 +73,10 @@ void main() {
       [for (final w in reviewQueue(words, reviews, _today)) w.key],
       ['long overdue', 'due today', 'new'],
     );
-    expect(reviewQueue(words, reviews, _today, limit: 1).single.key,
-        'long overdue');
+    expect(
+      reviewQueue(words, reviews, _today, limit: 1).single.key,
+      'long overdue',
+    );
   });
 
   test('words the person knows never come up', () {

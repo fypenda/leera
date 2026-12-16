@@ -37,7 +37,7 @@ flutter run --dart-define=LEERA_API_URL=http://localhost:8080
 ```
 
 The app opens on Sign in with Apple, then talks to the backend at
-`LEERA_API_URL` (`http://localhost:8080` when not given). Sign in with Apple
+`LEERA_API_URL` (the ngrok tunnel `https://devouring-sheep-unbaked.ngrok-free.dev` when not given). Sign in with Apple
 needs the capability on the App ID in the Apple Developer account
 (`ios/Runner/Runner.entitlements` already asks for it) and a device or
 simulator signed in to an Apple ID.

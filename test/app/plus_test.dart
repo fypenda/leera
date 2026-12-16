@@ -37,9 +37,7 @@ class _Store implements Purchases {
 }
 
 void main() {
-  appTest('with no correction left, Today leads to Leera Plus', (
-    tester,
-  ) async {
+  appTest('with no correction left, Today leads to Leera Plus', (tester) async {
     await pumpEnglishApp(
       tester,
       iPhonePortrait,
@@ -50,8 +48,10 @@ void main() {
 
     expect(find.byType(PlusPage), findsOneWidget);
     // Until the store is set up, there is no price and nothing to buy.
-    expect(find.text('Price set on the App Store · 7-day free trial'),
-        findsOneWidget);
+    expect(
+      find.text('Price set on the App Store · 7-day free trial'),
+      findsOneWidget,
+    );
     await _tap(tester, _key('plus-subscribe'));
     expect(find.textContaining('not on sale yet'), findsOneWidget);
     expect(tester.takeException(), isNull);

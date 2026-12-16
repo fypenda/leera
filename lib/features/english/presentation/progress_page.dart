@@ -409,16 +409,16 @@ class _Bar extends StatelessWidget {
                     ? 4
                     : (average / 10 * area).clamp(4.0, area),
                 builder: (height) => Container(
-                height: height,
-                decoration: BoxDecoration(
-                  color: average == null
-                      ? AppColors.surfaceMuted.withValues(alpha: 0.5)
-                      : current
-                      ? AppColors.highlight
-                      : AppColors.surfaceMuted,
-                  borderRadius: BorderRadius.circular(8),
+                  height: height,
+                  decoration: BoxDecoration(
+                    color: average == null
+                        ? AppColors.surfaceMuted.withValues(alpha: 0.5)
+                        : current
+                        ? AppColors.highlight
+                        : AppColors.surfaceMuted,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
                 ),
-              ),
               ),
             ),
           ),
@@ -552,15 +552,15 @@ class _Total extends StatelessWidget {
               ),
             ),
             null => Text(
-            value,
-            style: const TextStyle(
-              fontFamily: displayFontFamily,
-              fontSize: 22,
-              fontWeight: FontWeight.w800,
-              height: 1,
-              color: AppColors.ink,
+              value,
+              style: const TextStyle(
+                fontFamily: displayFontFamily,
+                fontSize: 22,
+                fontWeight: FontWeight.w800,
+                height: 1,
+                color: AppColors.ink,
+              ),
             ),
-          ),
           },
         ),
         const SizedBox(height: AppSpacing.sm),

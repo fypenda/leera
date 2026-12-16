@@ -185,8 +185,7 @@ class _LeeState extends State<Lee> with TickerProviderStateMixin {
           final hop = math.sin(_part(e, 0.85, 1) * math.pi);
 
           final dy = switch (mood) {
-            LeeMood.happy || LeeMood.sleepy =>
-              -0.04 * (1 - math.cos(loop)) / 2,
+            LeeMood.happy || LeeMood.sleepy => -0.04 * (1 - math.cos(loop)) / 2,
             LeeMood.listening => -0.02 * (1 - math.cos(loop * 2)) / 2,
             LeeMood.thinking => -0.06 * (1 - math.cos(loop * 3)) / 2,
             LeeMood.celebrating => -0.1 * (1 - math.cos(loop * 4)).abs() / 2,

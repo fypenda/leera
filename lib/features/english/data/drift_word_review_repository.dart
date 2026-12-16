@@ -1,5 +1,3 @@
-import 'package:drift/drift.dart';
-
 import '../../../core/database/app_database.dart';
 import '../domain/word_review.dart';
 import '../domain/word_review_repository.dart';
@@ -11,8 +9,10 @@ class DriftWordReviewRepository implements WordReviewRepository {
   final AppDatabase _db;
 
   @override
-  Stream<Map<String, WordReview>> watchReviews() =>
-      _db.select(_db.wordReviews).watch().map(
+  Stream<Map<String, WordReview>> watchReviews() => _db
+      .select(_db.wordReviews)
+      .watch()
+      .map(
         (rows) => {
           for (final row in rows)
             row.expressionKey: WordReview(

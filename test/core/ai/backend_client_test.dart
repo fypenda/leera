@@ -172,7 +172,10 @@ void main() {
   test('nothing is sent when signed out', () async {
     final signedOutClient = BackendClient(backend.url, () async => null);
 
-    await expectLater(signedOutClient.quota(), _fails(BackendFailure.signedOut));
+    await expectLater(
+      signedOutClient.quota(),
+      _fails(BackendFailure.signedOut),
+    );
     expect(backend.method, isNull);
   });
 
@@ -193,7 +196,11 @@ void main() {
     ),
     (429, '{"code":"rate_limited","message":"x"}', BackendFailure.rateLimited),
     (422, '{"code":"ai_refused","message":"x"}', BackendFailure.aiRefused),
-    (502, '{"code":"ai_unavailable","message":"x"}', BackendFailure.aiUnavailable),
+    (
+      502,
+      '{"code":"ai_unavailable","message":"x"}',
+      BackendFailure.aiUnavailable,
+    ),
     (
       502,
       '{"code":"ai_invalid_response","message":"x"}',
@@ -254,10 +261,19 @@ void main() {
         limit: limit,
         resetsAt: DateTime.utc(2026, 10, 26),
       );
-      expect(describeQuota(quota(Plan.free, 0, 1)), '1 correction left this week');
-      expect(describeQuota(quota(Plan.free, 1, 1)), 'No corrections left this week');
+      expect(
+        describeQuota(quota(Plan.free, 0, 1)),
+        '1 correction left this week',
+      );
+      expect(
+        describeQuota(quota(Plan.free, 1, 1)),
+        'No corrections left this week',
+      );
       expect(describeQuota(quota(Plan.plus, 1, 3)), '2 corrections left today');
-      expect(describeQuota(quota(Plan.plus, 5, 3)), 'No corrections left today');
+      expect(
+        describeQuota(quota(Plan.plus, 5, 3)),
+        'No corrections left today',
+      );
       expect(
         describeQuota(quota(Plan.dev, 40, 2147483647)),
         'Unlimited corrections (developer)',

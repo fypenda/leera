@@ -128,14 +128,15 @@ class _Card extends StatelessWidget {
   );
 }
 
-Widget _badge({required Color color, required Widget child}) => AnimatedContainer(
-  duration: const Duration(milliseconds: 200),
-  width: 44,
-  height: 44,
-  alignment: Alignment.center,
-  decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-  child: child,
-);
+Widget _badge({required Color color, required Widget child}) =>
+    AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      width: 44,
+      height: 44,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+      child: child,
+    );
 
 class LevelChoices extends StatelessWidget {
   const LevelChoices({super.key, required this.level, required this.onChanged});
@@ -181,7 +182,10 @@ class GoalChoices extends StatelessWidget {
   static const _looks = {
     LearnerGoal.work: (Icons.work_outline_rounded, AppColors.accentSoft),
     LearnerGoal.studies: (Icons.school_outlined, AppColors.primarySoft),
-    LearnerGoal.exam: (Icons.assignment_turned_in_outlined, AppColors.coralSoft),
+    LearnerGoal.exam: (
+      Icons.assignment_turned_in_outlined,
+      AppColors.coralSoft,
+    ),
     LearnerGoal.travel: (Icons.flight_takeoff_rounded, AppColors.accentSoft),
     LearnerGoal.everyday: (Icons.favorite_border_rounded, AppColors.coralSoft),
   };
@@ -557,13 +561,15 @@ class _RhythmPickerState extends State<RhythmPicker> {
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),
-                  Text(
-                    plan.days.isEmpty
-                        ? 'Choose at least one day'
-                        : 'One session on each day you chose',
-                    style: const TextStyle(
-                      fontSize: 14,
-                      color: AppColors.textMuted,
+                  Flexible(
+                    child: Text(
+                      plan.days.isEmpty
+                          ? 'Choose at least one day'
+                          : 'One session on each day you chose',
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: AppColors.textMuted,
+                      ),
                     ),
                   ),
                 ],
@@ -607,23 +613,27 @@ class _FirstLanguageChoicesState extends State<FirstLanguageChoices> {
     super.dispose();
   }
 
-  Widget _chip(String label, {required bool selected, required VoidCallback onTap, Key? key}) =>
-      ChoiceChip(
-        key: key,
-        label: Text(label),
-        selected: selected,
-        showCheckmark: false,
-        selectedColor: AppColors.primarySoft,
-        backgroundColor: AppColors.surface,
-        side: BorderSide(
-          color: selected ? AppColors.primary : AppColors.surfaceMuted,
-        ),
-        shape: const StadiumBorder(),
-        onSelected: (_) {
-          Haptics.selection();
-          onTap();
-        },
-      );
+  Widget _chip(
+    String label, {
+    required bool selected,
+    required VoidCallback onTap,
+    Key? key,
+  }) => ChoiceChip(
+    key: key,
+    label: Text(label),
+    selected: selected,
+    showCheckmark: false,
+    selectedColor: AppColors.primarySoft,
+    backgroundColor: AppColors.surface,
+    side: BorderSide(
+      color: selected ? AppColors.primary : AppColors.surfaceMuted,
+    ),
+    shape: const StadiumBorder(),
+    onSelected: (_) {
+      Haptics.selection();
+      onTap();
+    },
+  );
 
   @override
   Widget build(BuildContext context) => Column(
@@ -640,9 +650,7 @@ class _FirstLanguageChoicesState extends State<FirstLanguageChoices> {
               selected: !_other && widget.language == language,
               onTap: () {
                 setState(() => _other = false);
-                widget.onChanged(
-                  widget.language == language ? null : language,
-                );
+                widget.onChanged(widget.language == language ? null : language);
               },
             ),
           _chip(

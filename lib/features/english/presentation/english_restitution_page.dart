@@ -157,7 +157,8 @@ class _PresentationState extends ConsumerState<_Presentation> {
                                 // recording first.
                                 onTap: _recordingBusy
                                     ? null
-                                    : () => setState(() => _writing = !_writing),
+                                    : () =>
+                                          setState(() => _writing = !_writing),
                               ),
                             ],
                           ),
@@ -309,9 +310,8 @@ String _writingInstruction(RestitutionFormat format) => format.spoken
 /// How many words to aim for, when the format says so: "250 to 350 words"
 /// aims for 250. Null when it counts in something else, or nothing.
 int? _targetWords(RestitutionFormat format) {
-  final match = RegExp(
-    r'(\d+)(?: to \d+)? words',
-  ).firstMatch(format.constraint);
+  final match = RegExp(r'(\d+)(?: to \d+)? words')
+      .firstMatch(format.constraint);
   return match == null ? null : int.parse(match.group(1)!);
 }
 
@@ -336,11 +336,17 @@ class _Outline extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.explore_outlined, size: 18, color: AppColors.ink),
+              const Icon(
+                Icons.explore_outlined,
+                size: 18,
+                color: AppColors.ink,
+              ),
               const SizedBox(width: AppSpacing.sm),
-              Text(
-                'To help you structure it',
-                style: textTheme.titleMedium?.copyWith(fontSize: 15),
+              Expanded(
+                child: Text(
+                  'To help you structure it',
+                  style: textTheme.titleMedium?.copyWith(fontSize: 15),
+                ),
               ),
             ],
           ),

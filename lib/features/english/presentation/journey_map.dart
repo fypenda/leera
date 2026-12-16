@@ -49,7 +49,9 @@ class JourneyMap extends ConsumerWidget {
     WidgetRef ref,
     int milestone,
   ) async {
-    final gems = await ref.read(rewardActionsProvider).openJourneyChest(milestone);
+    final gems = await ref
+        .read(rewardActionsProvider)
+        .openJourneyChest(milestone);
     if (gems <= 0 || !context.mounted) return;
     Haptics.success();
     ScaffoldMessenger.of(context).showSnackBar(

@@ -37,7 +37,10 @@ void main() {
     expect(WeeklyPlan.decode(''), isNull);
     expect(WeeklyPlan.decode('25|1,2'), isNull);
     expect(WeeklyPlan.decode('20|'), isNull);
-    expect(WeeklyPlan.decode('20|0,3,9'), const WeeklyPlan(minutes: 20, days: {3}));
+    expect(
+      WeeklyPlan.decode('20|0,3,9'),
+      const WeeklyPlan(minutes: 20, days: {3}),
+    );
   });
 
   test('an old pace still gives a week', () {
@@ -46,7 +49,10 @@ void main() {
       const WeeklyPlan(minutes: 10, days: {1, 3, 5}),
     );
     expect(WeeklyPlan.stored(pace: 'regular'), WeeklyPlan.standard);
-    expect(WeeklyPlan.stored(plan: '30|6,7', pace: 'regular')?.daysLabel, 'Weekends');
+    expect(
+      WeeklyPlan.stored(plan: '30|6,7', pace: 'regular')?.daysLabel,
+      'Weekends',
+    );
     expect(WeeklyPlan.stored(), isNull);
   });
 

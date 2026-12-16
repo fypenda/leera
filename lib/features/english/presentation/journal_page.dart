@@ -183,7 +183,8 @@ class _ReviewEntry extends ConsumerWidget {
       child: InkWell(
         key: const ValueKey('journal-review'),
         borderRadius: BorderRadius.circular(24),
-        onTap: () => context.pushNamed(locked ? plusRouteName : reviewRouteName),
+        onTap: () =>
+            context.pushNamed(locked ? plusRouteName : reviewRouteName),
         child: Padding(
           padding: const EdgeInsets.all(18),
           child: Row(
@@ -234,7 +235,9 @@ class _ReviewEntry extends ConsumerWidget {
                 ),
               ),
               Icon(
-                locked ? Icons.lock_outline_rounded : Icons.chevron_right_rounded,
+                locked
+                    ? Icons.lock_outline_rounded
+                    : Icons.chevron_right_rounded,
                 color: AppColors.background,
               ),
             ],

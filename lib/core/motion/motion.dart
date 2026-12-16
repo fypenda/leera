@@ -322,7 +322,10 @@ class _FlipInState extends State<FlipIn> with SingleTickerProviderStateMixin {
     duration: const Duration(milliseconds: 700),
   );
   late final _turn = TweenSequence<double>([
-    TweenSequenceItem(tween: Tween(begin: math.pi / 2.05, end: -0.14), weight: 60),
+    TweenSequenceItem(
+      tween: Tween(begin: math.pi / 2.05, end: -0.14),
+      weight: 60,
+    ),
     TweenSequenceItem(tween: Tween(begin: -0.14, end: 0), weight: 40),
   ]).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
   var _started = false;

@@ -65,7 +65,11 @@ Map<CalendarDate, IdiomGift> parseGifts(String? stored) {
     if (parts.length != 3 || parts[1].isEmpty) continue;
     try {
       final day = CalendarDate.parse(parts[0]);
-      gifts[day] = IdiomGift(day: day, idiomId: parts[1], kept: parts[2] == '1');
+      gifts[day] = IdiomGift(
+        day: day,
+        idiomId: parts[1],
+        kept: parts[2] == '1',
+      );
     } on FormatException {
       continue;
     } on ArgumentError {
@@ -98,12 +102,12 @@ Idiom idiomOfTheDay(
   for (final idiom in bank) {
     if (!last.containsKey(idiom.id)) return idiom;
   }
-  return bank.reduce(
-    (a, b) => last[b.id]!.compareTo(last[a.id]!) < 0 ? b : a,
-  );
+  return bank.reduce((a, b) => last[b.id]!.compareTo(last[a.id]!) < 0 ? b : a);
 }
 
 /// The day's expression opens once something was done that day: a
 /// session finished, or a review round.
-bool giftUnlocked({required bool practisedToday, required bool reviewedToday}) =>
-    practisedToday || reviewedToday;
+bool giftUnlocked({
+  required bool practisedToday,
+  required bool reviewedToday,
+}) => practisedToday || reviewedToday;

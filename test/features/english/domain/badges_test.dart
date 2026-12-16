@@ -21,13 +21,16 @@ void main() {
       wordsKept: 30,
       topicsByWorld: const {TopicWorld.nature: 3, TopicWorld.history: 2},
     );
-    expect([for (final b in earned) b.name], [
-      'First steps',
-      'On fire',
-      'Word keeper',
-      'Ten topics',
-      'Nature Explorer',
-    ]);
+    expect(
+      [for (final b in earned) b.name],
+      [
+        'First steps',
+        'On fire',
+        'Word keeper',
+        'Ten topics',
+        'Nature Explorer',
+      ],
+    );
   });
 
   test('every badge is found by its id', () {

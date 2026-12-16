@@ -71,7 +71,9 @@ class _RewardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final shown = score.toStringAsFixed(score.truncateToDouble() == score ? 0 : 1);
+    final shown = score.toStringAsFixed(
+      score.truncateToDouble() == score ? 0 : 1,
+    );
     return Material(
       key: const ValueKey('reward-screen'),
       color: AppColors.background,
@@ -94,7 +96,10 @@ class _RewardScreen extends StatelessWidget {
                         height: 230,
                         child: Stack(
                           alignment: Alignment.center,
-                          children: [_Rays(), Lee(size: 170, mood: LeeMood.celebrating)],
+                          children: [
+                            _Rays(),
+                            Lee(size: 170, mood: LeeMood.celebrating),
+                          ],
                         ),
                       ),
                       RiseIn(
@@ -192,7 +197,8 @@ class _RewardScreen extends StatelessWidget {
                                 const SizedBox(width: 14),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       const Text(
                                         'BADGE UNLOCKED',

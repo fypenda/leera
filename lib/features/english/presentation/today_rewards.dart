@@ -155,9 +155,8 @@ class DailyQuestsCard extends ConsumerWidget {
         .claim(progress.quest, ref.read(todayProvider));
     if (gems <= 0 || !context.mounted) return;
     Haptics.success();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('+$gems gems from the chest')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('+$gems gems from the chest')));
   }
 
   @override
@@ -202,12 +201,8 @@ class DailyQuestsCard extends ConsumerWidget {
           ),
           const SizedBox(height: AppSpacing.sm + 2),
           for (final progress in quests)
-            if (_looks[progress.quest] case (
-              final icon,
-              final tint,
-              final ink,
-              final bar,
-            )?)
+            if (_looks[progress.quest]
+                case (final icon, final tint, final ink, final bar)?)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 5),
                 child: Row(
@@ -365,9 +360,11 @@ class ExploreWorldsRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final liked = ref.watch(preferredThemesProvider).value ?? const {};
-    final themes = [
-      for (final (theme, _) in ref.watch(catalogThemesProvider)) theme,
-    ]..sort((a, b) => (liked.contains(b) ? 1 : 0) - (liked.contains(a) ? 1 : 0));
+    final themes =
+        [for (final (theme, _) in ref.watch(catalogThemesProvider)) theme]
+          ..sort(
+            (a, b) => (liked.contains(b) ? 1 : 0) - (liked.contains(a) ? 1 : 0),
+          );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -533,7 +530,11 @@ class _GemShopState extends ConsumerState<_GemShop> {
             const Text(
               'Earn them by opening the chests of your daily quests, and '
               'with each correction. Spend them to keep going.',
-              style: TextStyle(fontSize: 14, height: 1.45, color: AppColors.textMuted),
+              style: TextStyle(
+                fontSize: 14,
+                height: 1.45,
+                color: AppColors.textMuted,
+              ),
             ),
             const SizedBox(height: AppSpacing.lg),
             _ShopItem(
@@ -610,7 +611,11 @@ class _ShopItem extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 detail,
-                style: const TextStyle(fontSize: 13, height: 1.35, color: AppColors.textMuted),
+                style: const TextStyle(
+                  fontSize: 13,
+                  height: 1.35,
+                  color: AppColors.textMuted,
+                ),
               ),
             ],
           ),

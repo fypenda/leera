@@ -11,7 +11,7 @@ import '../auth/session.dart';
 /// `flutter run --dart-define=LEERA_API_URL=https://api.example.com`.
 const backendUrl = String.fromEnvironment(
   'LEERA_API_URL',
-  defaultValue: 'http://localhost:8080',
+  defaultValue: 'https://devouring-sheep-unbaked.ngrok-free.dev',
 );
 
 /// Why a call to the backend failed, in terms the app can act on.

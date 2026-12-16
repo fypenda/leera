@@ -8,6 +8,11 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
 
+/// Shows the developer sign-in in a release build too, for testing on a
+/// device before Sign in with Apple works:
+/// `--dart-define=LEERA_DEV_SIGN_IN=true`. The backend must allow it as well.
+const _devSignInInRelease = bool.fromEnvironment('LEERA_DEV_SIGN_IN');
+
 /// The first page: the logo, what Leera does, and Sign in with Apple.
 ///
 /// Once signed in, the router takes the person to the home page.
@@ -36,9 +41,7 @@ class _SignInPageState extends ConsumerState<SignInPage> {
     } on Object catch (e) {
       debugPrint('Sign in failed: $e');
       if (mounted) {
-        setState(
-          () => _error = 'Sign in with Apple did not work. Try again.',
-        );
+        setState(() => _error = 'Sign in with Apple did not work. Try again.');
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -157,12 +160,12 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                           ),
                         ),
                       ],
-                      if (kDebugMode) ...[
+                      if (kDebugMode || _devSignInInRelease) ...[
                         const SizedBox(height: AppSpacing.sm),
                         TextButton(
                           key: const ValueKey('sign-in-dev'),
                           onPressed: _busy ? null : _devSignIn,
-                          child: const Text('Developer sign-in (debug only)'),
+                          child: const Text('Developer sign-in'),
                         ),
                       ],
                       const SizedBox(height: AppSpacing.lg),

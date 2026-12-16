@@ -111,10 +111,9 @@ Set<CalendarDate> parseDays(String? stored) {
   return days;
 }
 
-String encodeDays(Iterable<CalendarDate> days) =>
-    ([...days]..sort((a, b) => a.compareTo(b)))
-        .map((day) => day.toIso8601())
-        .join(',');
+String encodeDays(Iterable<CalendarDate> days) => ([
+  ...days,
+]..sort((a, b) => a.compareTo(b))).map((day) => day.toIso8601()).join(',');
 
 /// Consecutive days practised or kept by a freeze, up to today. A streak
 /// that reached yesterday still counts until today is over.

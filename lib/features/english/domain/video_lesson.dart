@@ -51,10 +51,12 @@ class VideoLesson {
   /// Two sentences from the talk, and what makes each sound natural.
   final List<(String sentence, String why)> phrasings;
 
-  Uri get youtubeUrl => Uri.https('www.youtube.com', '/watch', {'v': youtubeId});
+  Uri get youtubeUrl =>
+      Uri.https('www.youtube.com', '/watch', {'v': youtubeId});
 
   /// The video's picture, from YouTube.
-  String get thumbnailUrl => 'https://img.youtube.com/vi/$youtubeId/hqdefault.jpg';
+  String get thumbnailUrl =>
+      'https://img.youtube.com/vi/$youtubeId/hqdefault.jpg';
 
   /// The topic of a session retelling it.
   PracticeTopic get topic => PracticeTopic(

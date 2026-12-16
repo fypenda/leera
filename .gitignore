@@ -71,3 +71,6 @@ secrets.json
 
 # Node (scripts/render_brand.mjs)
 node_modules/
+
+# Local keys
+keys.txt

@@ -45,9 +45,8 @@ class PluginAudioPlayback implements AudioPlayback {
   Stream<Duration> get position => _player.onPositionChanged;
 
   @override
-  Stream<bool> get playing => _player.onPlayerStateChanged.map(
-    (state) => state == PlayerState.playing,
-  );
+  Stream<bool> get playing =>
+      _player.onPlayerStateChanged.map((state) => state == PlayerState.playing);
 
   @override
   Future<void> dispose() => _player.dispose();

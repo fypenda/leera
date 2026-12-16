@@ -6,7 +6,11 @@ class Session {
   Session({required String accessToken, required this.expiresAt})
     : accessToken = accessToken.trim() {
     if (this.accessToken.isEmpty) {
-      throw ArgumentError.value(accessToken, 'accessToken', 'Must not be blank.');
+      throw ArgumentError.value(
+        accessToken,
+        'accessToken',
+        'Must not be blank.',
+      );
     }
   }
 

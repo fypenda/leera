@@ -67,8 +67,10 @@ class _VideoPageState extends ConsumerState<VideoPage> {
         ),
       );
     }
-    final retold = (ref.watch(practiceStatsProvider).value?.completed ?? const [])
-        .any((session) => session.topicId == lesson.topic.id);
+    final retold =
+        (ref.watch(practiceStatsProvider).value?.completed ?? const []).any(
+          (session) => session.topicId == lesson.topic.id,
+        );
     final showNotes = _showNotes || retold;
     final style = themeStyle(lesson.topic.themes.first);
 
@@ -101,10 +103,7 @@ class _VideoPageState extends ConsumerState<VideoPage> {
                       ),
                     ),
                     const SizedBox(height: AppSpacing.lg),
-                    VideoThumbnail(
-                      lesson: lesson,
-                      onTap: () => _watch(lesson),
-                    ),
+                    VideoThumbnail(lesson: lesson, onTap: () => _watch(lesson)),
                     const SizedBox(height: AppSpacing.lg),
                     Text(
                       lesson.title,
@@ -446,7 +445,11 @@ class _HiddenNotes extends StatelessWidget {
               child: Text(
                 'Watched it? Show the summary, five expressions from the '
                 'talk and two sentences to borrow.',
-                style: TextStyle(fontSize: 14, height: 1.4, color: AppColors.ink),
+                style: TextStyle(
+                  fontSize: 14,
+                  height: 1.4,
+                  color: AppColors.ink,
+                ),
               ),
             ),
           ],
@@ -482,7 +485,11 @@ class _Notes extends ConsumerWidget {
           const SizedBox(height: AppSpacing.sm),
           Text(
             lesson.summary,
-            style: const TextStyle(fontSize: 15, height: 1.5, color: AppColors.ink),
+            style: const TextStyle(
+              fontSize: 15,
+              height: 1.5,
+              color: AppColors.ink,
+            ),
           ),
           const SizedBox(height: AppSpacing.xl),
           const Text('FIVE EXPRESSIONS FROM THE TALK', style: _heading),

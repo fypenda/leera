@@ -20,7 +20,5 @@ class SessionFeedbacks extends Table {
   Set<Column> get primaryKey => {sessionId};
 
   @override
-  List<String> get customConstraints => [
-    "CHECK (length(payload) > 2)",
-  ];
+  List<String> get customConstraints => ["CHECK (length(payload) > 2)"];
 }

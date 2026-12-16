@@ -41,10 +41,11 @@ void main() {
   });
 
   test('only completed sessions count, the latest first', () {
-    final stats = PracticeStats(
-      [_completedOn(6), _inProgress, _completedOn(8)],
-      _friday,
-    );
+    final stats = PracticeStats([
+      _completedOn(6),
+      _inProgress,
+      _completedOn(8),
+    ], _friday);
 
     expect(stats.completed.map((s) => s.id), ['done-8', 'done-6']);
     expect(stats.latest!.id, 'done-8');
@@ -53,10 +54,12 @@ void main() {
   });
 
   test('the streak counts consecutive days up to today', () {
-    final stats = PracticeStats(
-      [_completedOn(5), _completedOn(7), _completedOn(8), _completedOn(9)],
-      _friday,
-    );
+    final stats = PracticeStats([
+      _completedOn(5),
+      _completedOn(7),
+      _completedOn(8),
+      _completedOn(9),
+    ], _friday);
     expect(stats.streak, 3);
   });
 
@@ -71,10 +74,10 @@ void main() {
   });
 
   test('two sessions on one day count as one day', () {
-    final stats = PracticeStats(
-      [_completedOn(9), _completedOn(9, id: 'again')],
-      _friday,
-    );
+    final stats = PracticeStats([
+      _completedOn(9),
+      _completedOn(9, id: 'again'),
+    ], _friday);
     expect(stats.streak, 1);
     expect(stats.completedThisMonth, 2);
   });

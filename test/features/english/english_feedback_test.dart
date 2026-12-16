@@ -68,10 +68,12 @@ Future<PracticeSession> _finished(
 }
 
 void _openFeedback(ProviderContainer container, PracticeSession session) {
-  container.read(routerProvider).goNamed(
-    englishFeedbackRouteName,
-    pathParameters: {englishSessionParameter: session.id},
-  );
+  container
+      .read(routerProvider)
+      .goNamed(
+        englishFeedbackRouteName,
+        pathParameters: {englishSessionParameter: session.id},
+      );
 }
 
 Future<Map<String, SessionFeedback>> _storedFeedbacks(
@@ -79,10 +81,8 @@ Future<Map<String, SessionFeedback>> _storedFeedbacks(
   ProviderContainer container,
 ) => runInApp(
   tester,
-  () => container
-      .read(practiceSessionRepositoryProvider)
-      .watchFeedbacks()
-      .first,
+  () =>
+      container.read(practiceSessionRepositoryProvider).watchFeedbacks().first,
 );
 
 final _headline = find.byKey(const ValueKey('feedback-headline'));
@@ -249,10 +249,7 @@ void main() {
     await _pumpApp(tester);
 
     expect(find.byKey(const ValueKey('english-level')), findsNothing);
-    expect(
-      find.text('Estimated after your first correction'),
-      findsOneWidget,
-    );
+    expect(find.text('Estimated after your first correction'), findsOneWidget);
   });
 
   appTest('the correction knows the learner: level, goal, first language', (

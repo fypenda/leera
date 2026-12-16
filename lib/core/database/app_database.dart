@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import '../time/calendar_date.dart';
 import 'converters.dart';
 import 'tables/app_settings.dart';
 import 'tables/practice_sessions.dart';

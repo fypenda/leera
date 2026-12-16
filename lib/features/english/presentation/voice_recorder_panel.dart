@@ -157,9 +157,7 @@ class _VoiceRecorderPanelState extends ConsumerState<VoiceRecorderPanel> {
   Widget build(BuildContext context) {
     // Keeps the recorder for as long as this panel is on screen.
     _recorder = ref.watch(voiceRecorderProvider);
-    final recording = ref
-        .watch(recordingsProvider)
-        .value?[widget.session.id];
+    final recording = ref.watch(recordingsProvider).value?[widget.session.id];
 
     final Widget body = switch ((_stage, recording)) {
       (_Stage.ready, final recording?) => _Recorded(
@@ -294,11 +292,7 @@ class _Ready extends StatelessWidget {
           'Aim for about ${formatRecordingLength(target)}. Take a breath, '
           'then tap to start.',
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 15,
-            height: 1.4,
-            color: _stageMuted,
-          ),
+          style: const TextStyle(fontSize: 15, height: 1.4, color: _stageMuted),
         ),
         const SizedBox(height: AppSpacing.lg),
         _BigRoundButton(
@@ -336,192 +330,197 @@ class _Recording extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final over = elapsed > target;
-    final progress = math.min(1.0, elapsed.inMilliseconds / target.inMilliseconds);
+    final progress = math.min(
+      1.0,
+      elapsed.inMilliseconds / target.inMilliseconds,
+    );
     const shown = 22;
 
     // Lee listening in a ring that fills with the time, the voice as a
     // wave under it.
     return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Container(
-                height: 32,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
-                  color: _stageRaised,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: paused
-                            ? const Color(0xFFB7C4CA)
-                            : const Color(0xFFF07A4A),
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      paused ? 'Paused' : 'Listening…',
-                      key: const ValueKey('recording-status'),
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.surface,
-                      ),
-                    ),
-                  ],
-                ),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Container(
+              height: 32,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              decoration: BoxDecoration(
+                color: _stageRaised,
+                borderRadius: BorderRadius.circular(16),
               ),
-              const Spacer(),
-              // Shrinks rather than overflows on the narrowest phones.
-              Flexible(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerRight,
-                  child: Text.rich(
-                    key: const ValueKey('recording-time'),
-                    TextSpan(
-                      text: formatRecordingLength(elapsed),
-                      style: const TextStyle(
-                        fontFamily: displayFontFamily,
-                        fontSize: 24,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.surface,
-                      ),
-                      children: [
-                        TextSpan(
-                          text: ' / ${formatRecordingLength(target)}',
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                            color: Color(0xFFB7C4CA),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-          // Lee, listening in its ring: its mouth and sprout follow the
-          // voice, the ring fills with the time.
-          SizedBox(
-            key: const ValueKey('recording-lee'),
-            height: 210,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                if (!paused) const _Pulses(),
-                SizedBox.square(
-                  dimension: 200,
-                  child: CustomPaint(
-                    painter: _TimeRing(
-                      progress: progress,
-                      color: over ? AppColors.highlight : AppColors.accent,
-                    ),
-                  ),
-                ),
-                Lee(
-                  size: 128,
-                  mood: paused ? LeeMood.happy : LeeMood.listening,
-                  level: paused
-                      ? null
-                      : _levelAt(_VoiceRecorderPanelState._bars - 1),
-                  color: const Color(0xFFFCF6F1),
-                  semanticLabel: null,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          // The voice, the latest on the right.
-          ExcludeSemantics(
-            child: SizedBox(
-              height: 48,
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  for (var i = 0; i < shown; i++) ...[
-                    if (i > 0) const SizedBox(width: 5),
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 120),
-                      width: 6,
-                      height:
-                          8 +
-                          40 *
-                              (paused
-                                  ? 0
-                                  : _levelAt(
-                                      _VoiceRecorderPanelState._bars - shown + i,
-                                    )),
-                      decoration: BoxDecoration(
-                        color: i % 5 == 2 ? AppColors.accent : AppColors.highlight,
-                        borderRadius: BorderRadius.circular(3),
-                      ),
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: paused
+                          ? const Color(0xFFB7C4CA)
+                          : const Color(0xFFF07A4A),
+                      shape: BoxShape.circle,
                     ),
-                  ],
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    paused ? 'Paused' : 'Listening…',
+                    key: const ValueKey('recording-status'),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.surface,
+                    ),
+                  ),
                 ],
               ),
             ),
-          ),
-          if (over) ...[
-            const SizedBox(height: AppSpacing.sm),
-            const Text(
-              'Time is up: wrap up when you are ready.',
-              key: ValueKey('recording-over-time'),
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13, color: Color(0xFFB7C4CA)),
-            ),
-          ],
-          const SizedBox(height: AppSpacing.lg),
-          Row(
-            children: [
-              if (paused)
-                _StageRound(
-                  key: const ValueKey('resume-recording'),
-                  label: 'Resume',
-                  icon: Icons.mic_rounded,
-                  onTap: saving ? null : onResume,
-                )
-              else
-                _StageRound(
-                  key: const ValueKey('pause-recording'),
-                  label: 'Pause',
-                  icon: Icons.pause_rounded,
-                  onTap: saving ? null : onPause,
-                ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: SizedBox(
-                  height: 60,
-                  child: FilledButton(
-                    key: const ValueKey('finish-recording'),
-                    onPressed: saving ? null : onFinish,
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.accent,
-                      foregroundColor: AppColors.ink,
-                      shape: const StadiumBorder(),
-                      textStyle: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w800,
-                      ),
+            const Spacer(),
+            // Shrinks rather than overflows on the narrowest phones.
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerRight,
+                child: Text.rich(
+                  key: const ValueKey('recording-time'),
+                  TextSpan(
+                    text: formatRecordingLength(elapsed),
+                    style: const TextStyle(
+                      fontFamily: displayFontFamily,
+                      fontSize: 24,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.surface,
                     ),
-                    child: const Text("I'm done"),
+                    children: [
+                      TextSpan(
+                        text: ' / ${formatRecordingLength(target)}',
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFFB7C4CA),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.md),
+        // Lee, listening in its ring: its mouth and sprout follow the
+        // voice, the ring fills with the time.
+        SizedBox(
+          key: const ValueKey('recording-lee'),
+          height: 210,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              if (!paused) const _Pulses(),
+              SizedBox.square(
+                dimension: 200,
+                child: CustomPaint(
+                  painter: _TimeRing(
+                    progress: progress,
+                    color: over ? AppColors.highlight : AppColors.accent,
+                  ),
+                ),
+              ),
+              Lee(
+                size: 128,
+                mood: paused ? LeeMood.happy : LeeMood.listening,
+                level: paused
+                    ? null
+                    : _levelAt(_VoiceRecorderPanelState._bars - 1),
+                color: const Color(0xFFFCF6F1),
+                semanticLabel: null,
+              ),
             ],
           ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        // The voice, the latest on the right.
+        ExcludeSemantics(
+          child: SizedBox(
+            height: 48,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (var i = 0; i < shown; i++) ...[
+                  if (i > 0) const SizedBox(width: 5),
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 120),
+                    width: 6,
+                    height:
+                        8 +
+                        40 *
+                            (paused
+                                ? 0
+                                : _levelAt(
+                                    _VoiceRecorderPanelState._bars - shown + i,
+                                  )),
+                    decoration: BoxDecoration(
+                      color: i % 5 == 2
+                          ? AppColors.accent
+                          : AppColors.highlight,
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+        if (over) ...[
+          const SizedBox(height: AppSpacing.sm),
+          const Text(
+            'Time is up: wrap up when you are ready.',
+            key: ValueKey('recording-over-time'),
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 13, color: Color(0xFFB7C4CA)),
+          ),
         ],
+        const SizedBox(height: AppSpacing.lg),
+        Row(
+          children: [
+            if (paused)
+              _StageRound(
+                key: const ValueKey('resume-recording'),
+                label: 'Resume',
+                icon: Icons.mic_rounded,
+                onTap: saving ? null : onResume,
+              )
+            else
+              _StageRound(
+                key: const ValueKey('pause-recording'),
+                label: 'Pause',
+                icon: Icons.pause_rounded,
+                onTap: saving ? null : onPause,
+              ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: SizedBox(
+                height: 60,
+                child: FilledButton(
+                  key: const ValueKey('finish-recording'),
+                  onPressed: saving ? null : onFinish,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.accent,
+                    foregroundColor: AppColors.ink,
+                    shape: const StadiumBorder(),
+                    textStyle: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  child: const Text("I'm done"),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 
@@ -683,9 +682,7 @@ class _RecordingPlayerState extends ConsumerState<RecordingPlayer> {
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
           ..showSnackBar(
-            const SnackBar(
-              content: Text('The recording could not be played.'),
-            ),
+            const SnackBar(content: Text('The recording could not be played.')),
           );
       }
     }

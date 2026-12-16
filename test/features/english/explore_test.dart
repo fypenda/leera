@@ -68,10 +68,7 @@ void main() {
       tester,
       () => container
           .read(practiceSessionRepositoryProvider)
-          .start(
-            topicId: 'suez-canal',
-            format: RestitutionFormat.shortEssay,
-          ),
+          .start(topicId: 'suez-canal', format: RestitutionFormat.shortEssay),
     );
     await openEnglishHome(tester);
 

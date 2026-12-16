@@ -40,10 +40,12 @@ Future<PracticeSession> _sentSpoken(
     );
   }
   await runInApp(tester, () => repository.complete(session.id));
-  container.read(routerProvider).goNamed(
-    englishFeedbackRouteName,
-    pathParameters: {englishSessionParameter: session.id},
-  );
+  container
+      .read(routerProvider)
+      .goNamed(
+        englishFeedbackRouteName,
+        pathParameters: {englishSessionParameter: session.id},
+      );
   return session;
 }
 
@@ -53,10 +55,8 @@ Future<String?> _storedTranscript(
   PracticeSession session,
 ) async => (await runInApp(
   tester,
-  () => container
-      .read(practiceSessionRepositoryProvider)
-      .watchRecordings()
-      .first,
+  () =>
+      container.read(practiceSessionRepositoryProvider).watchRecordings().first,
 ))[session.id]?.transcript;
 
 void main() {
@@ -90,10 +90,12 @@ void main() {
     // Opened again: nothing is heard or asked twice.
     await tester.tap(_key('feedback-done'));
     await settle(tester);
-    container.read(routerProvider).goNamed(
-      englishFeedbackRouteName,
-      pathParameters: {englishSessionParameter: session.id},
-    );
+    container
+        .read(routerProvider)
+        .goNamed(
+          englishFeedbackRouteName,
+          pathParameters: {englishSessionParameter: session.id},
+        );
     await settle(tester);
     expect(_key('feedback-headline'), findsOneWidget);
     expect(transcriber.transcribed, hasLength(1));

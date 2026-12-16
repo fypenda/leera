@@ -109,11 +109,7 @@ class _DailyChallengeCardState extends State<DailyChallengeCard> {
               child: Illustration(challengeScene, width: 350, height: 236),
             ),
           ),
-          Positioned(
-            right: 70,
-            top: 56,
-            child: _HeroDie(rolling: _rolling),
-          ),
+          Positioned(right: 70, top: 56, child: _HeroDie(rolling: _rolling)),
           const Positioned(
             right: 6,
             bottom: 4,
@@ -234,7 +230,8 @@ class _HeroDie extends StatefulWidget {
   State<_HeroDie> createState() => _HeroDieState();
 }
 
-class _HeroDieState extends State<_HeroDie> with SingleTickerProviderStateMixin {
+class _HeroDieState extends State<_HeroDie>
+    with SingleTickerProviderStateMixin {
   late final _rock = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 2600),

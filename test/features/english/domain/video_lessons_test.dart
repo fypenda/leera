@@ -7,15 +7,26 @@ import 'package:leera/features/english/data/video_lessons.dart';
 void main() {
   test('each talk has its notes: five expressions, two sentences', () {
     expect(videoLessons, isNotEmpty);
-    expect(videoLessons.map((l) => l.id).toSet(), hasLength(videoLessons.length));
+    expect(
+      videoLessons.map((l) => l.id).toSet(),
+      hasLength(videoLessons.length),
+    );
     for (final lesson in videoLessons) {
-      expect(lesson.youtubeId, matches(RegExp(r'^[A-Za-z0-9_-]{11}$')), reason: lesson.id);
+      expect(
+        lesson.youtubeId,
+        matches(RegExp(r'^[A-Za-z0-9_-]{11}$')),
+        reason: lesson.id,
+      );
       expect(lesson.expressions, hasLength(5), reason: lesson.id);
       expect(lesson.phrasings, hasLength(2), reason: lesson.id);
       expect(lesson.summary, isNotEmpty, reason: lesson.id);
       expect(lesson.listeningTip, isNotEmpty, reason: lesson.id);
       for (final item in lesson.expressions) {
-        expect(item.example, isNotEmpty, reason: '${lesson.id}: ${item.expression}');
+        expect(
+          item.example,
+          isNotEmpty,
+          reason: '${lesson.id}: ${item.expression}',
+        );
       }
       // A retelling's topic is found, but never in the catalog drawn from.
       expect(topicById(lesson.topic.id).title, lesson.topic.title);

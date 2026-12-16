@@ -17,11 +17,7 @@ class LeeraBadge {
     'First steps',
     'Your first correction',
   );
-  static const onFire = LeeraBadge(
-    'on-fire',
-    'On fire',
-    'A 7-day streak',
-  );
+  static const onFire = LeeraBadge('on-fire', 'On fire', 'A 7-day streak');
   static const wordKeeper = LeeraBadge(
     'word-keeper',
     'Word keeper',

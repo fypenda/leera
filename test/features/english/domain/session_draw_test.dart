@@ -8,16 +8,18 @@ import 'package:leera/features/english/domain/session_draw.dart';
 
 PracticeTopic _topic(String id, [List<String> categories = const []]) =>
     PracticeTopic(
-  id: id,
-  title: id,
-  prompt: '',
-  categories: categories,
-  emoji: '📝',
-  outline: const [],
-);
+      id: id,
+      title: id,
+      prompt: '',
+      categories: categories,
+      emoji: '📝',
+      outline: const [],
+    );
 
 void main() {
-  final catalog = [for (final id in ['a', 'b', 'c', 'd']) _topic(id)];
+  final catalog = [
+    for (final id in ['a', 'b', 'c', 'd']) _topic(id),
+  ];
 
   test('never draws a recent topic while others are left', () {
     final random = Random(1);

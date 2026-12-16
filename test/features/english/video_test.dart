@@ -30,7 +30,9 @@ void main() {
     expect(find.text(lesson.listeningTip), findsOneWidget);
 
     await _tap(tester, _key('video-watch'));
-    expect(opened, [Uri.parse('https://www.youtube.com/watch?v=${lesson.youtubeId}')]);
+    expect(opened, [
+      Uri.parse('https://www.youtube.com/watch?v=${lesson.youtubeId}'),
+    ]);
 
     // No spoilers.
     expect(find.text(lesson.summary), findsNothing);

@@ -24,7 +24,9 @@ Map<String, CalendarDate> parseVideoWords(String? stored) {
     final at = entry.indexOf('@');
     if (at <= 0) continue;
     try {
-      kept[entry.substring(0, at)] = CalendarDate.parse(entry.substring(at + 1));
+      kept[entry.substring(0, at)] = CalendarDate.parse(
+        entry.substring(at + 1),
+      );
     } on FormatException {
       continue;
     } on ArgumentError {
@@ -71,7 +73,11 @@ class VideoActions {
 
   /// The five expressions of the talk [id] are kept from [day], or no
   /// longer.
-  Future<void> keep(String id, {required bool kept, required CalendarDate day}) async {
+  Future<void> keep(
+    String id, {
+    required bool kept,
+    required CalendarDate day,
+  }) async {
     final stored = parseVideoWords(
       await _settings.watch(SettingKeys.videoWords).first,
     );

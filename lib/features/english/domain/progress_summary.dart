@@ -21,7 +21,9 @@ List<WeeklyScore> weeklyScores(
   final sums = List<double>.filled(weeks, 0);
   final counts = List<int>.filled(weeks, 0);
   for (final feedback in feedbacks) {
-    final days = firstMonday.daysUntil(CalendarDate.ofLocal(feedback.createdAt));
+    final days = firstMonday.daysUntil(
+      CalendarDate.ofLocal(feedback.createdAt),
+    );
     if (days < 0) continue;
     final week = days ~/ 7;
     if (week >= weeks) continue;

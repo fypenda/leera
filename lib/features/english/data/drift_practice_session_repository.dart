@@ -55,9 +55,10 @@ class DriftPracticeSessionRepository implements PracticeSessionRepository {
   }
 
   @override
-  Stream<PracticeSession?> watchSession(String id) => _byId(
-    id,
-  ).watchSingleOrNull().map((row) => row == null ? null : practiceSessionFromRow(row));
+  Stream<PracticeSession?> watchSession(String id) =>
+      _byId(id)
+          .watchSingleOrNull()
+          .map((row) => row == null ? null : practiceSessionFromRow(row));
 
   @override
   Stream<List<PracticeSession>> watchSessions() {
@@ -66,7 +67,9 @@ class DriftPracticeSessionRepository implements PracticeSessionRepository {
         (s) => OrderingTerm.desc(s.startedAt),
         (s) => OrderingTerm.asc(s.id),
       ]);
-    return query.watch().map((rows) => rows.map(practiceSessionFromRow).toList());
+    return query.watch().map(
+      (rows) => rows.map(practiceSessionFromRow).toList(),
+    );
   }
 
   @override
@@ -165,11 +168,9 @@ class DriftPracticeSessionRepository implements PracticeSessionRepository {
   @override
   Future<void> saveTranscript(String sessionId, String transcript) async {
     final updated =
-        await (_db.update(
-          _db.sessionRecordings,
-        )..where((r) => r.sessionId.equals(sessionId))).write(
-          SessionRecordingsCompanion(transcript: Value(transcript)),
-        );
+        await (_db.update(_db.sessionRecordings)
+              ..where((r) => r.sessionId.equals(sessionId)))
+            .write(SessionRecordingsCompanion(transcript: Value(transcript)));
     if (updated == 0) {
       throw StateError('The session $sessionId has no recording.');
     }
@@ -210,18 +211,19 @@ class DriftPracticeSessionRepository implements PracticeSessionRepository {
 /// Rebuilds the domain object from its row, so that a row breaking a rule
 /// fails loudly. Public so that a restored backup can be checked the same
 /// way (`app/backup/`).
-PracticeSession practiceSessionFromRow(PracticeSessionRow row) => PracticeSession(
-  id: row.id,
-  topicId: row.topicId,
-  format: RestitutionFormat.values.byName(row.format),
-  status: PracticeSessionStatus.values.byName(row.status),
-  notes: row.notes,
-  presentation: row.presentation,
-  rerolled: row.rerolled,
-  startedAt: row.startedAt,
-  updatedAt: row.updatedAt,
-  completedAt: row.completedAt,
-);
+PracticeSession practiceSessionFromRow(PracticeSessionRow row) =>
+    PracticeSession(
+      id: row.id,
+      topicId: row.topicId,
+      format: RestitutionFormat.values.byName(row.format),
+      status: PracticeSessionStatus.values.byName(row.status),
+      notes: row.notes,
+      presentation: row.presentation,
+      rerolled: row.rerolled,
+      startedAt: row.startedAt,
+      updatedAt: row.updatedAt,
+      completedAt: row.completedAt,
+    );
 
 PracticeSessionRow _toRow(PracticeSession session) => PracticeSessionRow(
   id: session.id,
@@ -239,10 +241,11 @@ PracticeSessionRow _toRow(PracticeSession session) => PracticeSessionRow(
 /// Rebuilds the domain object from its row, so that a row breaking a rule
 /// fails loudly. Public so that a restored backup can be checked the same
 /// way (`app/backup/`).
-SessionRecording sessionRecordingFromRow(SessionRecordingRow row) => SessionRecording(
-  sessionId: row.sessionId,
-  fileName: row.fileName,
-  duration: Duration(milliseconds: row.durationMs),
-  recordedAt: row.recordedAt,
-  transcript: row.transcript,
-);
+SessionRecording sessionRecordingFromRow(SessionRecordingRow row) =>
+    SessionRecording(
+      sessionId: row.sessionId,
+      fileName: row.fileName,
+      duration: Duration(milliseconds: row.durationMs),
+      recordedAt: row.recordedAt,
+      transcript: row.transcript,
+    );

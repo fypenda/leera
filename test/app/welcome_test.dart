@@ -27,7 +27,10 @@ Future<void> _pastTheSplash(WidgetTester tester) async {
   // The splash moves on by itself.
   await tester.pump(const Duration(milliseconds: 3300));
   await settle(tester);
-  expect(find.textContaining('Real fluency.', findRichText: true), findsOneWidget);
+  expect(
+    find.textContaining('Real fluency.', findRichText: true),
+    findsOneWidget,
+  );
   await _tap(tester, _key('welcome-next'));
 }
 
@@ -52,10 +55,7 @@ void main() {
     await _tap(tester, _key('welcome-next'));
 
     // A goal must be chosen too.
-    expect(
-      tester.widget<FilledButton>(_key('welcome-next')).onPressed,
-      isNull,
-    );
+    expect(tester.widget<FilledButton>(_key('welcome-next')).onPressed, isNull);
     await _tap(tester, _key('welcome-goal-work'));
     await _tap(tester, _key('welcome-next'));
 
@@ -81,10 +81,7 @@ void main() {
     for (var day = 1; day <= 6; day++) {
       await _tap(tester, _key('rhythm-day-$day'));
     }
-    expect(
-      tester.widget<FilledButton>(_key('welcome-next')).onPressed,
-      isNull,
-    );
+    expect(tester.widget<FilledButton>(_key('welcome-next')).onPressed, isNull);
     for (final day in [1, 3, 5]) {
       await _tap(tester, _key('rhythm-day-$day'));
     }
@@ -108,10 +105,7 @@ void main() {
     expect(find.byType(EnglishTopicPage), findsOneWidget);
     final settings = container.read(settingsRepositoryProvider);
     expect(await _read(tester, settings.watch(SettingKeys.welcome)), 'done');
-    expect(
-      await _read(tester, settings.watch(SettingKeys.rollOnArrival)),
-      '',
-    );
+    expect(await _read(tester, settings.watch(SettingKeys.rollOnArrival)), '');
     expect(
       await _read(tester, settings.watch(SettingKeys.selfAssessedLevel)),
       'B2',
@@ -138,7 +132,10 @@ void main() {
   appTest('the splash moves on with a tap too', (tester) async {
     await pumpEnglishApp(tester, iPhonePortrait, welcomed: false);
     await _tap(tester, _key('welcome-splash'));
-    expect(find.textContaining('Real fluency.', findRichText: true), findsOneWidget);
+    expect(
+      find.textContaining('Real fluency.', findRichText: true),
+      findsOneWidget,
+    );
   });
 
   appTest('going back keeps the choices made', (tester) async {

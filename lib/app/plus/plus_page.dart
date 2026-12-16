@@ -80,140 +80,140 @@ class _PlusPageState extends ConsumerState<PlusPage> {
     return EdgeSwipeBack(
       onBack: _leave,
       child: Scaffold(
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // The teal band, with the peach sun in its corner. It
-                  // scrolls with the page, and the perks card overlaps it.
-                  ClipRect(
-                    child: Stack(
-                      children: [
-                        Positioned.fill(
-                          child: Container(color: AppColors.highlight),
-                        ),
-                        Positioned(
-                          right: -60,
-                          top: -60,
-                          child: Container(
-                            width: 200,
-                            height: 200,
-                            decoration: const BoxDecoration(
-                              color: AppColors.accent,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                        ),
-                        column(
-                          Padding(
-                            padding: EdgeInsets.fromLTRB(
-                              24,
-                              topInset + 16,
-                              24,
-                              _overlap + 22,
-                            ),
-                            child: _Header(
-                              busy: _busy,
-                              onClose: _leave,
-                              onRestore: () => _run(
-                                purchases.restore,
-                                'No Leera Plus found on this Apple ID.',
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Transform.translate(
-                    offset: const Offset(0, -_overlap),
-                    child: column(
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 24),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            const _Perks(),
-                            const SizedBox(height: 18),
-                            Semantics(
-                              label: 'Choose a plan',
-                              child: Column(
-                                children: [
-                                  for (final offer in offers) ...[
-                                    _PlanOption(
-                                      offer: offer,
-                                      selected: offer.plan == _plan,
-                                      onTap: () =>
-                                          setState(() => _plan = offer.plan),
-                                    ),
-                                    const SizedBox(height: 10),
-                                  ],
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          SafeArea(
-            top: false,
-            child: column(
-              Padding(
-                padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
+        body: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    SizedBox(
-                      height: 58,
-                      width: double.infinity,
-                      child: FilledButton(
-                        key: const ValueKey('plus-subscribe'),
-                        onPressed: _busy || chosen == null
-                            ? null
-                            : () => _run(() => purchases.buy(_plan), ''),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.ink,
-                          foregroundColor: AppColors.surface,
-                          shape: const StadiumBorder(),
-                          textStyle: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w800,
+                    // The teal band, with the peach sun in its corner. It
+                    // scrolls with the page, and the perks card overlaps it.
+                    ClipRect(
+                      child: Stack(
+                        children: [
+                          Positioned.fill(
+                            child: Container(color: AppColors.highlight),
                           ),
-                        ),
-                        child: Text(
-                          trial == 7
-                              ? 'Start my free week'
-                              : trial != null
-                              ? 'Start my $trial free days'
-                              : 'Subscribe',
-                        ),
+                          Positioned(
+                            right: -60,
+                            top: -60,
+                            child: Container(
+                              width: 200,
+                              height: 200,
+                              decoration: const BoxDecoration(
+                                color: AppColors.accent,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                          ),
+                          column(
+                            Padding(
+                              padding: EdgeInsets.fromLTRB(
+                                24,
+                                topInset + 16,
+                                24,
+                                _overlap + 22,
+                              ),
+                              child: _Header(
+                                busy: _busy,
+                                onClose: _leave,
+                                onRestore: () => _run(
+                                  purchases.restore,
+                                  'No Leera Plus found on this Apple ID.',
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 10),
-                    const Text(
-                      'Cancel anytime in Settings · Terms · Privacy',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textMuted,
+                    Transform.translate(
+                      offset: const Offset(0, -_overlap),
+                      child: column(
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 24),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              const _Perks(),
+                              const SizedBox(height: 18),
+                              Semantics(
+                                label: 'Choose a plan',
+                                child: Column(
+                                  children: [
+                                    for (final offer in offers) ...[
+                                      _PlanOption(
+                                        offer: offer,
+                                        selected: offer.plan == _plan,
+                                        onTap: () =>
+                                            setState(() => _plan = offer.plan),
+                                      ),
+                                      const SizedBox(height: 10),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
             ),
-          ),
-        ],
+            SafeArea(
+              top: false,
+              child: column(
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
+                  child: Column(
+                    children: [
+                      SizedBox(
+                        height: 58,
+                        width: double.infinity,
+                        child: FilledButton(
+                          key: const ValueKey('plus-subscribe'),
+                          onPressed: _busy || chosen == null
+                              ? null
+                              : () => _run(() => purchases.buy(_plan), ''),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: AppColors.ink,
+                            foregroundColor: AppColors.surface,
+                            shape: const StadiumBorder(),
+                            textStyle: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          child: Text(
+                            trial == 7
+                                ? 'Start my free week'
+                                : trial != null
+                                ? 'Start my $trial free days'
+                                : 'Subscribe',
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      const Text(
+                        'Cancel anytime in Settings · Terms · Privacy',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textMuted,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
     );
   }
 }

@@ -67,7 +67,11 @@ enum TopicWorld {
   /// Its icon: a filled shape and a line, on 48 by 48.
   String get svg {
     final (fill, colour, line) = switch (this) {
-      nature => ('M10 38C8 20 20 8 40 8c0 20-12 32-30 30z', '#5DB87F', 'M10 38L30 18'),
+      nature => (
+        'M10 38C8 20 20 8 40 8c0 20-12 32-30 30z',
+        '#5DB87F',
+        'M10 38L30 18',
+      ),
       science => (
         'M14 30h20l4 7a3 3 0 0 1-3 4H13a3 3 0 0 1-3-4z',
         '#F07A4A',
@@ -88,13 +92,21 @@ enum TopicWorld {
         '#FFC857',
         'M16 22a5 5 0 1 0 0-10a5 5 0 1 0 0 10zM32 22a5 5 0 1 0 0-10a5 5 0 1 0 0 10z',
       ),
-      culture => ('M14 34a5 5 0 1 0 0 1zM34 30a5 5 0 1 0 0 1z', '#F09669', 'M19 34V12l20-4v22'),
+      culture => (
+        'M14 34a5 5 0 1 0 0 1zM34 30a5 5 0 1 0 0 1z',
+        '#F09669',
+        'M19 34V12l20-4v22',
+      ),
       business => (
         'M10 26h6v14h-6zM21 18h6v22h-6zM32 10h6v30h-6z',
         '#2A9DAD',
         'M6 42h36',
       ),
-      history => ('M6 18L24 7l18 11z', '#E9B79C', 'M10 22v14M19 22v14M29 22v14M38 22v14M6 40h36'),
+      history => (
+        'M6 18L24 7l18 11z',
+        '#E9B79C',
+        'M10 22v14M19 22v14M29 22v14M38 22v14M6 40h36',
+      ),
     };
     return '<svg viewBox="0 0 48 48"><path d="$fill" fill="$colour"/>'
         '<path d="$line" fill="none" stroke="#24323A" stroke-width="3" '
@@ -243,7 +255,7 @@ abstract final class Rewards {
     final lock = ready ? '#24323A' : '#FFC857';
     final sparkle = ready
         ? '<path d="M27 3l.9 2.1L30 6l-2.1.9L27 9l-.9-2.1L24 6l2.1-.9z" fill="#FFC857"/>'
-            '<circle cx="5" cy="6" r="1.2" fill="#FFC857"/>'
+              '<circle cx="5" cy="6" r="1.2" fill="#FFC857"/>'
         : '';
     return '<svg viewBox="0 0 32 32">'
         '<rect x="4" y="14" width="24" height="14" rx="3" fill="$body"/>'

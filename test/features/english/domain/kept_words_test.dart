@@ -20,10 +20,10 @@ void main() {
       ),
     });
 
-    expect([for (final w in words) (w.sessionId, w.item.meaning)], [
-      ('new', 'newer meaning'),
-      ('old', 'to slow down'),
-    ]);
+    expect(
+      [for (final w in words) (w.sessionId, w.item.meaning)],
+      [('new', 'newer meaning'), ('old', 'to slow down')],
+    );
   });
 
   test('the expressions of the day kept sort among the corrections', () {
@@ -48,11 +48,10 @@ void main() {
       ],
     );
 
-    expect([for (final w in words) w.item.expression], [
-      'to bottleneck',
-      'break the ice',
-      'chokepoint',
-    ]);
+    expect(
+      [for (final w in words) w.item.expression],
+      ['to bottleneck', 'break the ice', 'chokepoint'],
+    );
     expect(words[1].ofTheDay, isTrue);
   });
 
@@ -109,10 +108,10 @@ void main() {
 
     final words = wordsOf('s', feedback);
 
-    expect([for (final w in words) (w.item.expression, w.phrasing)], [
-      ('chokepoint', false),
-      ('agree', true),
-    ]);
+    expect(
+      [for (final w in words) (w.item.expression, w.phrasing)],
+      [('chokepoint', false), ('agree', true)],
+    );
     expect(words.last.item.meaning, 'Rather than “am agree”. Agree is a verb.');
     expect(words.last.item.example, 'I agree with that');
   });

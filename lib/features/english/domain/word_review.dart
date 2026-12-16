@@ -71,7 +71,7 @@ List<KeptWord> reviewQueue(
   final due = [
     for (final word in toLearn)
       if (reviews[word.key] case final review? when review.isDueOn(today)) word,
-  ]..sort((a, b) => reviews[a.key]!.dueOn.daysUntil(reviews[b.key]!.dueOn));
+  ]..sort((a, b) => reviews[b.key]!.dueOn.daysUntil(reviews[a.key]!.dueOn));
   final fresh = [
     for (final word in toLearn)
       if (!reviews.containsKey(word.key)) word,

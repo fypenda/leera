@@ -9,7 +9,8 @@ const idiomBank = [
     level: 'B1',
     expression: 'break the ice',
     meaning: 'To make people feel more relaxed when they first meet.',
-    example: 'She told a funny story to break the ice at the start of the meeting.',
+    example:
+        'She told a funny story to break the ice at the start of the meeting.',
   ),
   Idiom(
     id: 'bite-the-bullet',
@@ -134,7 +135,8 @@ const idiomBank = [
     id: 'play-devil-s-advocate',
     level: 'C1',
     expression: 'play devil\'s advocate',
-    meaning: 'To argue against an idea, not because you disagree, but to test it.',
+    meaning:
+        'To argue against an idea, not because you disagree, but to test it.',
     example: 'Let me play devil\'s advocate: what if users don\'t want this?',
   ),
   Idiom(
@@ -170,7 +172,8 @@ const idiomBank = [
     level: 'B2',
     expression: 'the last straw',
     meaning: 'The final problem that makes a situation impossible to accept.',
-    example: 'Another late delivery was the last straw, so we changed suppliers.',
+    example:
+        'Another late delivery was the last straw, so we changed suppliers.',
   ),
   Idiom(
     id: 'by-the-way',
@@ -365,7 +368,8 @@ const idiomBank = [
     id: 'move-the-goalposts',
     level: 'C1',
     expression: 'move the goalposts',
-    meaning: 'To change the rules or targets unfairly while something is happening.',
+    meaning:
+        'To change the rules or targets unfairly while something is happening.',
     example: 'Every time we finish, the client moves the goalposts.',
   ),
   Idiom(
@@ -450,7 +454,8 @@ const idiomBank = [
     level: 'B2',
     expression: 'a win-win situation',
     meaning: 'A situation that is good for everyone involved.',
-    example: 'Flexible hours are a win-win situation for staff and the company.',
+    example:
+        'Flexible hours are a win-win situation for staff and the company.',
   ),
   Idiom(
     id: 'a-rule-of-thumb',
@@ -512,8 +517,10 @@ const idiomBank = [
     id: 'the-best-of-both-worlds',
     level: 'B2',
     expression: 'the best of both worlds',
-    meaning: 'A situation where you have the advantages of two different things.',
-    example: 'Working from home two days a week gives me the best of both worlds.',
+    meaning:
+        'A situation where you have the advantages of two different things.',
+    example:
+        'Working from home two days a week gives me the best of both worlds.',
   ),
   Idiom(
     id: 'have-second-thoughts',
@@ -590,7 +597,8 @@ const idiomBank = [
     level: 'B2',
     expression: 'go back to the drawing board',
     meaning: 'To start planning again because a plan has failed.',
-    example: 'The client rejected the design, so it\'s back to the drawing board.',
+    example:
+        'The client rejected the design, so it\'s back to the drawing board.',
   ),
   Idiom(
     id: 'nip-it-in-the-bud',
@@ -681,7 +689,8 @@ const idiomBank = [
     level: 'C1',
     expression: 'go down the rabbit hole',
     meaning: 'To get absorbed in a topic, spending far more time than planned.',
-    example: 'I started reading about ancient Rome and went down the rabbit hole.',
+    example:
+        'I started reading about ancient Rome and went down the rabbit hole.',
   ),
   Idiom(
     id: 'work-against-the-clock',

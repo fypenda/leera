@@ -47,13 +47,13 @@ void main() {
 
     expect(find.text('50 gems'), findsOneWidget);
     expect(
-      await runInApp(tester, () => settings.watch(SettingKeys.streakFreezes).first),
+      await runInApp(
+        tester,
+        () => settings.watch(SettingKeys.streakFreezes).first,
+      ),
       '1',
     );
     // Too few gems left for another.
-    expect(
-      tester.widget<FilledButton>(_key('buy-freeze')).onPressed,
-      isNull,
-    );
+    expect(tester.widget<FilledButton>(_key('buy-freeze')).onPressed, isNull);
   });
 }

@@ -18,14 +18,17 @@ class DriftSettingsRepository implements SettingsRepository {
   final AppDatabase _db;
 
   @override
-  Stream<String?> watch(String key) => (_db.select(
-    _db.appSettings,
-  )..where((row) => row.key.equals(key))).watchSingleOrNull().map((row) => row?.value);
+  Stream<String?> watch(String key) =>
+      (_db.select(_db.appSettings)..where((row) => row.key.equals(key)))
+          .watchSingleOrNull()
+          .map((row) => row?.value);
 
   @override
   Future<void> write(String key, String value) => _db
       .into(_db.appSettings)
-      .insertOnConflictUpdate(AppSettingsCompanion.insert(key: key, value: value));
+      .insertOnConflictUpdate(
+        AppSettingsCompanion.insert(key: key, value: value),
+      );
 }
 
 final settingsRepositoryProvider = Provider<SettingsRepository>(
@@ -156,12 +159,14 @@ final gemsSettingProvider = StreamProvider<String?>(
 
 /// Today's quest chests opened, as stored.
 final questsClaimedSettingProvider = StreamProvider<String?>(
-  (ref) => ref.watch(settingsRepositoryProvider).watch(SettingKeys.questsClaimed),
+  (ref) =>
+      ref.watch(settingsRepositoryProvider).watch(SettingKeys.questsClaimed),
 );
 
 /// The streak freezes in reserve, as stored.
 final streakFreezesSettingProvider = StreamProvider<String?>(
-  (ref) => ref.watch(settingsRepositoryProvider).watch(SettingKeys.streakFreezes),
+  (ref) =>
+      ref.watch(settingsRepositoryProvider).watch(SettingKeys.streakFreezes),
 );
 
 /// The days kept by a freeze, as stored.

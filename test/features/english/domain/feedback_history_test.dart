@@ -27,18 +27,20 @@ void main() {
     expect(history.all.map((f) => f.estimatedLevel), ['C1', 'B2+', 'B2']);
   });
 
-  test('a mistake is recurring from its second time, the most frequent first',
-      () {
-    final history = FeedbackHistory([
-      sampleFeedback(tags: ['articles', 'tenses', 'other']),
-      sampleFeedback(tags: ['articles', 'prepositions', 'other', '']),
-      sampleFeedback(tags: ['articles', 'tenses', 'spelling']),
-    ]);
+  test(
+    'a mistake is recurring from its second time, the most frequent first',
+    () {
+      final history = FeedbackHistory([
+        sampleFeedback(tags: ['articles', 'tenses', 'other']),
+        sampleFeedback(tags: ['articles', 'prepositions', 'other', '']),
+        sampleFeedback(tags: ['articles', 'tenses', 'spelling']),
+      ]);
 
-    // "other" and blank tags say nothing about a habit.
-    expect(history.recurringMistakes(), ['articles', 'tenses']);
-    expect(history.recurringMistakes(limit: 1), ['articles']);
-  });
+      // "other" and blank tags say nothing about a habit.
+      expect(history.recurringMistakes(), ['articles', 'tenses']);
+      expect(history.recurringMistakes(limit: 1), ['articles']);
+    },
+  );
 
   test('each expression is kept once, the latest first', () {
     const newer = VocabularyItem('Chokepoint ', 'newer meaning');

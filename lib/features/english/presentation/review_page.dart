@@ -211,96 +211,102 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
     final total = queue?.length ?? 0;
     final position = (_index + 1).clamp(0, total);
 
-    final finished = queue != null && queue.isNotEmpty && _index >= queue.length;
+    final finished =
+        queue != null && queue.isNotEmpty && _index >= queue.length;
     return EdgeSwipeBack(
       onBack: _leave,
       child: Scaffold(
-      body: Stack(
-        children: [
-          Positioned.fill(child: SafeArea(
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: _maxWidth),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.xl,
-                AppSpacing.lg,
-                AppSpacing.xl,
-                AppSpacing.md,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      RoundIconButton(
-                        key: const ValueKey('review-close'),
-                        icon: Icons.close_rounded,
-                        label: 'Close',
-                        onTap: _leave,
+        body: Stack(
+          children: [
+            Positioned.fill(
+              child: SafeArea(
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: _maxWidth),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.xl,
+                        AppSpacing.lg,
+                        AppSpacing.xl,
+                        AppSpacing.md,
                       ),
-                      const SizedBox(width: AppSpacing.lg),
-                      if (total > 0 && _index < total) ...[
-                        Expanded(
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(3),
-                            child: LinearProgressIndicator(
-                              value: _index / total,
-                              minHeight: 6,
-                              color: AppColors.highlight,
-                              backgroundColor: AppColors.surfaceMuted,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Row(
+                            children: [
+                              RoundIconButton(
+                                key: const ValueKey('review-close'),
+                                icon: Icons.close_rounded,
+                                label: 'Close',
+                                onTap: _leave,
+                              ),
+                              const SizedBox(width: AppSpacing.lg),
+                              if (total > 0 && _index < total) ...[
+                                Expanded(
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(3),
+                                    child: LinearProgressIndicator(
+                                      value: _index / total,
+                                      minHeight: 6,
+                                      color: AppColors.highlight,
+                                      backgroundColor: AppColors.surfaceMuted,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: AppSpacing.md),
+                                Text(
+                                  '$position / $total',
+                                  key: const ValueKey('review-position'),
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.textMuted,
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                          const SizedBox(height: AppSpacing.xl),
+                          const StepEyebrow(
+                            icon: Icons.bookmark_border_rounded,
+                            label: 'Vocabulary review',
+                          ),
+                          const SizedBox(height: AppSpacing.md),
+                          // The card fills the height left, as a flashcard; it
+                          // scrolls only when its text is longer than the screen.
+                          Expanded(
+                            child: LayoutBuilder(
+                              builder: (context, box) => SingleChildScrollView(
+                                child: ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    minHeight: box.maxHeight,
+                                  ),
+                                  child: body,
+                                ),
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: AppSpacing.md),
-                        Text(
-                          '$position / $total',
-                          key: const ValueKey('review-position'),
-                          style: const TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.textMuted,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                  const SizedBox(height: AppSpacing.xl),
-                  const StepEyebrow(
-                    icon: Icons.bookmark_border_rounded,
-                    label: 'Vocabulary review',
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  // The card fills the height left, as a flashcard; it
-                  // scrolls only when its text is longer than the screen.
-                  Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, box) => SingleChildScrollView(
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(minHeight: box.maxHeight),
-                          child: body,
-                        ),
+                          if (bottom != null) ...[
+                            const SizedBox(height: AppSpacing.md),
+                            bottom,
+                          ],
+                        ],
                       ),
                     ),
                   ),
-                  if (bottom != null) ...[
-                    const SizedBox(height: AppSpacing.md),
-                    bottom,
-                  ],
-                ],
+                ),
               ),
             ),
-          ),
-        )),
-          // A round finished.
-          if (finished)
-            const Positioned.fill(
-              child: ConfettiBurst(key: ValueKey('review-confetti')),
-            ),
-        ],
+            // A round finished.
+            if (finished)
+              const Positioned.fill(
+                child: ConfettiBurst(key: ValueKey('review-confetti')),
+              ),
+          ],
+        ),
       ),
-    ),
     );
   }
 

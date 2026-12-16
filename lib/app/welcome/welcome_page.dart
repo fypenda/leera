@@ -162,95 +162,95 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
         child: Scaffold(
           backgroundColor: AppColors.background,
           body: EdgeSwipeBack(
-// A swipe from the left edge goes back a step.
-enabled: _step > _hello,
-onBack: _back,
-child: LayoutBuilder(
-            builder: (context, box) {
-              final padding = MediaQuery.paddingOf(context);
-              final inner = box.maxHeight - padding.top - padding.bottom;
-              final spot = _spot(box.maxWidth, inner, padding.top);
+            // A swipe from the left edge goes back a step.
+            enabled: _step > _hello,
+            onBack: _back,
+            child: LayoutBuilder(
+              builder: (context, box) {
+                final padding = MediaQuery.paddingOf(context);
+                final inner = box.maxHeight - padding.top - padding.bottom;
+                final spot = _spot(box.maxWidth, inner, padding.top);
 
-              return Stack(
-                children: [
-                  // The water, for the splash and Day 1.
-                  Positioned.fill(
-                    child: IgnorePointer(
-                      child: AnimatedOpacity(
-                        duration: motion
-                            ? const Duration(milliseconds: 600)
-                            : Duration.zero,
-                        opacity: water ? 1 : 0,
-                        child: const DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: RadialGradient(
-                              center: Alignment(0, -0.24),
-                              radius: 1.1,
-                              colors: [_waterLight, _water, _waterDeep],
-                              stops: [0, 0.55, 1],
+                return Stack(
+                  children: [
+                    // The water, for the splash and Day 1.
+                    Positioned.fill(
+                      child: IgnorePointer(
+                        child: AnimatedOpacity(
+                          duration: motion
+                              ? const Duration(milliseconds: 600)
+                              : Duration.zero,
+                          opacity: water ? 1 : 0,
+                          child: const DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: RadialGradient(
+                                center: Alignment(0, -0.24),
+                                radius: 1.1,
+                                colors: [_waterLight, _water, _waterDeep],
+                                stops: [0, 0.55, 1],
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  Positioned.fill(
-                    child: SafeArea(
-                      child: Align(
-                        alignment: Alignment.topCenter,
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(
-                            maxWidth: _maxWidth,
-                          ),
-                          child: _screen(inner, isPlus),
-                        ),
-                      ),
-                    ),
-                  ),
-                  // Letters bursting out of Lee, on Day 1.
-                  if (_step == _dayOne && motion)
-                    Positioned(
-                      left: spot.left + spot.size / 2,
-                      top: spot.top + spot.size / 2,
-                      child: const IgnorePointer(
-                        child: SizedBox.shrink(child: _LetterBurst()),
-                      ),
-                    ),
-                  // Lee: one, travelling from screen to screen.
-                  AnimatedPositioned(
-                    duration: motion
-                        ? const Duration(milliseconds: 750)
-                        : Duration.zero,
-                    curve: const Cubic(0.2, 0.8, 0.2, 1),
-                    left: spot.left,
-                    top: spot.top,
-                    width: spot.size,
-                    height: spot.size,
-                    child: IgnorePointer(
-                      child: AnimatedOpacity(
-                        duration: motion
-                            ? const Duration(milliseconds: 300)
-                            : Duration.zero,
-                        opacity: spot.visible ? 1 : 0,
-                        child: FittedBox(
-                          child: Lee(
-                            key: const ValueKey('welcome-lee'),
-                            nods: _nods,
-                            // It swims in on the splash.
-                            entrance: true,
-                            mood: _step == _dayOne
-                                ? LeeMood.celebrating
-                                : LeeMood.happy,
+                    Positioned.fill(
+                      child: SafeArea(
+                        child: Align(
+                          alignment: Alignment.topCenter,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              maxWidth: _maxWidth,
+                            ),
+                            child: _screen(inner, isPlus),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ],
-              );
-            },
+                    // Letters bursting out of Lee, on Day 1.
+                    if (_step == _dayOne && motion)
+                      Positioned(
+                        left: spot.left + spot.size / 2,
+                        top: spot.top + spot.size / 2,
+                        child: const IgnorePointer(
+                          child: SizedBox.shrink(child: _LetterBurst()),
+                        ),
+                      ),
+                    // Lee: one, travelling from screen to screen.
+                    AnimatedPositioned(
+                      duration: motion
+                          ? const Duration(milliseconds: 750)
+                          : Duration.zero,
+                      curve: const Cubic(0.2, 0.8, 0.2, 1),
+                      left: spot.left,
+                      top: spot.top,
+                      width: spot.size,
+                      height: spot.size,
+                      child: IgnorePointer(
+                        child: AnimatedOpacity(
+                          duration: motion
+                              ? const Duration(milliseconds: 300)
+                              : Duration.zero,
+                          opacity: spot.visible ? 1 : 0,
+                          child: FittedBox(
+                            child: Lee(
+                              key: const ValueKey('welcome-lee'),
+                              nods: _nods,
+                              // It swims in on the splash.
+                              entrance: true,
+                              mood: _step == _dayOne
+                                  ? LeeMood.celebrating
+                                  : LeeMood.happy,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
           ),
-),
         ),
       ),
     );
@@ -297,10 +297,7 @@ child: LayoutBuilder(
 
   Widget _screen(double inner, bool isPlus) {
     if (_step == _splash) {
-      return _Splash(
-        textTop: inner * 0.28 + 170,
-        onTap: () => _go(_hello),
-      );
+      return _Splash(textTop: inner * 0.28 + 170, onTap: () => _go(_hello));
     }
     if (_step == _hello) return _Hello(onStart: () => _go(_levelStep));
     if (_step == _dayOne) {
@@ -313,7 +310,11 @@ child: LayoutBuilder(
       );
     }
 
-    final (Widget body, String action, VoidCallback? onAction) = switch (_step) {
+    final (
+      Widget body,
+      String action,
+      VoidCallback? onAction,
+    ) = switch (_step) {
       _levelStep => (
         _Question(
           title: 'Where is your English today?',
@@ -578,51 +579,51 @@ class _Splash extends StatelessWidget {
     onTap: onTap,
     child: SizedBox.expand(
       child: Column(
-      children: [
-        SizedBox(height: textTop),
-        const RiseIn(
-          delay: Duration(milliseconds: 1800),
-          child: Text(
-            'leera',
-            style: TextStyle(
-              fontFamily: displayFontFamily,
-              fontSize: 52,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -1.5,
-              color: AppColors.ink,
-            ),
-          ),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        const RiseIn(
-          delay: Duration(milliseconds: 2050),
-          child: Text(
-            'FLUENCY THROUGH REAL TOPICS',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 3,
-              color: Color(0xBF24323A),
-            ),
-          ),
-        ),
-        const Spacer(),
-        const RiseIn(
-          delay: Duration(milliseconds: 2400),
-          child: Padding(
-            padding: EdgeInsets.only(bottom: AppSpacing.xxl),
+        children: [
+          SizedBox(height: textTop),
+          const RiseIn(
+            delay: Duration(milliseconds: 1800),
             child: Text(
-              'Tap to begin',
+              'leera',
               style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-                color: Color(0x9924323A),
+                fontFamily: displayFontFamily,
+                fontSize: 52,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -1.5,
+                color: AppColors.ink,
               ),
             ),
           ),
-        ),
-      ],
-    ),
+          const SizedBox(height: AppSpacing.sm),
+          const RiseIn(
+            delay: Duration(milliseconds: 2050),
+            child: Text(
+              'FLUENCY THROUGH REAL TOPICS',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 3,
+                color: Color(0xBF24323A),
+              ),
+            ),
+          ),
+          const Spacer(),
+          const RiseIn(
+            delay: Duration(milliseconds: 2400),
+            child: Padding(
+              padding: EdgeInsets.only(bottom: AppSpacing.xxl),
+              child: Text(
+                'Tap to begin',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0x9924323A),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     ),
   );
 }
@@ -930,7 +931,11 @@ class _StartButtonState extends State<_StartButton>
 
 /// [child] pops in after [delay], then bobs gently up and down.
 class _PopFloat extends StatefulWidget {
-  const _PopFloat({required this.delay, required this.child, this.float = true});
+  const _PopFloat({
+    required this.delay,
+    required this.child,
+    this.float = true,
+  });
 
   final Duration delay;
   final bool float;
@@ -1292,8 +1297,7 @@ class _DayOne extends ConsumerWidget {
                   RiseIn(
                     delay: const Duration(milliseconds: 1000),
                     child: Semantics(
-                      label:
-                          'Your week: ${plan.daysLabel}, starting today',
+                      label: 'Your week: ${plan.daysLabel}, starting today',
                       excludeSemantics: true,
                       child: Container(
                         padding: const EdgeInsets.symmetric(
@@ -1404,7 +1408,13 @@ class _DayOne extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  const Text('Roll my first topic'),
+                  const Flexible(
+                    child: Text(
+                      'Roll my first topic',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                 ],
               ),
             ),

@@ -62,7 +62,8 @@ class WeeklyPlan {
   int get sessions => days.length;
 
   /// Days with a vocabulary review each week.
-  int get reviews => days.isEmpty ? 0 : math.max(1, (days.length * 0.6).round());
+  int get reviews =>
+      days.isEmpty ? 0 : math.max(1, (days.length * 0.6).round());
 
   bool practisesOn(CalendarDate day) => days.contains(day.weekday);
 
@@ -150,7 +151,7 @@ String recordReviewDay(Set<CalendarDate> days, CalendarDate today) {
   final kept = {
     for (final day in {...days, today})
       if (day.daysUntil(today) >= 0 && day.daysUntil(today) < 14) day,
-  }.toList()..sort((a, b) => a.daysUntil(b));
+  }.toList()..sort((a, b) => b.daysUntil(a));
   return [for (final day in kept) day.toIso8601()].join(',');
 }
 

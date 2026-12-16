@@ -110,14 +110,16 @@ class ExplorePage extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           for (var column = 0; column < 2; column++) ...[
-                            if (column > 0) const SizedBox(width: AppSpacing.md),
+                            if (column > 0)
+                              const SizedBox(width: AppSpacing.md),
                             Expanded(
                               child: row + column < themes.length
                                   ? _ThemeTile(
                                       theme: themes[row + column].$1,
                                       topics: themes[row + column].$2,
                                       done:
-                                          doneByTheme[themes[row + column].$1] ??
+                                          doneByTheme[themes[row + column]
+                                              .$1] ??
                                           0,
                                     )
                                   : const SizedBox.shrink(),
@@ -169,11 +171,7 @@ class _ThemeTile extends StatelessWidget {
               Positioned(
                 right: 12,
                 top: 12,
-                child: Illustration(
-                  ThemeArt.svg(theme),
-                  width: 60,
-                  height: 60,
-                ),
+                child: Illustration(ThemeArt.svg(theme), width: 60, height: 60),
               ),
               Positioned(
                 left: 16,
@@ -353,8 +351,9 @@ class _ThemePickerState extends ConsumerState<_ThemePicker> {
   Widget build(BuildContext context) {
     final themes = ref.watch(catalogThemesProvider);
 
+    // Scrolls once the themes are more than the screen can hold.
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.xl,
           AppSpacing.xl,

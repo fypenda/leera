@@ -161,16 +161,13 @@ void main() {
   });
 
   test('sessions survive closing and reopening the database', () async {
-    final directory = await Directory.systemTemp.createTemp(
-      'sessions_test_',
-    );
+    final directory = await Directory.systemTemp.createTemp('sessions_test_');
     addTearDown(() => directory.delete(recursive: true));
     final file = File('${directory.path}/app.sqlite');
 
     final first = AppDatabase(NativeDatabase(file));
-    final session = await repositoryOn(
-      first,
-    ).start(topicId: 'jazz', format: RestitutionFormat.tedIntro);
+    final session = await repositoryOn(first)
+        .start(topicId: 'jazz', format: RestitutionFormat.tedIntro);
     await repositoryOn(first).saveNotes(session.id, 'Congo Square');
     await first.close();
 
@@ -186,7 +183,10 @@ void main() {
         topicId: 'suez-canal',
         format: RestitutionFormat.shortEssay,
       );
-      await repository.complete(session.id, presentation: 'It permits to ships');
+      await repository.complete(
+        session.id,
+        presentation: 'It permits to ships',
+      );
       expect(await repository.watchFeedbacks().first, isEmpty);
 
       await repository.saveFeedback(session.id, sampleFeedback());

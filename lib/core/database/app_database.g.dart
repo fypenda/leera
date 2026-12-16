@@ -1277,6 +1277,972 @@ class SessionRecordingsCompanion extends UpdateCompanion<SessionRecordingRow> {
   }
 }
 
+class $WordReviewsTable extends WordReviews
+    with TableInfo<$WordReviewsTable, WordReviewRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WordReviewsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _expressionKeyMeta = const VerificationMeta(
+    'expressionKey',
+  );
+  @override
+  late final GeneratedColumn<String> expressionKey = GeneratedColumn<String>(
+    'expression_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _boxMeta = const VerificationMeta('box');
+  @override
+  late final GeneratedColumn<int> box = GeneratedColumn<int>(
+    'box',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<CalendarDate, String> dueOn =
+      GeneratedColumn<String>(
+        'due_on',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<CalendarDate>($WordReviewsTable.$converterdueOn);
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, int> reviewedAt =
+      GeneratedColumn<int>(
+        'reviewed_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($WordReviewsTable.$converterreviewedAt);
+  @override
+  List<GeneratedColumn> get $columns => [expressionKey, box, dueOn, reviewedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'word_reviews';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WordReviewRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('expression_key')) {
+      context.handle(
+        _expressionKeyMeta,
+        expressionKey.isAcceptableOrUnknown(
+          data['expression_key']!,
+          _expressionKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_expressionKeyMeta);
+    }
+    if (data.containsKey('box')) {
+      context.handle(
+        _boxMeta,
+        box.isAcceptableOrUnknown(data['box']!, _boxMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_boxMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {expressionKey};
+  @override
+  WordReviewRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WordReviewRow(
+      expressionKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}expression_key'],
+      )!,
+      box: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}box'],
+      )!,
+      dueOn: $WordReviewsTable.$converterdueOn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}due_on'],
+        )!,
+      ),
+      reviewedAt: $WordReviewsTable.$converterreviewedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}reviewed_at'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $WordReviewsTable createAlias(String alias) {
+    return $WordReviewsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<CalendarDate, String> $converterdueOn =
+      const CalendarDateConverter();
+  static TypeConverter<DateTime, int> $converterreviewedAt =
+      const UtcInstantConverter();
+}
+
+class WordReviewRow extends DataClass implements Insertable<WordReviewRow> {
+  final String expressionKey;
+  final int box;
+  final CalendarDate dueOn;
+  final DateTime reviewedAt;
+  const WordReviewRow({
+    required this.expressionKey,
+    required this.box,
+    required this.dueOn,
+    required this.reviewedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['expression_key'] = Variable<String>(expressionKey);
+    map['box'] = Variable<int>(box);
+    {
+      map['due_on'] = Variable<String>(
+        $WordReviewsTable.$converterdueOn.toSql(dueOn),
+      );
+    }
+    {
+      map['reviewed_at'] = Variable<int>(
+        $WordReviewsTable.$converterreviewedAt.toSql(reviewedAt),
+      );
+    }
+    return map;
+  }
+
+  WordReviewsCompanion toCompanion(bool nullToAbsent) {
+    return WordReviewsCompanion(
+      expressionKey: Value(expressionKey),
+      box: Value(box),
+      dueOn: Value(dueOn),
+      reviewedAt: Value(reviewedAt),
+    );
+  }
+
+  factory WordReviewRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WordReviewRow(
+      expressionKey: serializer.fromJson<String>(json['expressionKey']),
+      box: serializer.fromJson<int>(json['box']),
+      dueOn: serializer.fromJson<CalendarDate>(json['dueOn']),
+      reviewedAt: serializer.fromJson<DateTime>(json['reviewedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'expressionKey': serializer.toJson<String>(expressionKey),
+      'box': serializer.toJson<int>(box),
+      'dueOn': serializer.toJson<CalendarDate>(dueOn),
+      'reviewedAt': serializer.toJson<DateTime>(reviewedAt),
+    };
+  }
+
+  WordReviewRow copyWith({
+    String? expressionKey,
+    int? box,
+    CalendarDate? dueOn,
+    DateTime? reviewedAt,
+  }) => WordReviewRow(
+    expressionKey: expressionKey ?? this.expressionKey,
+    box: box ?? this.box,
+    dueOn: dueOn ?? this.dueOn,
+    reviewedAt: reviewedAt ?? this.reviewedAt,
+  );
+  WordReviewRow copyWithCompanion(WordReviewsCompanion data) {
+    return WordReviewRow(
+      expressionKey: data.expressionKey.present
+          ? data.expressionKey.value
+          : this.expressionKey,
+      box: data.box.present ? data.box.value : this.box,
+      dueOn: data.dueOn.present ? data.dueOn.value : this.dueOn,
+      reviewedAt: data.reviewedAt.present
+          ? data.reviewedAt.value
+          : this.reviewedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WordReviewRow(')
+          ..write('expressionKey: $expressionKey, ')
+          ..write('box: $box, ')
+          ..write('dueOn: $dueOn, ')
+          ..write('reviewedAt: $reviewedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(expressionKey, box, dueOn, reviewedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WordReviewRow &&
+          other.expressionKey == this.expressionKey &&
+          other.box == this.box &&
+          other.dueOn == this.dueOn &&
+          other.reviewedAt == this.reviewedAt);
+}
+
+class WordReviewsCompanion extends UpdateCompanion<WordReviewRow> {
+  final Value<String> expressionKey;
+  final Value<int> box;
+  final Value<CalendarDate> dueOn;
+  final Value<DateTime> reviewedAt;
+  final Value<int> rowid;
+  const WordReviewsCompanion({
+    this.expressionKey = const Value.absent(),
+    this.box = const Value.absent(),
+    this.dueOn = const Value.absent(),
+    this.reviewedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WordReviewsCompanion.insert({
+    required String expressionKey,
+    required int box,
+    required CalendarDate dueOn,
+    required DateTime reviewedAt,
+    this.rowid = const Value.absent(),
+  }) : expressionKey = Value(expressionKey),
+       box = Value(box),
+       dueOn = Value(dueOn),
+       reviewedAt = Value(reviewedAt);
+  static Insertable<WordReviewRow> custom({
+    Expression<String>? expressionKey,
+    Expression<int>? box,
+    Expression<String>? dueOn,
+    Expression<int>? reviewedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (expressionKey != null) 'expression_key': expressionKey,
+      if (box != null) 'box': box,
+      if (dueOn != null) 'due_on': dueOn,
+      if (reviewedAt != null) 'reviewed_at': reviewedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WordReviewsCompanion copyWith({
+    Value<String>? expressionKey,
+    Value<int>? box,
+    Value<CalendarDate>? dueOn,
+    Value<DateTime>? reviewedAt,
+    Value<int>? rowid,
+  }) {
+    return WordReviewsCompanion(
+      expressionKey: expressionKey ?? this.expressionKey,
+      box: box ?? this.box,
+      dueOn: dueOn ?? this.dueOn,
+      reviewedAt: reviewedAt ?? this.reviewedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (expressionKey.present) {
+      map['expression_key'] = Variable<String>(expressionKey.value);
+    }
+    if (box.present) {
+      map['box'] = Variable<int>(box.value);
+    }
+    if (dueOn.present) {
+      map['due_on'] = Variable<String>(
+        $WordReviewsTable.$converterdueOn.toSql(dueOn.value),
+      );
+    }
+    if (reviewedAt.present) {
+      map['reviewed_at'] = Variable<int>(
+        $WordReviewsTable.$converterreviewedAt.toSql(reviewedAt.value),
+      );
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WordReviewsCompanion(')
+          ..write('expressionKey: $expressionKey, ')
+          ..write('box: $box, ')
+          ..write('dueOn: $dueOn, ')
+          ..write('reviewedAt: $reviewedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PreferredThemesTable extends PreferredThemes
+    with TableInfo<$PreferredThemesTable, PreferredThemeRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PreferredThemesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _themeMeta = const VerificationMeta('theme');
+  @override
+  late final GeneratedColumn<String> theme = GeneratedColumn<String>(
+    'theme',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [theme];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'preferred_themes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PreferredThemeRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('theme')) {
+      context.handle(
+        _themeMeta,
+        theme.isAcceptableOrUnknown(data['theme']!, _themeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_themeMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {theme};
+  @override
+  PreferredThemeRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PreferredThemeRow(
+      theme: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}theme'],
+      )!,
+    );
+  }
+
+  @override
+  $PreferredThemesTable createAlias(String alias) {
+    return $PreferredThemesTable(attachedDatabase, alias);
+  }
+}
+
+class PreferredThemeRow extends DataClass
+    implements Insertable<PreferredThemeRow> {
+  final String theme;
+  const PreferredThemeRow({required this.theme});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['theme'] = Variable<String>(theme);
+    return map;
+  }
+
+  PreferredThemesCompanion toCompanion(bool nullToAbsent) {
+    return PreferredThemesCompanion(theme: Value(theme));
+  }
+
+  factory PreferredThemeRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PreferredThemeRow(theme: serializer.fromJson<String>(json['theme']));
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{'theme': serializer.toJson<String>(theme)};
+  }
+
+  PreferredThemeRow copyWith({String? theme}) =>
+      PreferredThemeRow(theme: theme ?? this.theme);
+  PreferredThemeRow copyWithCompanion(PreferredThemesCompanion data) {
+    return PreferredThemeRow(
+      theme: data.theme.present ? data.theme.value : this.theme,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PreferredThemeRow(')
+          ..write('theme: $theme')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => theme.hashCode;
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PreferredThemeRow && other.theme == this.theme);
+}
+
+class PreferredThemesCompanion extends UpdateCompanion<PreferredThemeRow> {
+  final Value<String> theme;
+  final Value<int> rowid;
+  const PreferredThemesCompanion({
+    this.theme = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PreferredThemesCompanion.insert({
+    required String theme,
+    this.rowid = const Value.absent(),
+  }) : theme = Value(theme);
+  static Insertable<PreferredThemeRow> custom({
+    Expression<String>? theme,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (theme != null) 'theme': theme,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PreferredThemesCompanion copyWith({Value<String>? theme, Value<int>? rowid}) {
+    return PreferredThemesCompanion(
+      theme: theme ?? this.theme,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (theme.present) {
+      map['theme'] = Variable<String>(theme.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PreferredThemesCompanion(')
+          ..write('theme: $theme, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AppSettingsTable extends AppSettings
+    with TableInfo<$AppSettingsTable, AppSettingRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AppSettingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<String> value = GeneratedColumn<String>(
+    'value',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [key, value];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'app_settings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AppSettingRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('key')) {
+      context.handle(
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {key};
+  @override
+  AppSettingRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AppSettingRow(
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}value'],
+      )!,
+    );
+  }
+
+  @override
+  $AppSettingsTable createAlias(String alias) {
+    return $AppSettingsTable(attachedDatabase, alias);
+  }
+}
+
+class AppSettingRow extends DataClass implements Insertable<AppSettingRow> {
+  final String key;
+  final String value;
+  const AppSettingRow({required this.key, required this.value});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['key'] = Variable<String>(key);
+    map['value'] = Variable<String>(value);
+    return map;
+  }
+
+  AppSettingsCompanion toCompanion(bool nullToAbsent) {
+    return AppSettingsCompanion(key: Value(key), value: Value(value));
+  }
+
+  factory AppSettingRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AppSettingRow(
+      key: serializer.fromJson<String>(json['key']),
+      value: serializer.fromJson<String>(json['value']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'key': serializer.toJson<String>(key),
+      'value': serializer.toJson<String>(value),
+    };
+  }
+
+  AppSettingRow copyWith({String? key, String? value}) =>
+      AppSettingRow(key: key ?? this.key, value: value ?? this.value);
+  AppSettingRow copyWithCompanion(AppSettingsCompanion data) {
+    return AppSettingRow(
+      key: data.key.present ? data.key.value : this.key,
+      value: data.value.present ? data.value.value : this.value,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AppSettingRow(')
+          ..write('key: $key, ')
+          ..write('value: $value')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(key, value);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AppSettingRow &&
+          other.key == this.key &&
+          other.value == this.value);
+}
+
+class AppSettingsCompanion extends UpdateCompanion<AppSettingRow> {
+  final Value<String> key;
+  final Value<String> value;
+  final Value<int> rowid;
+  const AppSettingsCompanion({
+    this.key = const Value.absent(),
+    this.value = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AppSettingsCompanion.insert({
+    required String key,
+    required String value,
+    this.rowid = const Value.absent(),
+  }) : key = Value(key),
+       value = Value(value);
+  static Insertable<AppSettingRow> custom({
+    Expression<String>? key,
+    Expression<String>? value,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (key != null) 'key': key,
+      if (value != null) 'value': value,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AppSettingsCompanion copyWith({
+    Value<String>? key,
+    Value<String>? value,
+    Value<int>? rowid,
+  }) {
+    return AppSettingsCompanion(
+      key: key ?? this.key,
+      value: value ?? this.value,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<String>(value.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AppSettingsCompanion(')
+          ..write('key: $key, ')
+          ..write('value: $value, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $WordTriageTable extends WordTriage
+    with TableInfo<$WordTriageTable, WordTriageRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WordTriageTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _expressionKeyMeta = const VerificationMeta(
+    'expressionKey',
+  );
+  @override
+  late final GeneratedColumn<String> expressionKey = GeneratedColumn<String>(
+    'expression_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _knownMeta = const VerificationMeta('known');
+  @override
+  late final GeneratedColumn<bool> known = GeneratedColumn<bool>(
+    'known',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("known" IN (0, 1))',
+    ),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, int> decidedAt =
+      GeneratedColumn<int>(
+        'decided_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($WordTriageTable.$converterdecidedAt);
+  @override
+  List<GeneratedColumn> get $columns => [expressionKey, known, decidedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'word_triage';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WordTriageRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('expression_key')) {
+      context.handle(
+        _expressionKeyMeta,
+        expressionKey.isAcceptableOrUnknown(
+          data['expression_key']!,
+          _expressionKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_expressionKeyMeta);
+    }
+    if (data.containsKey('known')) {
+      context.handle(
+        _knownMeta,
+        known.isAcceptableOrUnknown(data['known']!, _knownMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_knownMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {expressionKey};
+  @override
+  WordTriageRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WordTriageRow(
+      expressionKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}expression_key'],
+      )!,
+      known: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}known'],
+      )!,
+      decidedAt: $WordTriageTable.$converterdecidedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}decided_at'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $WordTriageTable createAlias(String alias) {
+    return $WordTriageTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, int> $converterdecidedAt =
+      const UtcInstantConverter();
+}
+
+class WordTriageRow extends DataClass implements Insertable<WordTriageRow> {
+  final String expressionKey;
+  final bool known;
+  final DateTime decidedAt;
+  const WordTriageRow({
+    required this.expressionKey,
+    required this.known,
+    required this.decidedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['expression_key'] = Variable<String>(expressionKey);
+    map['known'] = Variable<bool>(known);
+    {
+      map['decided_at'] = Variable<int>(
+        $WordTriageTable.$converterdecidedAt.toSql(decidedAt),
+      );
+    }
+    return map;
+  }
+
+  WordTriageCompanion toCompanion(bool nullToAbsent) {
+    return WordTriageCompanion(
+      expressionKey: Value(expressionKey),
+      known: Value(known),
+      decidedAt: Value(decidedAt),
+    );
+  }
+
+  factory WordTriageRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WordTriageRow(
+      expressionKey: serializer.fromJson<String>(json['expressionKey']),
+      known: serializer.fromJson<bool>(json['known']),
+      decidedAt: serializer.fromJson<DateTime>(json['decidedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'expressionKey': serializer.toJson<String>(expressionKey),
+      'known': serializer.toJson<bool>(known),
+      'decidedAt': serializer.toJson<DateTime>(decidedAt),
+    };
+  }
+
+  WordTriageRow copyWith({
+    String? expressionKey,
+    bool? known,
+    DateTime? decidedAt,
+  }) => WordTriageRow(
+    expressionKey: expressionKey ?? this.expressionKey,
+    known: known ?? this.known,
+    decidedAt: decidedAt ?? this.decidedAt,
+  );
+  WordTriageRow copyWithCompanion(WordTriageCompanion data) {
+    return WordTriageRow(
+      expressionKey: data.expressionKey.present
+          ? data.expressionKey.value
+          : this.expressionKey,
+      known: data.known.present ? data.known.value : this.known,
+      decidedAt: data.decidedAt.present ? data.decidedAt.value : this.decidedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WordTriageRow(')
+          ..write('expressionKey: $expressionKey, ')
+          ..write('known: $known, ')
+          ..write('decidedAt: $decidedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(expressionKey, known, decidedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WordTriageRow &&
+          other.expressionKey == this.expressionKey &&
+          other.known == this.known &&
+          other.decidedAt == this.decidedAt);
+}
+
+class WordTriageCompanion extends UpdateCompanion<WordTriageRow> {
+  final Value<String> expressionKey;
+  final Value<bool> known;
+  final Value<DateTime> decidedAt;
+  final Value<int> rowid;
+  const WordTriageCompanion({
+    this.expressionKey = const Value.absent(),
+    this.known = const Value.absent(),
+    this.decidedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WordTriageCompanion.insert({
+    required String expressionKey,
+    required bool known,
+    required DateTime decidedAt,
+    this.rowid = const Value.absent(),
+  }) : expressionKey = Value(expressionKey),
+       known = Value(known),
+       decidedAt = Value(decidedAt);
+  static Insertable<WordTriageRow> custom({
+    Expression<String>? expressionKey,
+    Expression<bool>? known,
+    Expression<int>? decidedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (expressionKey != null) 'expression_key': expressionKey,
+      if (known != null) 'known': known,
+      if (decidedAt != null) 'decided_at': decidedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WordTriageCompanion copyWith({
+    Value<String>? expressionKey,
+    Value<bool>? known,
+    Value<DateTime>? decidedAt,
+    Value<int>? rowid,
+  }) {
+    return WordTriageCompanion(
+      expressionKey: expressionKey ?? this.expressionKey,
+      known: known ?? this.known,
+      decidedAt: decidedAt ?? this.decidedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (expressionKey.present) {
+      map['expression_key'] = Variable<String>(expressionKey.value);
+    }
+    if (known.present) {
+      map['known'] = Variable<bool>(known.value);
+    }
+    if (decidedAt.present) {
+      map['decided_at'] = Variable<int>(
+        $WordTriageTable.$converterdecidedAt.toSql(decidedAt.value),
+      );
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WordTriageCompanion(')
+          ..write('expressionKey: $expressionKey, ')
+          ..write('known: $known, ')
+          ..write('decidedAt: $decidedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1288,6 +2254,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $SessionRecordingsTable sessionRecordings =
       $SessionRecordingsTable(this);
+  late final $WordReviewsTable wordReviews = $WordReviewsTable(this);
+  late final $PreferredThemesTable preferredThemes = $PreferredThemesTable(
+    this,
+  );
+  late final $AppSettingsTable appSettings = $AppSettingsTable(this);
+  late final $WordTriageTable wordTriage = $WordTriageTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1296,6 +2268,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     practiceSessions,
     sessionFeedbacks,
     sessionRecordings,
+    wordReviews,
+    preferredThemes,
+    appSettings,
+    wordTriage,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -1774,10 +2750,11 @@ class $$PracticeSessionsTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (sessionFeedbacksRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           PracticeSessionRow,
                           $PracticeSessionsTable,
-                          SessionFeedbackRow
+                          SessionFeedbackRow,
+                          $SessionFeedbacksTable
                         >(
                           currentTable: table,
                           referencedTable: $$PracticeSessionsTableReferences
@@ -1788,17 +2765,16 @@ class $$PracticeSessionsTableTableManager
                                 table,
                                 p0,
                               ).sessionFeedbacksRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.sessionId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'session_id',
                           typedResults: items,
                         ),
                       if (sessionRecordingsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           PracticeSessionRow,
                           $PracticeSessionsTable,
-                          SessionRecordingRow
+                          SessionRecordingRow,
+                          $SessionRecordingsTable
                         >(
                           currentTable: table,
                           referencedTable: $$PracticeSessionsTableReferences
@@ -1809,10 +2785,8 @@ class $$PracticeSessionsTableTableManager
                                 table,
                                 p0,
                               ).sessionRecordingsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.sessionId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'session_id',
                           typedResults: items,
                         ),
                     ];
@@ -2475,6 +3449,650 @@ typedef $$SessionRecordingsTableProcessedTableManager =
       SessionRecordingRow,
       PrefetchHooks Function({bool sessionId})
     >;
+typedef $$WordReviewsTableCreateCompanionBuilder =
+    WordReviewsCompanion Function({
+      required String expressionKey,
+      required int box,
+      required CalendarDate dueOn,
+      required DateTime reviewedAt,
+      Value<int> rowid,
+    });
+typedef $$WordReviewsTableUpdateCompanionBuilder =
+    WordReviewsCompanion Function({
+      Value<String> expressionKey,
+      Value<int> box,
+      Value<CalendarDate> dueOn,
+      Value<DateTime> reviewedAt,
+      Value<int> rowid,
+    });
+
+class $$WordReviewsTableFilterComposer
+    extends Composer<_$AppDatabase, $WordReviewsTable> {
+  $$WordReviewsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get expressionKey => $composableBuilder(
+    column: $table.expressionKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get box => $composableBuilder(
+    column: $table.box,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<CalendarDate, CalendarDate, String>
+  get dueOn => $composableBuilder(
+    column: $table.dueOn,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, int> get reviewedAt =>
+      $composableBuilder(
+        column: $table.reviewedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+}
+
+class $$WordReviewsTableOrderingComposer
+    extends Composer<_$AppDatabase, $WordReviewsTable> {
+  $$WordReviewsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get expressionKey => $composableBuilder(
+    column: $table.expressionKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get box => $composableBuilder(
+    column: $table.box,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dueOn => $composableBuilder(
+    column: $table.dueOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get reviewedAt => $composableBuilder(
+    column: $table.reviewedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WordReviewsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WordReviewsTable> {
+  $$WordReviewsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get expressionKey => $composableBuilder(
+    column: $table.expressionKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get box =>
+      $composableBuilder(column: $table.box, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<CalendarDate, String> get dueOn =>
+      $composableBuilder(column: $table.dueOn, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, int> get reviewedAt =>
+      $composableBuilder(
+        column: $table.reviewedAt,
+        builder: (column) => column,
+      );
+}
+
+class $$WordReviewsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WordReviewsTable,
+          WordReviewRow,
+          $$WordReviewsTableFilterComposer,
+          $$WordReviewsTableOrderingComposer,
+          $$WordReviewsTableAnnotationComposer,
+          $$WordReviewsTableCreateCompanionBuilder,
+          $$WordReviewsTableUpdateCompanionBuilder,
+          (
+            WordReviewRow,
+            BaseReferences<_$AppDatabase, $WordReviewsTable, WordReviewRow>,
+          ),
+          WordReviewRow,
+          PrefetchHooks Function()
+        > {
+  $$WordReviewsTableTableManager(_$AppDatabase db, $WordReviewsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WordReviewsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WordReviewsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WordReviewsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> expressionKey = const Value.absent(),
+                Value<int> box = const Value.absent(),
+                Value<CalendarDate> dueOn = const Value.absent(),
+                Value<DateTime> reviewedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WordReviewsCompanion(
+                expressionKey: expressionKey,
+                box: box,
+                dueOn: dueOn,
+                reviewedAt: reviewedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String expressionKey,
+                required int box,
+                required CalendarDate dueOn,
+                required DateTime reviewedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => WordReviewsCompanion.insert(
+                expressionKey: expressionKey,
+                box: box,
+                dueOn: dueOn,
+                reviewedAt: reviewedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$WordReviewsTable, WordReviewRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $WordReviewsTable,
+                    WordReviewRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WordReviewsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WordReviewsTable,
+      WordReviewRow,
+      $$WordReviewsTableFilterComposer,
+      $$WordReviewsTableOrderingComposer,
+      $$WordReviewsTableAnnotationComposer,
+      $$WordReviewsTableCreateCompanionBuilder,
+      $$WordReviewsTableUpdateCompanionBuilder,
+      (
+        WordReviewRow,
+        BaseReferences<_$AppDatabase, $WordReviewsTable, WordReviewRow>,
+      ),
+      WordReviewRow,
+      PrefetchHooks Function()
+    >;
+typedef $$PreferredThemesTableCreateCompanionBuilder =
+    PreferredThemesCompanion Function({
+      required String theme,
+      Value<int> rowid,
+    });
+typedef $$PreferredThemesTableUpdateCompanionBuilder =
+    PreferredThemesCompanion Function({Value<String> theme, Value<int> rowid});
+
+class $$PreferredThemesTableFilterComposer
+    extends Composer<_$AppDatabase, $PreferredThemesTable> {
+  $$PreferredThemesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get theme => $composableBuilder(
+    column: $table.theme,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PreferredThemesTableOrderingComposer
+    extends Composer<_$AppDatabase, $PreferredThemesTable> {
+  $$PreferredThemesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get theme => $composableBuilder(
+    column: $table.theme,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PreferredThemesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PreferredThemesTable> {
+  $$PreferredThemesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get theme =>
+      $composableBuilder(column: $table.theme, builder: (column) => column);
+}
+
+class $$PreferredThemesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PreferredThemesTable,
+          PreferredThemeRow,
+          $$PreferredThemesTableFilterComposer,
+          $$PreferredThemesTableOrderingComposer,
+          $$PreferredThemesTableAnnotationComposer,
+          $$PreferredThemesTableCreateCompanionBuilder,
+          $$PreferredThemesTableUpdateCompanionBuilder,
+          (
+            PreferredThemeRow,
+            BaseReferences<
+              _$AppDatabase,
+              $PreferredThemesTable,
+              PreferredThemeRow
+            >,
+          ),
+          PreferredThemeRow,
+          PrefetchHooks Function()
+        > {
+  $$PreferredThemesTableTableManager(
+    _$AppDatabase db,
+    $PreferredThemesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PreferredThemesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PreferredThemesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PreferredThemesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> theme = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => PreferredThemesCompanion(theme: theme, rowid: rowid),
+          createCompanionCallback: ({
+            required String theme,
+            Value<int> rowid = const Value.absent(),
+          }) => PreferredThemesCompanion.insert(theme: theme, rowid: rowid),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PreferredThemesTable, PreferredThemeRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $PreferredThemesTable,
+                    PreferredThemeRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PreferredThemesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PreferredThemesTable,
+      PreferredThemeRow,
+      $$PreferredThemesTableFilterComposer,
+      $$PreferredThemesTableOrderingComposer,
+      $$PreferredThemesTableAnnotationComposer,
+      $$PreferredThemesTableCreateCompanionBuilder,
+      $$PreferredThemesTableUpdateCompanionBuilder,
+      (
+        PreferredThemeRow,
+        BaseReferences<_$AppDatabase, $PreferredThemesTable, PreferredThemeRow>,
+      ),
+      PreferredThemeRow,
+      PrefetchHooks Function()
+    >;
+typedef $$AppSettingsTableCreateCompanionBuilder =
+    AppSettingsCompanion Function({
+      required String key,
+      required String value,
+      Value<int> rowid,
+    });
+typedef $$AppSettingsTableUpdateCompanionBuilder =
+    AppSettingsCompanion Function({
+      Value<String> key,
+      Value<String> value,
+      Value<int> rowid,
+    });
+
+class $$AppSettingsTableFilterComposer
+    extends Composer<_$AppDatabase, $AppSettingsTable> {
+  $$AppSettingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AppSettingsTableOrderingComposer
+    extends Composer<_$AppDatabase, $AppSettingsTable> {
+  $$AppSettingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AppSettingsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AppSettingsTable> {
+  $$AppSettingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+}
+
+class $$AppSettingsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AppSettingsTable,
+          AppSettingRow,
+          $$AppSettingsTableFilterComposer,
+          $$AppSettingsTableOrderingComposer,
+          $$AppSettingsTableAnnotationComposer,
+          $$AppSettingsTableCreateCompanionBuilder,
+          $$AppSettingsTableUpdateCompanionBuilder,
+          (
+            AppSettingRow,
+            BaseReferences<_$AppDatabase, $AppSettingsTable, AppSettingRow>,
+          ),
+          AppSettingRow,
+          PrefetchHooks Function()
+        > {
+  $$AppSettingsTableTableManager(_$AppDatabase db, $AppSettingsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AppSettingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AppSettingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AppSettingsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> key = const Value.absent(),
+            Value<String> value = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => AppSettingsCompanion(key: key, value: value, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String key,
+                required String value,
+                Value<int> rowid = const Value.absent(),
+              }) => AppSettingsCompanion.insert(
+                key: key,
+                value: value,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AppSettingsTable, AppSettingRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $AppSettingsTable,
+                    AppSettingRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AppSettingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AppSettingsTable,
+      AppSettingRow,
+      $$AppSettingsTableFilterComposer,
+      $$AppSettingsTableOrderingComposer,
+      $$AppSettingsTableAnnotationComposer,
+      $$AppSettingsTableCreateCompanionBuilder,
+      $$AppSettingsTableUpdateCompanionBuilder,
+      (
+        AppSettingRow,
+        BaseReferences<_$AppDatabase, $AppSettingsTable, AppSettingRow>,
+      ),
+      AppSettingRow,
+      PrefetchHooks Function()
+    >;
+typedef $$WordTriageTableCreateCompanionBuilder = WordTriageCompanion Function({
+  required String expressionKey,
+  required bool known,
+  required DateTime decidedAt,
+  Value<int> rowid,
+});
+typedef $$WordTriageTableUpdateCompanionBuilder = WordTriageCompanion Function({
+  Value<String> expressionKey,
+  Value<bool> known,
+  Value<DateTime> decidedAt,
+  Value<int> rowid,
+});
+
+class $$WordTriageTableFilterComposer
+    extends Composer<_$AppDatabase, $WordTriageTable> {
+  $$WordTriageTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get expressionKey => $composableBuilder(
+    column: $table.expressionKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get known => $composableBuilder(
+    column: $table.known,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, int> get decidedAt =>
+      $composableBuilder(
+        column: $table.decidedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+}
+
+class $$WordTriageTableOrderingComposer
+    extends Composer<_$AppDatabase, $WordTriageTable> {
+  $$WordTriageTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get expressionKey => $composableBuilder(
+    column: $table.expressionKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get known => $composableBuilder(
+    column: $table.known,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get decidedAt => $composableBuilder(
+    column: $table.decidedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WordTriageTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WordTriageTable> {
+  $$WordTriageTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get expressionKey => $composableBuilder(
+    column: $table.expressionKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get known =>
+      $composableBuilder(column: $table.known, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, int> get decidedAt =>
+      $composableBuilder(column: $table.decidedAt, builder: (column) => column);
+}
+
+class $$WordTriageTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WordTriageTable,
+          WordTriageRow,
+          $$WordTriageTableFilterComposer,
+          $$WordTriageTableOrderingComposer,
+          $$WordTriageTableAnnotationComposer,
+          $$WordTriageTableCreateCompanionBuilder,
+          $$WordTriageTableUpdateCompanionBuilder,
+          (
+            WordTriageRow,
+            BaseReferences<_$AppDatabase, $WordTriageTable, WordTriageRow>,
+          ),
+          WordTriageRow,
+          PrefetchHooks Function()
+        > {
+  $$WordTriageTableTableManager(_$AppDatabase db, $WordTriageTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WordTriageTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WordTriageTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WordTriageTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> expressionKey = const Value.absent(),
+                Value<bool> known = const Value.absent(),
+                Value<DateTime> decidedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WordTriageCompanion(
+                expressionKey: expressionKey,
+                known: known,
+                decidedAt: decidedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String expressionKey,
+                required bool known,
+                required DateTime decidedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => WordTriageCompanion.insert(
+                expressionKey: expressionKey,
+                known: known,
+                decidedAt: decidedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$WordTriageTable, WordTriageRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $WordTriageTable,
+                    WordTriageRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WordTriageTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WordTriageTable,
+      WordTriageRow,
+      $$WordTriageTableFilterComposer,
+      $$WordTriageTableOrderingComposer,
+      $$WordTriageTableAnnotationComposer,
+      $$WordTriageTableCreateCompanionBuilder,
+      $$WordTriageTableUpdateCompanionBuilder,
+      (
+        WordTriageRow,
+        BaseReferences<_$AppDatabase, $WordTriageTable, WordTriageRow>,
+      ),
+      WordTriageRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2485,4 +4103,12 @@ class $AppDatabaseManager {
       $$SessionFeedbacksTableTableManager(_db, _db.sessionFeedbacks);
   $$SessionRecordingsTableTableManager get sessionRecordings =>
       $$SessionRecordingsTableTableManager(_db, _db.sessionRecordings);
+  $$WordReviewsTableTableManager get wordReviews =>
+      $$WordReviewsTableTableManager(_db, _db.wordReviews);
+  $$PreferredThemesTableTableManager get preferredThemes =>
+      $$PreferredThemesTableTableManager(_db, _db.preferredThemes);
+  $$AppSettingsTableTableManager get appSettings =>
+      $$AppSettingsTableTableManager(_db, _db.appSettings);
+  $$WordTriageTableTableManager get wordTriage =>
+      $$WordTriageTableTableManager(_db, _db.wordTriage);
 }

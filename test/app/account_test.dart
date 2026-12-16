@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:leera/app/account/account_page.dart';
 import 'package:leera/app/account/sign_in_page.dart';
+import 'package:leera/app/welcome/welcome_page.dart';
 import 'package:leera/core/ai/backend_client.dart';
 import 'package:leera/core/auth/apple_sign_in.dart';
 import 'package:leera/core/auth/quota.dart';
@@ -96,9 +97,7 @@ void main() {
       tester,
       iPhonePortrait,
       sessions: sessions,
-      backend: FakeBackendClient(
-        signInFailure: BackendFailure.invalidIdentity,
-      ),
+      backend: FakeBackendClient(signInFailure: BackendFailure.invalidIdentity),
     );
 
     await _tap(tester, _signInButton);
@@ -139,6 +138,28 @@ void main() {
 
     expect(sessions.session, isNull);
     expect(find.byType(SignInPage), findsOneWidget);
+  });
+
+  appTest('the welcome can be gone through again', (tester) async {
+    // The real setting, not the test's "welcomed": the button changes it.
+    final container = await pumpEnglishApp(
+      tester,
+      iPhonePortrait,
+      welcomed: false,
+    );
+    await runInApp(
+      tester,
+      () => container
+          .read(settingsRepositoryProvider)
+          .write(SettingKeys.welcome, 'done'),
+    );
+    await settle(tester);
+    expect(find.byType(EnglishPage), findsOneWidget);
+
+    await _tap(tester, find.byKey(const ValueKey('open-account')));
+    await _tap(tester, find.byKey(const ValueKey('replay-welcome')));
+
+    expect(find.byType(WelcomePage), findsOneWidget);
   });
 
   appTest('deleting the account asks first, then signs out', (tester) async {

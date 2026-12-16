@@ -23,10 +23,7 @@ Future<void> _tap(WidgetTester tester, Finder target) async {
 }
 
 /// Starts the app on [plan], with two words kept, and opens the Journal.
-Future<ProviderContainer> _pumpWithWords(
-  WidgetTester tester,
-  Plan plan,
-) async {
+Future<ProviderContainer> _pumpWithWords(WidgetTester tester, Plan plan) async {
   final container = await pumpEnglishApp(
     tester,
     iPhonePortrait,

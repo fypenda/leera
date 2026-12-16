@@ -33,9 +33,8 @@ class IdiomGiftCard extends ConsumerWidget {
     final opened = gifts[today];
     final unlocked = giftUnlocked(
       practisedToday: stats.practisedOn(today),
-      reviewedToday: parseReviewDays(
-        ref.watch(reviewDaysSettingProvider).value,
-      ).contains(today),
+      reviewedToday: parseReviewDays(ref.watch(reviewDaysSettingProvider).value)
+          .contains(today),
     );
 
     if (opened != null) {
@@ -215,7 +214,11 @@ class _OpenedCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           idiom.meaning,
-          style: const TextStyle(fontSize: 14, height: 1.4, color: AppColors.text),
+          style: const TextStyle(
+            fontSize: 14,
+            height: 1.4,
+            color: AppColors.text,
+          ),
         ),
         const SizedBox(height: 4),
         Text(
@@ -342,8 +345,7 @@ class _GiftRevealState extends State<_GiftReveal>
                 builder: (context, _) {
                   // 0–0.38 the box shakes, harder and harder.
                   final shake = _part(0, 0.38);
-                  final angle =
-                      math.sin(shake * math.pi * 10) * 0.12 * shake;
+                  final angle = math.sin(shake * math.pi * 10) * 0.12 * shake;
                   // 0.38–0.6 the lid flies off.
                   final lid = Curves.easeOutCubic.transform(_part(0.38, 0.6));
                   // 0.45–0.85 the card rises out; the box sinks and fades.
@@ -451,7 +453,11 @@ class _IdiomCard extends StatelessWidget {
       color: AppColors.background,
       borderRadius: BorderRadius.circular(28),
       boxShadow: const [
-        BoxShadow(color: Color(0x55000000), blurRadius: 40, offset: Offset(0, 20)),
+        BoxShadow(
+          color: Color(0x55000000),
+          blurRadius: 40,
+          offset: Offset(0, 20),
+        ),
       ],
     ),
     child: Column(

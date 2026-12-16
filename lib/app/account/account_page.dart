@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -19,6 +20,10 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
 import '../welcome/learner_choices.dart';
+
+/// Offers to go through the welcome again, in a release build too, for
+/// testing the onboarding on a device: `--dart-define=LEERA_REPLAY_WELCOME=true`.
+const _replayWelcomeInRelease = bool.fromEnvironment('LEERA_REPLAY_WELCOME');
 
 /// The account: the plan and what is left of the quota, signing out, and
 /// deleting the account.
@@ -53,6 +58,11 @@ class _AccountPageState extends ConsumerState<AccountPage> {
       if (mounted) setState(() => _busy = false);
     }
   }
+
+  /// Forgets that the welcome was gone through: the router then opens it.
+  /// What was chosen in it stays, and the welcome sets it again.
+  Future<void> _replayWelcome() =>
+      ref.read(settingsRepositoryProvider).write(SettingKeys.welcome, 'replay');
 
   Future<void> _delete() async {
     if (_busy) return;
@@ -113,121 +123,136 @@ class _AccountPageState extends ConsumerState<AccountPage> {
     return EdgeSwipeBack(
       onBack: _leave,
       child: Scaffold(
-      body: SafeArea(
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.xl,
-                AppSpacing.lg,
-                AppSpacing.xl,
-                AppSpacing.xxl,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: RoundIconButton(
-                      key: const ValueKey('account-leave'),
-                      icon: Icons.chevron_left_rounded,
-                      label: 'Back',
-                      onTap: _leave,
+        body: SafeArea(
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 560),
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.xl,
+                  AppSpacing.lg,
+                  AppSpacing.xl,
+                  AppSpacing.xxl,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: RoundIconButton(
+                        key: const ValueKey('account-leave'),
+                        icon: Icons.chevron_left_rounded,
+                        label: 'Back',
+                        onTap: _leave,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: AppSpacing.xl),
-                  const Text(
-                    'Account',
-                    style: TextStyle(
-                      fontFamily: displayFontFamily,
-                      fontSize: 34,
-                      fontWeight: FontWeight.w800,
-                      height: 1.05,
-                      letterSpacing: -0.7,
-                      color: AppColors.ink,
+                    const SizedBox(height: AppSpacing.xl),
+                    const Text(
+                      'Account',
+                      style: TextStyle(
+                        fontFamily: displayFontFamily,
+                        fontSize: 34,
+                        fontWeight: FontWeight.w800,
+                        height: 1.05,
+                        letterSpacing: -0.7,
+                        color: AppColors.ink,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: AppSpacing.lg + 2),
-                  plan,
-                  const SizedBox(height: AppSpacing.lg + 2),
-                  const _LearningCard(),
-                  const SizedBox(height: AppSpacing.lg + 2),
-                  const _Card(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _IconTile(
-                          icon: Icons.lock_outline_rounded,
-                          background: AppColors.primarySoft,
-                          foreground: AppColors.primary,
-                        ),
-                        SizedBox(width: AppSpacing.md),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Signed in with Apple',
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.ink,
-                                ),
-                              ),
-                              SizedBox(height: 2),
-                              Text(
-                                'Leera keeps no name and no email: only your '
-                                'plan and when you asked for corrections. '
-                                'Your sessions stay on this iPhone.',
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  height: 1.4,
-                                  color: AppColors.textMuted,
-                                ),
-                              ),
-                            ],
+                    const SizedBox(height: AppSpacing.lg + 2),
+                    plan,
+                    const SizedBox(height: AppSpacing.lg + 2),
+                    const _LearningCard(),
+                    const SizedBox(height: AppSpacing.lg + 2),
+                    const _Card(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _IconTile(
+                            icon: Icons.lock_outline_rounded,
+                            background: AppColors.primarySoft,
+                            foreground: AppColors.primary,
                           ),
-                        ),
-                      ],
+                          SizedBox(width: AppSpacing.md),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Signed in with Apple',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.ink,
+                                  ),
+                                ),
+                                SizedBox(height: 2),
+                                Text(
+                                  'Leera keeps no name and no email: only your '
+                                  'plan and when you asked for corrections. '
+                                  'Your sessions stay on this iPhone.',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    height: 1.4,
+                                    color: AppColors.textMuted,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: AppSpacing.lg + 2),
-                  _Card(
-                    padding: const EdgeInsets.symmetric(vertical: 6),
-                    child: Column(
-                      children: [
-                        _ActionRow(
-                          key: const ValueKey('sign-out'),
-                          icon: Icons.logout_rounded,
-                          label: 'Sign out',
-                          color: AppColors.ink,
-                          onTap: _busy ? null : _signOut,
-                        ),
-                        const Divider(
-                          height: 1,
-                          indent: 16,
-                          endIndent: 16,
-                          color: AppColors.surfaceMuted,
-                        ),
-                        _ActionRow(
-                          key: const ValueKey('delete-account'),
-                          icon: Icons.delete_outline_rounded,
-                          label: 'Delete my account',
-                          color: AppColors.coralStrong,
-                          onTap: _busy ? null : _delete,
-                        ),
-                      ],
+                    const SizedBox(height: AppSpacing.lg + 2),
+                    _Card(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Column(
+                        children: [
+                          _ActionRow(
+                            key: const ValueKey('sign-out'),
+                            icon: Icons.logout_rounded,
+                            label: 'Sign out',
+                            color: AppColors.ink,
+                            onTap: _busy ? null : _signOut,
+                          ),
+                          if (kDebugMode || _replayWelcomeInRelease) ...[
+                            const Divider(
+                              height: 1,
+                              indent: 16,
+                              endIndent: 16,
+                              color: AppColors.surfaceMuted,
+                            ),
+                            _ActionRow(
+                              key: const ValueKey('replay-welcome'),
+                              icon: Icons.replay_rounded,
+                              label: 'Replay the welcome',
+                              color: AppColors.ink,
+                              onTap: _busy ? null : _replayWelcome,
+                            ),
+                          ],
+                          const Divider(
+                            height: 1,
+                            indent: 16,
+                            endIndent: 16,
+                            color: AppColors.surfaceMuted,
+                          ),
+                          _ActionRow(
+                            key: const ValueKey('delete-account'),
+                            icon: Icons.delete_outline_rounded,
+                            label: 'Delete my account',
+                            color: AppColors.coralStrong,
+                            onTap: _busy ? null : _delete,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
         ),
       ),
-    ),
     );
   }
 }
@@ -248,11 +273,7 @@ class _PlanCard extends StatelessWidget {
         AppColors.accentSoft,
         AppColors.accentStrong,
       ),
-      Plan.dev => (
-        Icons.build_outlined,
-        AppColors.surfaceMuted,
-        AppColors.ink,
-      ),
+      Plan.dev => (Icons.build_outlined, AppColors.surfaceMuted, AppColors.ink),
       Plan.free => (
         Icons.person_outline_rounded,
         AppColors.primarySoft,
@@ -332,10 +353,7 @@ class _PlanCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             Text(
               'Starts again on ${formatLongDate(quota.resetsAt.toLocal())}.',
-              style: const TextStyle(
-                fontSize: 13,
-                color: AppColors.textMuted,
-              ),
+              style: const TextStyle(fontSize: 13, color: AppColors.textMuted),
             ),
           ],
           // A developer account never meets the paywall: it can preview it.
@@ -357,10 +375,7 @@ class _PlanCard extends StatelessWidget {
 }
 
 class _Card extends StatelessWidget {
-  const _Card({
-    required this.child,
-    this.padding = const EdgeInsets.all(18),
-  });
+  const _Card({required this.child, this.padding = const EdgeInsets.all(18)});
 
   final Widget child;
   final EdgeInsets padding;
@@ -550,7 +565,8 @@ class _LearningCard extends ConsumerWidget {
               key: SettingKeys.weeklyPlan,
               current: (plan ?? WeeklyPlan.standard).encode(),
               choices: (value, onChanged) => RhythmPicker(
-                plan: WeeklyPlan.decode(value) ??
+                plan:
+                    WeeklyPlan.decode(value) ??
                     WeeklyPlan(
                       minutes: (plan ?? WeeklyPlan.standard).minutes,
                       days: const {},
@@ -574,10 +590,8 @@ class _LearningCard extends ConsumerWidget {
               title: 'What is your first language?',
               key: SettingKeys.firstLanguage,
               current: language,
-              choices: (value, onChanged) => FirstLanguageChoices(
-                language: value,
-                onChanged: onChanged,
-              ),
+              choices: (value, onChanged) =>
+                  FirstLanguageChoices(language: value, onChanged: onChanged),
             ),
           ),
         ],
@@ -613,8 +627,7 @@ class _EditSheet extends StatefulWidget {
 
   final String title;
   final String? initial;
-  final Widget Function(String? value, ValueChanged<String?> onChanged)
-  choices;
+  final Widget Function(String? value, ValueChanged<String?> onChanged) choices;
   final Future<void> Function(String? value) onSave;
 
   @override

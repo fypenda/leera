@@ -60,7 +60,12 @@ void main() {
     );
     // No streak to keep at all.
     expect(
-      daysToFreeze(practisedOn: (_) => false, frozen: const {}, freezes: 2, today: today),
+      daysToFreeze(
+        practisedOn: (_) => false,
+        frozen: const {},
+        freezes: 2,
+        today: today,
+      ),
       isEmpty,
     );
   });

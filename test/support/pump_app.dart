@@ -80,9 +80,7 @@ Future<ProviderContainer> pumpEnglishApp(
         recordingFilesProvider.overrideWithValue(
           recordingFiles ?? FakeRecordingFiles(),
         ),
-        transcriberProvider.overrideWithValue(
-          transcriber ?? FakeTranscriber(),
-        ),
+        transcriberProvider.overrideWithValue(transcriber ?? FakeTranscriber()),
         // The correction itself, without its reward screen over it.
         showRewardsProvider.overrideWithValue(false),
         // No network, and no leaving the app.

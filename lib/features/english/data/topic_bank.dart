@@ -9,7 +9,11 @@ const moreTopics = [
     prompt: 'Find out how the Romans built their roads and what the network made possible.',
     categories: ['🏛️ History', '💻 Technology'],
     emoji: '🛣️',
-    outline: ['How were the roads built?', 'What travelled on them?', 'What is left of them today?'],
+    outline: [
+      'How were the roads built?',
+      'What travelled on them?',
+      'What is left of them today?',
+    ],
   ),
   PracticeTopic(
     id: 'black-death',
@@ -17,23 +21,37 @@ const moreTopics = [
     prompt: 'Find out how the plague spread and what changed for the people who survived it.',
     categories: ['🏛️ History', '🩺 Health'],
     emoji: '🐀',
-    outline: ['How did it spread?', 'How many people died?', 'What changed afterwards?'],
+    outline: [
+      'How did it spread?',
+      'How many people died?',
+      'What changed afterwards?',
+    ],
   ),
   PracticeTopic(
     id: 'industrial-revolution',
     title: 'Why the Industrial Revolution started in Britain',
-    prompt: 'Find out what Britain had that other countries lacked around 1760.',
+    prompt:
+        'Find out what Britain had that other countries lacked around 1760.',
     categories: ['🏛️ History', '💰 Economy'],
     emoji: '🏭',
-    outline: ['What changed in how things were made?', 'Why Britain first?', 'Who gained and who suffered?'],
+    outline: [
+      'What changed in how things were made?',
+      'Why Britain first?',
+      'Who gained and who suffered?',
+    ],
   ),
   PracticeTopic(
     id: 'berlin-wall',
     title: 'Why the Berlin Wall was built, and why it fell',
-    prompt: 'Find out what the wall was for and what happened in November 1989.',
+    prompt:
+        'Find out what the wall was for and what happened in November 1989.',
     categories: ['🏛️ History', '🌐 Geopolitics'],
     emoji: '🧱',
-    outline: ['Why was it built?', 'What was life like on each side?', 'How did it fall?'],
+    outline: [
+      'Why was it built?',
+      'What was life like on each side?',
+      'How did it fall?',
+    ],
   ),
   PracticeTopic(
     id: 'apollo-11',
@@ -41,7 +59,11 @@ const moreTopics = [
     prompt: 'Find out how the mission worked and why the race to the Moon mattered.',
     categories: ['🏛️ History', '🚀 Space'],
     emoji: '🌕',
-    outline: ['What was the space race?', 'How did the mission unfold?', 'What did it change?'],
+    outline: [
+      'What was the space race?',
+      'How did the mission unfold?',
+      'What did it change?',
+    ],
   ),
   PracticeTopic(
     id: 'ancient-egypt-pyramids',
@@ -49,7 +71,11 @@ const moreTopics = [
     prompt: 'Find out what historians know about the workers, the tools and the planning.',
     categories: ['🏛️ History', '🌱 Africa'],
     emoji: '🔺',
-    outline: ['Who built them?', 'How were the stones moved?', 'What were they for?'],
+    outline: [
+      'Who built them?',
+      'How were the stones moved?',
+      'What were they for?',
+    ],
   ),
   PracticeTopic(
     id: 'great-zimbabwe',
@@ -57,15 +83,24 @@ const moreTopics = [
     prompt: 'Find out who built the stone city and why it was later abandoned.',
     categories: ['🏛️ History', '🌱 Africa'],
     emoji: '🪨',
-    outline: ['What is Great Zimbabwe?', 'Who lived there?', 'Why was it abandoned?'],
+    outline: [
+      'What is Great Zimbabwe?',
+      'Who lived there?',
+      'Why was it abandoned?',
+    ],
   ),
   PracticeTopic(
     id: 'haitian-revolution',
     title: 'How the Haitian Revolution ended slavery in a colony',
-    prompt: 'Find out how enslaved people won independence from France in 1804.',
+    prompt:
+        'Find out how enslaved people won independence from France in 1804.',
     categories: ['🏛️ History', '🌐 Geopolitics'],
     emoji: '⛓️',
-    outline: ['What was Saint-Domingue?', 'How did the revolution unfold?', 'What did it change in the world?'],
+    outline: [
+      'What was Saint-Domingue?',
+      'How did the revolution unfold?',
+      'What did it change in the world?',
+    ],
   ),
   PracticeTopic(
     id: 'meiji-japan',
@@ -73,7 +108,11 @@ const moreTopics = [
     prompt: 'Find out how Japan changed so quickly after 1868.',
     categories: ['🏛️ History', '🌐 Geopolitics'],
     emoji: '🏯',
-    outline: ['What was Japan like before?', 'What reforms were made?', 'What were the consequences?'],
+    outline: [
+      'What was Japan like before?',
+      'What reforms were made?',
+      'What were the consequences?',
+    ],
   ),
   PracticeTopic(
     id: 'womens-suffrage',
@@ -81,7 +120,11 @@ const moreTopics = [
     prompt: 'Find out how the suffrage movements worked and when they succeeded in different countries.',
     categories: ['🏛️ History', '👥 Society'],
     emoji: '🗳️',
-    outline: ['What did suffragists ask for?', 'Which methods did they use?', 'When and where did they win?'],
+    outline: [
+      'What did suffragists ask for?',
+      'Which methods did they use?',
+      'When and where did they win?',
+    ],
   ),
   PracticeTopic(
     id: 'cold-war',
@@ -89,7 +132,11 @@ const moreTopics = [
     prompt: 'Find out how the US and the USSR competed without fighting each other directly.',
     categories: ['🏛️ History', '🌐 Geopolitics'],
     emoji: '🧊',
-    outline: ['Who were the two sides?', 'Where did they compete?', 'Why did it end?'],
+    outline: [
+      'Who were the two sides?',
+      'Where did they compete?',
+      'Why did it end?',
+    ],
   ),
   PracticeTopic(
     id: 'ottoman-empire',
@@ -102,18 +149,28 @@ const moreTopics = [
   PracticeTopic(
     id: 'transatlantic-slave-trade',
     title: 'How the transatlantic slave trade worked',
-    prompt: 'Find out how it was organised, its scale, and what it left behind.',
+    prompt:
+        'Find out how it was organised, its scale, and what it left behind.',
     categories: ['🏛️ History', '🌱 Africa'],
     emoji: '🚢',
-    outline: ['How was the trade organised?', 'How many people were taken?', 'What are its lasting effects?'],
+    outline: [
+      'How was the trade organised?',
+      'How many people were taken?',
+      'What are its lasting effects?',
+    ],
   ),
   PracticeTopic(
     id: 'independence-ghana',
     title: 'How Ghana became the first sub-Saharan colony to win independence',
-    prompt: 'Find out how Ghana reached independence in 1957 and what it inspired.',
+    prompt:
+        'Find out how Ghana reached independence in 1957 and what it inspired.',
     categories: ['🏛️ History', '🌱 Africa'],
     emoji: '🇬🇭',
-    outline: ['What was the Gold Coast?', 'Who led the movement?', 'What did 1957 inspire elsewhere?'],
+    outline: [
+      'What was the Gold Coast?',
+      'Who led the movement?',
+      'What did 1957 inspire elsewhere?',
+    ],
   ),
   PracticeTopic(
     id: 'supply-demand',
@@ -121,7 +178,11 @@ const moreTopics = [
     prompt: 'Find out why prices go up and down, with an everyday example.',
     categories: ['💰 Economy'],
     emoji: '⚖️',
-    outline: ['What are supply and demand?', 'What happens when one changes?', 'Where do we see it every day?'],
+    outline: [
+      'What are supply and demand?',
+      'What happens when one changes?',
+      'Where do we see it every day?',
+    ],
   ),
   PracticeTopic(
     id: '2008-crisis',
@@ -129,23 +190,37 @@ const moreTopics = [
     prompt: 'Find out how a housing bubble in the US shook the world economy.',
     categories: ['💰 Economy', '🏛️ History'],
     emoji: '📉',
-    outline: ['What was the housing bubble?', 'Why did banks fail?', 'What changed afterwards?'],
+    outline: [
+      'What was the housing bubble?',
+      'Why did banks fail?',
+      'What changed afterwards?',
+    ],
   ),
   PracticeTopic(
     id: 'minimum-wage',
     title: 'What a minimum wage does to jobs and pay',
-    prompt: 'Find out what economists agree and disagree on about minimum wages.',
+    prompt:
+        'Find out what economists agree and disagree on about minimum wages.',
     categories: ['💰 Economy', '👥 Society'],
     emoji: '💵',
-    outline: ['What is a minimum wage?', 'What are the arguments for it?', 'What are the arguments against?'],
+    outline: [
+      'What is a minimum wage?',
+      'What are the arguments for it?',
+      'What are the arguments against?',
+    ],
   ),
   PracticeTopic(
     id: 'cryptocurrency',
     title: 'How cryptocurrencies like Bitcoin work',
-    prompt: 'Find out what a blockchain is and why people disagree about crypto.',
+    prompt:
+        'Find out what a blockchain is and why people disagree about crypto.',
     categories: ['💰 Economy', '💻 Technology'],
     emoji: '🪙',
-    outline: ['What is a blockchain?', 'Why do people use it?', 'What are the risks?'],
+    outline: [
+      'What is a blockchain?',
+      'Why do people use it?',
+      'What are the risks?',
+    ],
   ),
   PracticeTopic(
     id: 'universal-basic-income',
@@ -153,7 +228,11 @@ const moreTopics = [
     prompt: 'Find out what happened in some of the trials.',
     categories: ['💰 Economy', '👥 Society'],
     emoji: '🤲',
-    outline: ['What is a basic income?', 'Where was it tried?', 'What did the trials show?'],
+    outline: [
+      'What is a basic income?',
+      'Where was it tried?',
+      'What did the trials show?',
+    ],
   ),
   PracticeTopic(
     id: 'globalisation',
@@ -169,7 +248,11 @@ const moreTopics = [
     prompt: 'Find out the main kinds of taxes and what they pay for.',
     categories: ['💰 Economy', '👥 Society'],
     emoji: '🧾',
-    outline: ['What kinds of taxes exist?', 'What do they pay for?', 'What makes a tax fair?'],
+    outline: [
+      'What kinds of taxes exist?',
+      'What do they pay for?',
+      'What makes a tax fair?',
+    ],
   ),
   PracticeTopic(
     id: 'cfa-franc',
@@ -177,7 +260,11 @@ const moreTopics = [
     prompt: 'Find out how the currency works and why some want to change it.',
     categories: ['💰 Economy', '🌱 Africa'],
     emoji: '💶',
-    outline: ['What is the CFA franc?', 'How is it linked to the euro?', 'Why is it debated?'],
+    outline: [
+      'What is the CFA franc?',
+      'How is it linked to the euro?',
+      'Why is it debated?',
+    ],
   ),
   PracticeTopic(
     id: 'housing-prices',
@@ -185,15 +272,24 @@ const moreTopics = [
     prompt: 'Find out what pushes rents and prices up.',
     categories: ['💰 Economy', '👥 Society'],
     emoji: '🏠',
-    outline: ['How much have prices risen?', 'What drives them?', 'What can cities do?'],
+    outline: [
+      'How much have prices risen?',
+      'What drives them?',
+      'What can cities do?',
+    ],
   ),
   PracticeTopic(
     id: 'inequality',
     title: 'How economic inequality is measured',
-    prompt: 'Find out what the Gini coefficient is and how inequality has changed.',
+    prompt:
+        'Find out what the Gini coefficient is and how inequality has changed.',
     categories: ['💰 Economy', '👥 Society'],
     emoji: '📊',
-    outline: ['How is inequality measured?', 'Where is it highest?', 'Why does it matter?'],
+    outline: [
+      'How is inequality measured?',
+      'Where is it highest?',
+      'Why does it matter?',
+    ],
   ),
   PracticeTopic(
     id: 'climate-change-basics',
@@ -201,7 +297,11 @@ const moreTopics = [
     prompt: 'Find out how the greenhouse effect works and what humans changed.',
     categories: ['🌍 Environment', '🔬 Science'],
     emoji: '🌡️',
-    outline: ['What is the greenhouse effect?', 'Which gases matter most?', 'What are the effects so far?'],
+    outline: [
+      'What is the greenhouse effect?',
+      'Which gases matter most?',
+      'What are the effects so far?',
+    ],
   ),
   PracticeTopic(
     id: 'amazon-rainforest',
@@ -209,7 +309,11 @@ const moreTopics = [
     prompt: 'Find out what the forest does and what threatens it.',
     categories: ['🌍 Environment'],
     emoji: '🌳',
-    outline: ['What does the forest do?', 'What threatens it?', 'What is being done?'],
+    outline: [
+      'What does the forest do?',
+      'What threatens it?',
+      'What is being done?',
+    ],
   ),
   PracticeTopic(
     id: 'lake-chad',
@@ -217,7 +321,11 @@ const moreTopics = [
     prompt: 'Find out how the lake changed and what it meant for the people around it.',
     categories: ['🌍 Environment', '🌱 Africa'],
     emoji: '💧',
-    outline: ['How much did it shrink?', 'Why?', 'What did it change for people?'],
+    outline: [
+      'How much did it shrink?',
+      'Why?',
+      'What did it change for people?',
+    ],
   ),
   PracticeTopic(
     id: 'recycling',
@@ -225,7 +333,11 @@ const moreTopics = [
     prompt: 'Find out which materials are recycled well and which are not.',
     categories: ['🌍 Environment', '👥 Society'],
     emoji: '♻️',
-    outline: ['What happens after collection?', 'What recycles well?', 'What usually does not?'],
+    outline: [
+      'What happens after collection?',
+      'What recycles well?',
+      'What usually does not?',
+    ],
   ),
   PracticeTopic(
     id: 'bees',
@@ -233,7 +345,11 @@ const moreTopics = [
     prompt: 'Find out what pollinators do and what is harming them.',
     categories: ['🌍 Environment', '🔬 Science'],
     emoji: '🐝',
-    outline: ['What do bees do?', 'What harms them?', 'How can they be protected?'],
+    outline: [
+      'What do bees do?',
+      'What harms them?',
+      'How can they be protected?',
+    ],
   ),
   PracticeTopic(
     id: 'electric-cars',
@@ -241,7 +357,11 @@ const moreTopics = [
     prompt: 'Find out what studies say about their footprint, from battery to road.',
     categories: ['🌍 Environment', '💻 Technology'],
     emoji: '🔌',
-    outline: ['How do they work?', 'What about the batteries?', 'Are they better overall?'],
+    outline: [
+      'How do they work?',
+      'What about the batteries?',
+      'Are they better overall?',
+    ],
   ),
   PracticeTopic(
     id: 'rewilding',
@@ -249,7 +369,11 @@ const moreTopics = [
     prompt: 'Find out what happened when wolves returned to Yellowstone, and other examples.',
     categories: ['🌍 Environment', '🔬 Science'],
     emoji: '🐺',
-    outline: ['What is rewilding?', 'What happened in Yellowstone?', 'Where else has it been tried?'],
+    outline: [
+      'What is rewilding?',
+      'What happened in Yellowstone?',
+      'Where else has it been tried?',
+    ],
   ),
   PracticeTopic(
     id: 'fast-fashion',
@@ -257,7 +381,11 @@ const moreTopics = [
     prompt: 'Find out how cheap clothes are made and what happens to them.',
     categories: ['🌍 Environment', '💼 Business'],
     emoji: '👕',
-    outline: ['What is fast fashion?', 'What is its footprint?', 'What are the alternatives?'],
+    outline: [
+      'What is fast fashion?',
+      'What is its footprint?',
+      'What are the alternatives?',
+    ],
   ),
   PracticeTopic(
     id: 'desertification',
@@ -265,7 +393,11 @@ const moreTopics = [
     prompt: 'Find out why land turns to desert and what can stop it.',
     categories: ['🌍 Environment', '🌱 Africa'],
     emoji: '🏜️',
-    outline: ['What is desertification?', 'What causes it?', 'What works against it?'],
+    outline: [
+      'What is desertification?',
+      'What causes it?',
+      'What works against it?',
+    ],
   ),
   PracticeTopic(
     id: 'ozone-layer',
@@ -273,7 +405,11 @@ const moreTopics = [
     prompt: 'Find out what the hole was and how the Montreal Protocol worked.',
     categories: ['🌍 Environment', '🌐 Geopolitics'],
     emoji: '🛡️',
-    outline: ['What is the ozone layer?', 'What made the hole?', 'How was it fixed?'],
+    outline: [
+      'What is the ozone layer?',
+      'What made the hole?',
+      'How was it fixed?',
+    ],
   ),
   PracticeTopic(
     id: 'cities-heat',
@@ -281,7 +417,11 @@ const moreTopics = [
     prompt: 'Find out what the urban heat island effect is and how cities cool down.',
     categories: ['🌍 Environment', '👥 Society'],
     emoji: '🏙️',
-    outline: ['What is a heat island?', 'Why does it happen?', 'How can cities cool down?'],
+    outline: [
+      'What is a heat island?',
+      'Why does it happen?',
+      'How can cities cool down?',
+    ],
   ),
   PracticeTopic(
     id: 'afcfta',
@@ -289,7 +429,11 @@ const moreTopics = [
     prompt: 'Find out what the agreement is and what it is meant to do.',
     categories: ['🌱 Africa', '💰 Economy'],
     emoji: '🤝',
-    outline: ['What is the AfCFTA?', 'What is it meant to change?', 'What stands in the way?'],
+    outline: [
+      'What is the AfCFTA?',
+      'What is it meant to change?',
+      'What stands in the way?',
+    ],
   ),
   PracticeTopic(
     id: 'lagos-growth',
@@ -297,7 +441,11 @@ const moreTopics = [
     prompt: 'Find out why the city grew so fast and what it faces.',
     categories: ['🌱 Africa', '👥 Society'],
     emoji: '🌆',
-    outline: ['How did Lagos grow?', 'What draws people there?', 'What are its challenges?'],
+    outline: [
+      'How did Lagos grow?',
+      'What draws people there?',
+      'What are its challenges?',
+    ],
   ),
   PracticeTopic(
     id: 'afrobeats',
@@ -305,7 +453,11 @@ const moreTopics = [
     prompt: 'Find out where the music comes from and how it spread.',
     categories: ['🌱 Africa', '🎨 Arts & culture'],
     emoji: '🎶',
-    outline: ['Where does it come from?', 'Who made it famous?', 'Why did it spread?'],
+    outline: [
+      'Where does it come from?',
+      'Who made it famous?',
+      'Why did it spread?',
+    ],
   ),
   PracticeTopic(
     id: 'rwanda-recovery',
@@ -313,15 +465,24 @@ const moreTopics = [
     prompt: 'Find out what changed in the country after the genocide.',
     categories: ['🌱 Africa', '🌐 Geopolitics'],
     emoji: '🕊️',
-    outline: ['What happened in 1994?', 'How did the country rebuild?', 'What is still debated?'],
+    outline: [
+      'What happened in 1994?',
+      'How did the country rebuild?',
+      'What is still debated?',
+    ],
   ),
   PracticeTopic(
     id: 'african-languages',
     title: 'How many languages are spoken in Africa',
-    prompt: 'Find out how they are grouped and which are the most widely spoken.',
+    prompt:
+        'Find out how they are grouped and which are the most widely spoken.',
     categories: ['🌱 Africa', '🗣️ Language'],
     emoji: '🗣️',
-    outline: ['How many languages are there?', 'How are they grouped?', 'Which are the most spoken?'],
+    outline: [
+      'How many languages are there?',
+      'How are they grouped?',
+      'Which are the most spoken?',
+    ],
   ),
   PracticeTopic(
     id: 'nile-dam',
@@ -329,7 +490,11 @@ const moreTopics = [
     prompt: 'Find out what the Grand Ethiopian Renaissance Dam is and why its neighbours worry.',
     categories: ['🌱 Africa', '🌐 Geopolitics'],
     emoji: '🌊',
-    outline: ['What is the dam?', 'Why do Egypt and Sudan worry?', 'What could settle it?'],
+    outline: [
+      'What is the dam?',
+      'Why do Egypt and Sudan worry?',
+      'What could settle it?',
+    ],
   ),
   PracticeTopic(
     id: 'african-startups',
@@ -337,7 +502,11 @@ const moreTopics = [
     prompt: 'Find out which countries lead and what the start-ups build.',
     categories: ['🌱 Africa', '💼 Business'],
     emoji: '🚀',
-    outline: ['Where are the hubs?', 'What do they build?', 'What holds them back?'],
+    outline: [
+      'Where are the hubs?',
+      'What do they build?',
+      'What holds them back?',
+    ],
   ),
   PracticeTopic(
     id: 'timbuktu-manuscripts',
@@ -345,15 +514,24 @@ const moreTopics = [
     prompt: 'Find out what they are and how they were saved.',
     categories: ['🌱 Africa', '🏛️ History'],
     emoji: '📜',
-    outline: ['What are the manuscripts?', 'Why do they matter?', 'How were they saved?'],
+    outline: [
+      'What are the manuscripts?',
+      'Why do they matter?',
+      'How were they saved?',
+    ],
   ),
   PracticeTopic(
     id: 'dakar-senegal',
     title: 'How Senegal became a stable democracy',
-    prompt: 'Find out how power has changed hands in Senegal since independence.',
+    prompt:
+        'Find out how power has changed hands in Senegal since independence.',
     categories: ['🌱 Africa', '🌐 Geopolitics'],
     emoji: '🗳️',
-    outline: ['What happened at independence?', 'How has power changed hands?', 'What makes it stable?'],
+    outline: [
+      'What happened at independence?',
+      'How has power changed hands?',
+      'What makes it stable?',
+    ],
   ),
   PracticeTopic(
     id: 'dna',
@@ -361,7 +539,11 @@ const moreTopics = [
     prompt: 'Find out how a molecule can work like an instruction manual.',
     categories: ['🔬 Science'],
     emoji: '🧬',
-    outline: ['What is DNA?', 'How does it store information?', 'How is it copied?'],
+    outline: [
+      'What is DNA?',
+      'How does it store information?',
+      'How is it copied?',
+    ],
   ),
   PracticeTopic(
     id: 'black-holes',
@@ -369,7 +551,11 @@ const moreTopics = [
     prompt: 'Find out how they form and how we can see something that lets no light out.',
     categories: ['🔬 Science', '🚀 Space'],
     emoji: '🕳️',
-    outline: ['What is a black hole?', 'How do they form?', 'How do we observe them?'],
+    outline: [
+      'What is a black hole?',
+      'How do they form?',
+      'How do we observe them?',
+    ],
   ),
   PracticeTopic(
     id: 'evolution',
@@ -377,7 +563,11 @@ const moreTopics = [
     prompt: 'Find out what Darwin proposed and the evidence for it.',
     categories: ['🔬 Science'],
     emoji: '🦎',
-    outline: ['What is natural selection?', 'What did Darwin see?', 'What is the evidence?'],
+    outline: [
+      'What is natural selection?',
+      'What did Darwin see?',
+      'What is the evidence?',
+    ],
   ),
   PracticeTopic(
     id: 'plate-tectonics',
@@ -385,7 +575,11 @@ const moreTopics = [
     prompt: 'Find out what plate tectonics is and how it explains earthquakes.',
     categories: ['🔬 Science', '🌍 Environment'],
     emoji: '🌋',
-    outline: ['What are tectonic plates?', 'Why do they move?', 'What do they cause?'],
+    outline: [
+      'What are tectonic plates?',
+      'Why do they move?',
+      'What do they cause?',
+    ],
   ),
   PracticeTopic(
     id: 'crispr',
@@ -401,7 +595,11 @@ const moreTopics = [
     prompt: 'Find out what a qubit is and what these machines might do.',
     categories: ['🔬 Science', '💻 Technology'],
     emoji: '⚛️',
-    outline: ['What is a qubit?', 'What could they do?', 'How far along are they?'],
+    outline: [
+      'What is a qubit?',
+      'What could they do?',
+      'How far along are they?',
+    ],
   ),
   PracticeTopic(
     id: 'placebo',
@@ -409,7 +607,11 @@ const moreTopics = [
     prompt: 'Find out why a sugar pill can make people feel better.',
     categories: ['🔬 Science', '🧠 Psychology'],
     emoji: '💊',
-    outline: ['What is a placebo?', 'Why does it work?', 'How do studies use it?'],
+    outline: [
+      'What is a placebo?',
+      'Why does it work?',
+      'How do studies use it?',
+    ],
   ),
   PracticeTopic(
     id: 'periodic-table',
@@ -422,10 +624,15 @@ const moreTopics = [
   PracticeTopic(
     id: 'light-speed',
     title: 'Why nothing goes faster than light',
-    prompt: 'Find out what the speed of light is and why it matters in physics.',
+    prompt:
+        'Find out what the speed of light is and why it matters in physics.',
     categories: ['🔬 Science', '🚀 Space'],
     emoji: '💡',
-    outline: ['How fast is light?', 'Why is it a limit?', 'What does it mean for space travel?'],
+    outline: [
+      'How fast is light?',
+      'Why is it a limit?',
+      'What does it mean for space travel?',
+    ],
   ),
   PracticeTopic(
     id: 'octopus-intelligence',
@@ -433,7 +640,11 @@ const moreTopics = [
     prompt: 'Find out what experiments show about how they think.',
     categories: ['🔬 Science'],
     emoji: '🐙',
-    outline: ['What can octopuses do?', 'How is their brain built?', 'What does it tell us?'],
+    outline: [
+      'What can octopuses do?',
+      'How is their brain built?',
+      'What does it tell us?',
+    ],
   ),
   PracticeTopic(
     id: 'scientific-method',
@@ -441,12 +652,17 @@ const moreTopics = [
     prompt: 'Find out how scientists test ideas and why peer review matters.',
     categories: ['🔬 Science', '🤔 Philosophy'],
     emoji: '🔬',
-    outline: ['What are the steps?', 'What is peer review?', 'What are its limits?'],
+    outline: [
+      'What are the steps?',
+      'What is peer review?',
+      'What are its limits?',
+    ],
   ),
   PracticeTopic(
     id: 'gut-microbiome',
     title: 'What the bacteria in our gut do',
-    prompt: 'Find out what the microbiome is and what it changes in our health.',
+    prompt:
+        'Find out what the microbiome is and what it changes in our health.',
     categories: ['🩺 Health', '🔬 Science'],
     emoji: '🦠',
     outline: ['What is the microbiome?', 'What does it do?', 'What shapes it?'],
@@ -457,7 +673,11 @@ const moreTopics = [
     prompt: 'Find out how it spreads and what tools exist against it.',
     categories: ['🩺 Health', '🌱 Africa'],
     emoji: '🦟',
-    outline: ['How does it spread?', 'Where does it hit hardest?', 'What works against it?'],
+    outline: [
+      'How does it spread?',
+      'Where does it hit hardest?',
+      'What works against it?',
+    ],
   ),
   PracticeTopic(
     id: 'exercise-brain',
@@ -465,15 +685,24 @@ const moreTopics = [
     prompt: 'Find out what studies show about movement, memory and mood.',
     categories: ['🩺 Health', '🧠 Psychology'],
     emoji: '🏃',
-    outline: ['What happens in the brain?', 'What are the benefits?', 'How much is enough?'],
+    outline: [
+      'What happens in the brain?',
+      'What are the benefits?',
+      'How much is enough?',
+    ],
   ),
   PracticeTopic(
     id: 'sugar',
     title: 'What sugar does to the body',
-    prompt: 'Find out how the body handles sugar and why too much is a problem.',
+    prompt:
+        'Find out how the body handles sugar and why too much is a problem.',
     categories: ['🩺 Health', '🍲 Food'],
     emoji: '🍬',
-    outline: ['How is sugar digested?', 'What does too much do?', 'What are the guidelines?'],
+    outline: [
+      'How is sugar digested?',
+      'What does too much do?',
+      'What are the guidelines?',
+    ],
   ),
   PracticeTopic(
     id: 'pandemics',
@@ -481,7 +710,11 @@ const moreTopics = [
     prompt: 'Find out how new diseases jump to humans and spread.',
     categories: ['🩺 Health', '🔬 Science'],
     emoji: '😷',
-    outline: ['What is a pandemic?', 'How do diseases jump to humans?', 'How can we prepare?'],
+    outline: [
+      'What is a pandemic?',
+      'How do diseases jump to humans?',
+      'How can we prepare?',
+    ],
   ),
   PracticeTopic(
     id: 'mental-health-stigma',
@@ -497,7 +730,11 @@ const moreTopics = [
     prompt: 'Find out what the so-called blue zones are and what is debated about them.',
     categories: ['🩺 Health', '👥 Society'],
     emoji: '🧓',
-    outline: ['What are the blue zones?', 'What do they share?', 'What do critics say?'],
+    outline: [
+      'What are the blue zones?',
+      'What do they share?',
+      'What do critics say?',
+    ],
   ),
   PracticeTopic(
     id: 'vaccines-history',
@@ -505,7 +742,11 @@ const moreTopics = [
     prompt: 'Find out how the world got rid of a disease for good.',
     categories: ['🩺 Health', '🏛️ History'],
     emoji: '💉',
-    outline: ['What was smallpox?', 'How was it beaten?', 'Why has it not worked for other diseases?'],
+    outline: [
+      'What was smallpox?',
+      'How was it beaten?',
+      'Why has it not worked for other diseases?',
+    ],
   ),
   PracticeTopic(
     id: 'screen-time-kids',
@@ -513,7 +754,11 @@ const moreTopics = [
     prompt: 'Find out what research says, and what it does not.',
     categories: ['🩺 Health', '💻 Technology'],
     emoji: '📱',
-    outline: ['How much time do children spend?', 'What do studies show?', 'What do experts advise?'],
+    outline: [
+      'How much time do children spend?',
+      'What do studies show?',
+      'What do experts advise?',
+    ],
   ),
   PracticeTopic(
     id: 'air-pollution',
@@ -521,7 +766,11 @@ const moreTopics = [
     prompt: 'Find out what is in polluted air and what it does to the body.',
     categories: ['🩺 Health', '🌍 Environment'],
     emoji: '🌫️',
-    outline: ['What pollutes the air?', 'What does it do to us?', 'How can it be reduced?'],
+    outline: [
+      'What pollutes the air?',
+      'What does it do to us?',
+      'How can it be reduced?',
+    ],
   ),
   PracticeTopic(
     id: 'internet-works',
@@ -529,7 +778,11 @@ const moreTopics = [
     prompt: 'Find out what happens between sending a message and receiving it.',
     categories: ['💻 Technology'],
     emoji: '🌐',
-    outline: ['What are packets?', 'What are cables and routers for?', 'Who runs the internet?'],
+    outline: [
+      'What are packets?',
+      'What are cables and routers for?',
+      'Who runs the internet?',
+    ],
   ),
   PracticeTopic(
     id: 'gps',
@@ -537,7 +790,11 @@ const moreTopics = [
     prompt: 'Find out how satellites and clocks work together.',
     categories: ['💻 Technology', '🚀 Space'],
     emoji: '🛰️',
-    outline: ['What is GPS?', 'How does it locate you?', 'Why do clocks matter?'],
+    outline: [
+      'What is GPS?',
+      'How does it locate you?',
+      'Why do clocks matter?',
+    ],
   ),
   PracticeTopic(
     id: 'passwords',
@@ -545,7 +802,11 @@ const moreTopics = [
     prompt: 'Find out what passkeys are and why passwords are weak.',
     categories: ['💻 Technology'],
     emoji: '🔑',
-    outline: ['Why are passwords weak?', 'What are passkeys?', 'How do they work?'],
+    outline: [
+      'Why are passwords weak?',
+      'What are passkeys?',
+      'How do they work?',
+    ],
   ),
   PracticeTopic(
     id: 'self-driving-cars',
@@ -553,7 +814,11 @@ const moreTopics = [
     prompt: 'Find out what sensors they use and why they are hard to build.',
     categories: ['💻 Technology'],
     emoji: '🚗',
-    outline: ['What sensors do they use?', 'How do they decide?', 'What still goes wrong?'],
+    outline: [
+      'What sensors do they use?',
+      'How do they decide?',
+      'What still goes wrong?',
+    ],
   ),
   PracticeTopic(
     id: 'social-media-algorithms',
@@ -561,7 +826,11 @@ const moreTopics = [
     prompt: 'Find out how feeds are ranked and why it matters.',
     categories: ['💻 Technology', '👥 Society'],
     emoji: '📲',
-    outline: ['How are feeds ranked?', 'What do platforms optimise for?', 'What are the effects?'],
+    outline: [
+      'How are feeds ranked?',
+      'What do platforms optimise for?',
+      'What are the effects?',
+    ],
   ),
   PracticeTopic(
     id: '3d-printing',
@@ -569,7 +838,11 @@ const moreTopics = [
     prompt: 'Find out how it works and where it is used, from prosthetics to houses.',
     categories: ['💻 Technology', '💼 Business'],
     emoji: '🖨️',
-    outline: ['How does it work?', 'What is it used for?', 'What are its limits?'],
+    outline: [
+      'How does it work?',
+      'What is it used for?',
+      'What are its limits?',
+    ],
   ),
   PracticeTopic(
     id: 'smartphone-made',
@@ -577,7 +850,11 @@ const moreTopics = [
     prompt: 'Find out where its materials come from and who assembles it.',
     categories: ['💻 Technology', '💰 Economy'],
     emoji: '📱',
-    outline: ['What materials are inside?', 'Where do they come from?', 'Who assembles it?'],
+    outline: [
+      'What materials are inside?',
+      'Where do they come from?',
+      'Who assembles it?',
+    ],
   ),
   PracticeTopic(
     id: 'cybersecurity',
@@ -585,7 +862,11 @@ const moreTopics = [
     prompt: 'Find out how criminals lock data and how organisations protect themselves.',
     categories: ['💻 Technology', '👥 Society'],
     emoji: '🔒',
-    outline: ['What is ransomware?', 'How do attacks start?', 'How do organisations defend themselves?'],
+    outline: [
+      'What is ransomware?',
+      'How do attacks start?',
+      'How do organisations defend themselves?',
+    ],
   ),
   PracticeTopic(
     id: 'ai-jobs',
@@ -593,7 +874,11 @@ const moreTopics = [
     prompt: 'Find out what economists expect AI to do to work.',
     categories: ['💻 Technology', '💰 Economy'],
     emoji: '🤖',
-    outline: ['Which tasks can AI do?', 'Which jobs could change?', 'What new jobs could appear?'],
+    outline: [
+      'Which tasks can AI do?',
+      'Which jobs could change?',
+      'What new jobs could appear?',
+    ],
   ),
   PracticeTopic(
     id: 'undersea-cables',
@@ -601,7 +886,11 @@ const moreTopics = [
     prompt: 'Find out how most internet traffic crosses the oceans.',
     categories: ['💻 Technology', '🌐 Geopolitics'],
     emoji: '🌊',
-    outline: ['What are undersea cables?', 'Who owns them?', 'Why are they a security issue?'],
+    outline: [
+      'What are undersea cables?',
+      'Who owns them?',
+      'Why are they a security issue?',
+    ],
   ),
   PracticeTopic(
     id: 'trolley-problem',
@@ -609,7 +898,11 @@ const moreTopics = [
     prompt: 'Find out what the thought experiment is and what it shows about moral choices.',
     categories: ['🤔 Philosophy'],
     emoji: '🚋',
-    outline: ['What is the problem?', 'What do people usually answer?', 'What does it reveal?'],
+    outline: [
+      'What is the problem?',
+      'What do people usually answer?',
+      'What does it reveal?',
+    ],
   ),
   PracticeTopic(
     id: 'free-will',
@@ -617,7 +910,11 @@ const moreTopics = [
     prompt: 'Find out what philosophers and neuroscientists say.',
     categories: ['🤔 Philosophy', '🧠 Psychology'],
     emoji: '🎲',
-    outline: ['What is free will?', 'What do philosophers argue?', 'What does neuroscience add?'],
+    outline: [
+      'What is free will?',
+      'What do philosophers argue?',
+      'What does neuroscience add?',
+    ],
   ),
   PracticeTopic(
     id: 'ubuntu-philosophy',
@@ -625,7 +922,11 @@ const moreTopics = [
     prompt: 'Find out what "I am because we are" means and where it is used.',
     categories: ['🤔 Philosophy', '🌱 Africa'],
     emoji: '🤝',
-    outline: ['What is Ubuntu?', 'Where does it come from?', 'How is it used today?'],
+    outline: [
+      'What is Ubuntu?',
+      'Where does it come from?',
+      'How is it used today?',
+    ],
   ),
   PracticeTopic(
     id: 'socrates',
@@ -638,10 +939,15 @@ const moreTopics = [
   PracticeTopic(
     id: 'utilitarianism',
     title: 'What utilitarianism is',
-    prompt: 'Find out the idea behind "the greatest good for the greatest number".',
+    prompt:
+        'Find out the idea behind "the greatest good for the greatest number".',
     categories: ['🤔 Philosophy'],
     emoji: '⚖️',
-    outline: ['What is the main idea?', 'Who defended it?', 'What are the objections?'],
+    outline: [
+      'What is the main idea?',
+      'Who defended it?',
+      'What are the objections?',
+    ],
   ),
   PracticeTopic(
     id: 'happiness-philosophy',
@@ -649,7 +955,11 @@ const moreTopics = [
     prompt: 'Find out how Aristotle, the Stoics and others answered.',
     categories: ['🤔 Philosophy', '🧠 Psychology'],
     emoji: '🌤️',
-    outline: ['What did Aristotle say?', 'What did the Stoics say?', 'What do you think?'],
+    outline: [
+      'What did Aristotle say?',
+      'What did the Stoics say?',
+      'What do you think?',
+    ],
   ),
   PracticeTopic(
     id: 'ai-ethics',
@@ -657,7 +967,11 @@ const moreTopics = [
     prompt: 'Find out where AI already decides and what the risks are.',
     categories: ['🤔 Philosophy', '💻 Technology'],
     emoji: '⚖️',
-    outline: ['Where does AI decide today?', 'What can go wrong?', 'What rules exist?'],
+    outline: [
+      'Where does AI decide today?',
+      'What can go wrong?',
+      'What rules exist?',
+    ],
   ),
   PracticeTopic(
     id: 'confucius',
@@ -665,7 +979,11 @@ const moreTopics = [
     prompt: 'Find out his main ideas and why they still matter in East Asia.',
     categories: ['🤔 Philosophy', '🏛️ History'],
     emoji: '📿',
-    outline: ['Who was Confucius?', 'What did he teach?', 'Where is his influence today?'],
+    outline: [
+      'Who was Confucius?',
+      'What did he teach?',
+      'Where is his influence today?',
+    ],
   ),
   PracticeTopic(
     id: 'united-nations',
@@ -673,7 +991,11 @@ const moreTopics = [
     prompt: 'Find out how the UN works and why the Security Council matters.',
     categories: ['🌐 Geopolitics'],
     emoji: '🇺🇳',
-    outline: ['How is the UN organised?', 'What can it do?', 'What are its limits?'],
+    outline: [
+      'How is the UN organised?',
+      'What can it do?',
+      'What are its limits?',
+    ],
   ),
   PracticeTopic(
     id: 'european-union',
@@ -681,7 +1003,11 @@ const moreTopics = [
     prompt: 'Find out who makes decisions and how countries join.',
     categories: ['🌐 Geopolitics', '💰 Economy'],
     emoji: '🇪🇺',
-    outline: ['How did it start?', 'Who makes decisions?', 'How do countries join?'],
+    outline: [
+      'How did it start?',
+      'Who makes decisions?',
+      'How do countries join?',
+    ],
   ),
   PracticeTopic(
     id: 'arctic',
@@ -689,7 +1015,11 @@ const moreTopics = [
     prompt: 'Find out what melting ice opens up and who claims what.',
     categories: ['🌐 Geopolitics', '🌍 Environment'],
     emoji: '🧊',
-    outline: ['What is changing in the Arctic?', 'Who claims it?', 'What is at stake?'],
+    outline: [
+      'What is changing in the Arctic?',
+      'Who claims it?',
+      'What is at stake?',
+    ],
   ),
   PracticeTopic(
     id: 'brics',
@@ -697,7 +1027,11 @@ const moreTopics = [
     prompt: 'Find out who the members are and what they want.',
     categories: ['🌐 Geopolitics', '💰 Economy'],
     emoji: '🌍',
-    outline: ['Who are the members?', 'What do they want?', 'How much do they agree?'],
+    outline: [
+      'Who are the members?',
+      'What do they want?',
+      'How much do they agree?',
+    ],
   ),
   PracticeTopic(
     id: 'water-wars',
@@ -705,7 +1039,11 @@ const moreTopics = [
     prompt: 'Find out where rivers are shared and how disputes are settled.',
     categories: ['🌐 Geopolitics', '🌍 Environment'],
     emoji: '🚰',
-    outline: ['Where are rivers shared?', 'What causes disputes?', 'How are they settled?'],
+    outline: [
+      'Where are rivers shared?',
+      'What causes disputes?',
+      'How are they settled?',
+    ],
   ),
   PracticeTopic(
     id: 'sanctions',
@@ -721,7 +1059,11 @@ const moreTopics = [
     prompt: 'Find out who claims it and why it matters for trade.',
     categories: ['🌐 Geopolitics'],
     emoji: '⛴️',
-    outline: ['Who claims it?', 'Why does it matter?', 'What has happened so far?'],
+    outline: [
+      'Who claims it?',
+      'Why does it matter?',
+      'What has happened so far?',
+    ],
   ),
   PracticeTopic(
     id: 'migration',
@@ -729,7 +1071,11 @@ const moreTopics = [
     prompt: 'Find out the main reasons people leave their country, and where they go.',
     categories: ['🌐 Geopolitics', '👥 Society'],
     emoji: '🧳',
-    outline: ['Why do people migrate?', 'Where do they go?', 'What changes for the countries involved?'],
+    outline: [
+      'Why do people migrate?',
+      'Where do they go?',
+      'What changes for the countries involved?',
+    ],
   ),
   PracticeTopic(
     id: 'ecowas',
@@ -737,7 +1083,11 @@ const moreTopics = [
     prompt: 'Find out what the community is for and the challenges it faces.',
     categories: ['🌐 Geopolitics', '🌱 Africa'],
     emoji: '🤝',
-    outline: ['What is ECOWAS?', 'What has it achieved?', 'What challenges does it face?'],
+    outline: [
+      'What is ECOWAS?',
+      'What has it achieved?',
+      'What challenges does it face?',
+    ],
   ),
   PracticeTopic(
     id: 'mona-lisa',
@@ -745,7 +1095,11 @@ const moreTopics = [
     prompt: 'Find out how a painting became the most famous in the world.',
     categories: ['🎨 Arts & culture', '🏛️ History'],
     emoji: '🖼️',
-    outline: ['Who painted it?', 'What makes it special?', 'How did it become so famous?'],
+    outline: [
+      'Who painted it?',
+      'What makes it special?',
+      'How did it become so famous?',
+    ],
   ),
   PracticeTopic(
     id: 'hip-hop',
@@ -753,7 +1107,11 @@ const moreTopics = [
     prompt: 'Find out where it started and how it spread.',
     categories: ['🎨 Arts & culture', '🏛️ History'],
     emoji: '🎤',
-    outline: ['Where did it start?', 'What are its elements?', 'How did it go global?'],
+    outline: [
+      'Where did it start?',
+      'What are its elements?',
+      'How did it go global?',
+    ],
   ),
   PracticeTopic(
     id: 'k-pop',
@@ -769,7 +1127,11 @@ const moreTopics = [
     prompt: 'Find out what griots do and how they keep history alive.',
     categories: ['🎨 Arts & culture', '🌱 Africa'],
     emoji: '🪕',
-    outline: ['Who are the griots?', 'What do they do?', 'What is their role today?'],
+    outline: [
+      'Who are the griots?',
+      'What do they do?',
+      'What is their role today?',
+    ],
   ),
   PracticeTopic(
     id: 'shakespeare',
@@ -777,7 +1139,11 @@ const moreTopics = [
     prompt: 'Find out what makes his plays last.',
     categories: ['🎨 Arts & culture', '🗣️ Language'],
     emoji: '🎭',
-    outline: ['Who was Shakespeare?', 'What did he write?', 'Why is he still performed?'],
+    outline: [
+      'Who was Shakespeare?',
+      'What did he write?',
+      'Why is he still performed?',
+    ],
   ),
   PracticeTopic(
     id: 'museums-restitution',
@@ -785,7 +1151,11 @@ const moreTopics = [
     prompt: 'Find out about the Benin Bronzes and the debate on restitution.',
     categories: ['🎨 Arts & culture', '🌱 Africa'],
     emoji: '🏛️',
-    outline: ['What are the Benin Bronzes?', 'How did they leave Africa?', 'What is being returned?'],
+    outline: [
+      'What are the Benin Bronzes?',
+      'How did they leave Africa?',
+      'What is being returned?',
+    ],
   ),
   PracticeTopic(
     id: 'streaming-music',
@@ -793,7 +1163,11 @@ const moreTopics = [
     prompt: 'Find out how artists are paid and what changed.',
     categories: ['🎨 Arts & culture', '💼 Business'],
     emoji: '🎧',
-    outline: ['How does streaming pay artists?', 'What changed for listeners?', 'Who gains most?'],
+    outline: [
+      'How does streaming pay artists?',
+      'What changed for listeners?',
+      'Who gains most?',
+    ],
   ),
   PracticeTopic(
     id: 'manga',
@@ -801,7 +1175,11 @@ const moreTopics = [
     prompt: 'Find out its history and why it travels so well.',
     categories: ['🎨 Arts & culture'],
     emoji: '📚',
-    outline: ['Where does manga come from?', 'How is it made?', 'Why did it spread?'],
+    outline: [
+      'Where does manga come from?',
+      'How is it made?',
+      'Why did it spread?',
+    ],
   ),
   PracticeTopic(
     id: 'photography-history',
@@ -809,7 +1187,11 @@ const moreTopics = [
     prompt: 'Find out how it was invented and what it changed.',
     categories: ['🎨 Arts & culture', '💻 Technology'],
     emoji: '📷',
-    outline: ['How was it invented?', 'What did it change?', 'What did smartphones change?'],
+    outline: [
+      'How was it invented?',
+      'What did it change?',
+      'What did smartphones change?',
+    ],
   ),
   PracticeTopic(
     id: 'wax-print',
@@ -817,7 +1199,11 @@ const moreTopics = [
     prompt: 'Find out the surprising history of the fabric.',
     categories: ['🎨 Arts & culture', '🌱 Africa'],
     emoji: '🧵',
-    outline: ['What is wax print?', 'Where was it first made?', 'What does it mean today?'],
+    outline: [
+      'What is wax print?',
+      'Where was it first made?',
+      'What does it mean today?',
+    ],
   ),
   PracticeTopic(
     id: 'four-day-week',
@@ -825,7 +1211,11 @@ const moreTopics = [
     prompt: 'Find out what trials found about productivity and wellbeing.',
     categories: ['👥 Society', '💼 Business'],
     emoji: '📅',
-    outline: ['What is a four-day week?', 'What did trials show?', 'Who can adopt it?'],
+    outline: [
+      'What is a four-day week?',
+      'What did trials show?',
+      'Who can adopt it?',
+    ],
   ),
   PracticeTopic(
     id: 'urbanisation',
@@ -833,7 +1223,11 @@ const moreTopics = [
     prompt: 'Find out how fast cities grow and what it changes.',
     categories: ['👥 Society', '🌍 Environment'],
     emoji: '🏘️',
-    outline: ['How fast are cities growing?', 'Why do people move?', 'What does it change?'],
+    outline: [
+      'How fast are cities growing?',
+      'Why do people move?',
+      'What does it change?',
+    ],
   ),
   PracticeTopic(
     id: 'ageing-populations',
@@ -849,7 +1243,11 @@ const moreTopics = [
     prompt: 'Find out why false stories travel fast and how to spot them.',
     categories: ['👥 Society', '💻 Technology'],
     emoji: '📰',
-    outline: ['What is misinformation?', 'Why does it spread?', 'How can it be spotted?'],
+    outline: [
+      'What is misinformation?',
+      'Why does it spread?',
+      'How can it be spotted?',
+    ],
   ),
   PracticeTopic(
     id: 'school-systems',
@@ -857,7 +1255,11 @@ const moreTopics = [
     prompt: 'Find out what is different about them, and what is debated.',
     categories: ['👥 Society'],
     emoji: '🏫',
-    outline: ['What is different?', 'What do results show?', 'Can it be copied?'],
+    outline: [
+      'What is different?',
+      'What do results show?',
+      'Can it be copied?',
+    ],
   ),
   PracticeTopic(
     id: 'voting-systems',
@@ -865,7 +1267,11 @@ const moreTopics = [
     prompt: 'Find out how first-past-the-post and proportional systems differ.',
     categories: ['👥 Society', '🌐 Geopolitics'],
     emoji: '🗳️',
-    outline: ['What systems exist?', 'How do results differ?', 'Which is fairer?'],
+    outline: [
+      'What systems exist?',
+      'How do results differ?',
+      'Which is fairer?',
+    ],
   ),
   PracticeTopic(
     id: 'loneliness',
@@ -881,7 +1287,11 @@ const moreTopics = [
     prompt: 'Find out how rotating savings groups work, from Senegal to Korea.',
     categories: ['👥 Society', '💰 Economy'],
     emoji: '💰',
-    outline: ['What is a tontine?', 'How does it work?', 'Why do people trust it?'],
+    outline: [
+      'What is a tontine?',
+      'How does it work?',
+      'Why do people trust it?',
+    ],
   ),
   PracticeTopic(
     id: 'memory',
@@ -889,7 +1299,11 @@ const moreTopics = [
     prompt: 'Find out how memories are made and lost.',
     categories: ['🧠 Psychology', '🔬 Science'],
     emoji: '🧠',
-    outline: ['How are memories made?', 'Why do we forget?', 'How can we remember better?'],
+    outline: [
+      'How are memories made?',
+      'Why do we forget?',
+      'How can we remember better?',
+    ],
   ),
   PracticeTopic(
     id: 'habits',
@@ -897,7 +1311,11 @@ const moreTopics = [
     prompt: 'Find out what research says about building and breaking habits.',
     categories: ['🧠 Psychology'],
     emoji: '🔁',
-    outline: ['What is a habit?', 'How do they form?', 'How can one be changed?'],
+    outline: [
+      'What is a habit?',
+      'How do they form?',
+      'How can one be changed?',
+    ],
   ),
   PracticeTopic(
     id: 'cognitive-biases',
@@ -905,7 +1323,11 @@ const moreTopics = [
     prompt: 'Find out what cognitive biases are, with examples.',
     categories: ['🧠 Psychology'],
     emoji: '🧩',
-    outline: ['What is a bias?', 'Which are most common?', 'How can we avoid them?'],
+    outline: [
+      'What is a bias?',
+      'Which are most common?',
+      'How can we avoid them?',
+    ],
   ),
   PracticeTopic(
     id: 'procrastination',
@@ -918,10 +1340,15 @@ const moreTopics = [
   PracticeTopic(
     id: 'language-learning-brain',
     title: 'How the brain learns a new language',
-    prompt: 'Find out what makes languages easier or harder to learn as an adult.',
+    prompt:
+        'Find out what makes languages easier or harder to learn as an adult.',
     categories: ['🧠 Psychology', '🗣️ Language'],
     emoji: '🗣️',
-    outline: ['What happens in the brain?', 'Is it harder for adults?', 'What methods work?'],
+    outline: [
+      'What happens in the brain?',
+      'Is it harder for adults?',
+      'What methods work?',
+    ],
   ),
   PracticeTopic(
     id: 'marshmallow-test',
@@ -929,15 +1356,24 @@ const moreTopics = [
     prompt: 'Find out about the famous experiment and later studies.',
     categories: ['🧠 Psychology', '🔬 Science'],
     emoji: '🍬',
-    outline: ['What was the experiment?', 'What was claimed?', 'What did later studies find?'],
+    outline: [
+      'What was the experiment?',
+      'What was claimed?',
+      'What did later studies find?',
+    ],
   ),
   PracticeTopic(
     id: 'motivation',
     title: 'What keeps us motivated',
-    prompt: 'Find out the difference between intrinsic and extrinsic motivation.',
+    prompt:
+        'Find out the difference between intrinsic and extrinsic motivation.',
     categories: ['🧠 Psychology'],
     emoji: '🔥',
-    outline: ['What is intrinsic motivation?', 'What do rewards do?', 'What keeps people going?'],
+    outline: [
+      'What is intrinsic motivation?',
+      'What do rewards do?',
+      'What keeps people going?',
+    ],
   ),
   PracticeTopic(
     id: 'introverts',
@@ -945,7 +1381,11 @@ const moreTopics = [
     prompt: 'Find out what personality research says.',
     categories: ['🧠 Psychology'],
     emoji: '🤫',
-    outline: ['What is introversion?', 'How is it measured?', 'What are the myths?'],
+    outline: [
+      'What is introversion?',
+      'How is it measured?',
+      'What are the myths?',
+    ],
   ),
   PracticeTopic(
     id: 'mars-missions',
@@ -953,7 +1393,11 @@ const moreTopics = [
     prompt: 'Find out what rovers have discovered.',
     categories: ['🚀 Space', '🔬 Science'],
     emoji: '🔴',
-    outline: ['What have rovers found?', 'Was there water?', 'Could humans go?'],
+    outline: [
+      'What have rovers found?',
+      'Was there water?',
+      'Could humans go?',
+    ],
   ),
   PracticeTopic(
     id: 'james-webb',
@@ -969,7 +1413,11 @@ const moreTopics = [
     prompt: 'Find out what is orbiting Earth and why it is dangerous.',
     categories: ['🚀 Space', '💻 Technology'],
     emoji: '🛰️',
-    outline: ['What is space debris?', 'Why is it dangerous?', 'How can it be cleaned up?'],
+    outline: [
+      'What is space debris?',
+      'Why is it dangerous?',
+      'How can it be cleaned up?',
+    ],
   ),
   PracticeTopic(
     id: 'exoplanets',
@@ -977,7 +1425,11 @@ const moreTopics = [
     prompt: 'Find out the methods and the most interesting finds.',
     categories: ['🚀 Space', '🔬 Science'],
     emoji: '🪐',
-    outline: ['What is an exoplanet?', 'How are they found?', 'Could any host life?'],
+    outline: [
+      'What is an exoplanet?',
+      'How are they found?',
+      'Could any host life?',
+    ],
   ),
   PracticeTopic(
     id: 'iss',
@@ -985,7 +1437,11 @@ const moreTopics = [
     prompt: 'Find out what daily life is like in orbit.',
     categories: ['🚀 Space'],
     emoji: '👩‍🚀',
-    outline: ['What is the ISS?', 'How do astronauts live?', 'What research is done there?'],
+    outline: [
+      'What is the ISS?',
+      'How do astronauts live?',
+      'What research is done there?',
+    ],
   ),
   PracticeTopic(
     id: 'african-space',
@@ -993,7 +1449,11 @@ const moreTopics = [
     prompt: 'Find out about African satellites and space agencies.',
     categories: ['🚀 Space', '🌱 Africa'],
     emoji: '🛰️',
-    outline: ['Which countries have satellites?', 'What are they for?', 'What is planned?'],
+    outline: [
+      'Which countries have satellites?',
+      'What are they for?',
+      'What is planned?',
+    ],
   ),
   PracticeTopic(
     id: 'moon-return',
@@ -1017,7 +1477,11 @@ const moreTopics = [
     prompt: 'Find out the techniques advertisers use.',
     categories: ['💼 Business', '🧠 Psychology'],
     emoji: '📺',
-    outline: ['What techniques are used?', 'Why do they work?', 'How is advertising regulated?'],
+    outline: [
+      'What techniques are used?',
+      'Why do they work?',
+      'How is advertising regulated?',
+    ],
   ),
   PracticeTopic(
     id: 'fair-trade',
@@ -1025,7 +1489,11 @@ const moreTopics = [
     prompt: 'Find out how fair trade works and what studies show.',
     categories: ['💼 Business', '💰 Economy'],
     emoji: '☕',
-    outline: ['What is fair trade?', 'How does it work?', 'What does it change?'],
+    outline: [
+      'What is fair trade?',
+      'How does it work?',
+      'What does it change?',
+    ],
   ),
   PracticeTopic(
     id: 'ikea-model',
@@ -1033,7 +1501,11 @@ const moreTopics = [
     prompt: 'Find out what makes its approach different.',
     categories: ['💼 Business'],
     emoji: '🪑',
-    outline: ['How did it start?', 'What is its model?', 'What are its critics saying?'],
+    outline: [
+      'How did it start?',
+      'What is its model?',
+      'What are its critics saying?',
+    ],
   ),
   PracticeTopic(
     id: 'supply-chains',
@@ -1041,7 +1513,11 @@ const moreTopics = [
     prompt: 'Find out why a shortage far away can empty shelves here.',
     categories: ['💼 Business', '💰 Economy'],
     emoji: '📦',
-    outline: ['What is a supply chain?', 'Why are they so long?', 'What happens when one breaks?'],
+    outline: [
+      'What is a supply chain?',
+      'Why are they so long?',
+      'What happens when one breaks?',
+    ],
   ),
   PracticeTopic(
     id: 'negotiation',
@@ -1049,7 +1525,11 @@ const moreTopics = [
     prompt: 'Find out what research says about successful negotiation.',
     categories: ['💼 Business', '🧠 Psychology'],
     emoji: '🤝',
-    outline: ['What makes a good negotiator?', 'What mistakes are common?', 'What is BATNA?'],
+    outline: [
+      'What makes a good negotiator?',
+      'What mistakes are common?',
+      'What is BATNA?',
+    ],
   ),
   PracticeTopic(
     id: 'coffee-trade',
@@ -1057,7 +1537,11 @@ const moreTopics = [
     prompt: 'Find out who grows it and who earns what along the way.',
     categories: ['💼 Business', '🌱 Africa'],
     emoji: '☕',
-    outline: ['Where is it grown?', 'Who earns what?', 'How could it be fairer?'],
+    outline: [
+      'Where is it grown?',
+      'Who earns what?',
+      'How could it be fairer?',
+    ],
   ),
   PracticeTopic(
     id: 'olympics',
@@ -1065,7 +1549,11 @@ const moreTopics = [
     prompt: 'Find out how they were revived and how they changed.',
     categories: ['⚽ Sport', '🏛️ History'],
     emoji: '🏅',
-    outline: ['How did they start?', 'How have they changed?', 'What are the controversies?'],
+    outline: [
+      'How did they start?',
+      'How have they changed?',
+      'What are the controversies?',
+    ],
   ),
   PracticeTopic(
     id: 'football-africa',
@@ -1073,7 +1561,11 @@ const moreTopics = [
     prompt: 'Find out about the players who led the way.',
     categories: ['⚽ Sport', '🌱 Africa'],
     emoji: '⚽',
-    outline: ['Who were the pioneers?', 'Why do clubs recruit in Africa?', 'What are the problems?'],
+    outline: [
+      'Who were the pioneers?',
+      'Why do clubs recruit in Africa?',
+      'What are the problems?',
+    ],
   ),
   PracticeTopic(
     id: 'marathon-kenya',
@@ -1081,7 +1573,11 @@ const moreTopics = [
     prompt: 'Find out what explains their success.',
     categories: ['⚽ Sport', '🌱 Africa'],
     emoji: '🏃‍♂️',
-    outline: ['How dominant are they?', 'What explains it?', 'What do scientists say?'],
+    outline: [
+      'How dominant are they?',
+      'What explains it?',
+      'What do scientists say?',
+    ],
   ),
   PracticeTopic(
     id: 'doping',
@@ -1089,7 +1585,11 @@ const moreTopics = [
     prompt: 'Find out how athletes cheat and how they are caught.',
     categories: ['⚽ Sport', '🩺 Health'],
     emoji: '💉',
-    outline: ['What is doping?', 'How are athletes tested?', 'Why is it hard to stop?'],
+    outline: [
+      'What is doping?',
+      'How are athletes tested?',
+      'Why is it hard to stop?',
+    ],
   ),
   PracticeTopic(
     id: 'sports-data',
@@ -1097,7 +1597,11 @@ const moreTopics = [
     prompt: 'Find out how teams use statistics to win.',
     categories: ['⚽ Sport', '💻 Technology'],
     emoji: '📊',
-    outline: ['What data is collected?', 'How do teams use it?', 'What changed?'],
+    outline: [
+      'What data is collected?',
+      'How do teams use it?',
+      'What changed?',
+    ],
   ),
   PracticeTopic(
     id: 'womens-football',
@@ -1105,7 +1609,11 @@ const moreTopics = [
     prompt: "Find out how the women's game developed and what it still faces.",
     categories: ['⚽ Sport', '👥 Society'],
     emoji: '⚽',
-    outline: ['What is its history?', 'How has it grown?', 'What does it still face?'],
+    outline: [
+      'What is its history?',
+      'How has it grown?',
+      'What does it still face?',
+    ],
   ),
   PracticeTopic(
     id: 'fermentation',
@@ -1113,7 +1621,11 @@ const moreTopics = [
     prompt: 'Find out what microbes do to food.',
     categories: ['🍲 Food', '🔬 Science'],
     emoji: '🧀',
-    outline: ['What is fermentation?', 'What foods use it?', 'Is it good for us?'],
+    outline: [
+      'What is fermentation?',
+      'What foods use it?',
+      'Is it good for us?',
+    ],
   ),
   PracticeTopic(
     id: 'jollof-rice',
@@ -1121,7 +1633,11 @@ const moreTopics = [
     prompt: 'Find out where the dish comes from and why the rivalry is famous.',
     categories: ['🍲 Food', '🌱 Africa'],
     emoji: '🍛',
-    outline: ['Where does it come from?', 'How do recipes differ?', 'Why the rivalry?'],
+    outline: [
+      'Where does it come from?',
+      'How do recipes differ?',
+      'Why the rivalry?',
+    ],
   ),
   PracticeTopic(
     id: 'food-waste',
@@ -1145,7 +1661,11 @@ const moreTopics = [
     prompt: 'Find out why spices were worth so much.',
     categories: ['🍲 Food', '🏛️ History'],
     emoji: '🌶️',
-    outline: ['Which spices were traded?', 'Why were they so valuable?', 'What did the trade change?'],
+    outline: [
+      'Which spices were traded?',
+      'Why were they so valuable?',
+      'What did the trade change?',
+    ],
   ),
   PracticeTopic(
     id: 'cassava',
@@ -1153,7 +1673,11 @@ const moreTopics = [
     prompt: 'Find out about the crop and its challenges.',
     categories: ['🍲 Food', '🌱 Africa'],
     emoji: '🥔',
-    outline: ['Where does it grow?', 'Why is it so important?', 'What threatens it?'],
+    outline: [
+      'Where does it grow?',
+      'Why is it so important?',
+      'What threatens it?',
+    ],
   ),
   PracticeTopic(
     id: 'mediterranean-diet',
@@ -1169,7 +1693,11 @@ const moreTopics = [
     prompt: 'Find out how it spread and what that means.',
     categories: ['🗣️ Language', '🏛️ History'],
     emoji: '🌍',
-    outline: ['How did it spread?', 'Who speaks it today?', 'What does it mean for other languages?'],
+    outline: [
+      'How did it spread?',
+      'Who speaks it today?',
+      'What does it mean for other languages?',
+    ],
   ),
   PracticeTopic(
     id: 'dying-languages',
@@ -1177,7 +1705,11 @@ const moreTopics = [
     prompt: 'Find out how many are endangered and how some are revived.',
     categories: ['🗣️ Language', '👥 Society'],
     emoji: '🕯️',
-    outline: ['How many are endangered?', 'Why do they disappear?', 'How can they be revived?'],
+    outline: [
+      'How many are endangered?',
+      'Why do they disappear?',
+      'How can they be revived?',
+    ],
   ),
   PracticeTopic(
     id: 'wolof',
@@ -1185,7 +1717,11 @@ const moreTopics = [
     prompt: 'Find out where it is spoken and how it borrows words.',
     categories: ['🗣️ Language', '🌱 Africa'],
     emoji: '💬',
-    outline: ['Where is Wolof spoken?', 'Why did it spread?', 'What words did it borrow?'],
+    outline: [
+      'Where is Wolof spoken?',
+      'Why did it spread?',
+      'What words did it borrow?',
+    ],
   ),
   PracticeTopic(
     id: 'emoji-language',
@@ -1193,7 +1729,11 @@ const moreTopics = [
     prompt: 'Find out what linguists say about emoji.',
     categories: ['🗣️ Language', '💻 Technology'],
     emoji: '😀',
-    outline: ['How are emoji used?', 'Are they a language?', 'Do they mean the same everywhere?'],
+    outline: [
+      'How are emoji used?',
+      'Are they a language?',
+      'Do they mean the same everywhere?',
+    ],
   ),
   PracticeTopic(
     id: 'bilingual-brain',
@@ -1201,7 +1741,11 @@ const moreTopics = [
     prompt: 'Find out what research shows about speaking two languages.',
     categories: ['🗣️ Language', '🧠 Psychology'],
     emoji: '🧠',
-    outline: ['What changes in the brain?', 'What are the benefits?', 'What are the myths?'],
+    outline: [
+      'What changes in the brain?',
+      'What are the benefits?',
+      'What are the myths?',
+    ],
   ),
   PracticeTopic(
     id: 'sign-languages',
@@ -1209,7 +1753,11 @@ const moreTopics = [
     prompt: 'Find out why they are full languages and differ by country.',
     categories: ['🗣️ Language', '👥 Society'],
     emoji: '🤟',
-    outline: ['Are they universal?', 'How do they work?', 'How are they recognised?'],
+    outline: [
+      'Are they universal?',
+      'How do they work?',
+      'How are they recognised?',
+    ],
   ),
   PracticeTopic(
     id: 'pidgin',
@@ -1217,6 +1765,10 @@ const moreTopics = [
     prompt: 'Find out where it comes from and who speaks it.',
     categories: ['🗣️ Language', '🌱 Africa'],
     emoji: '🗨️',
-    outline: ['Where does it come from?', 'Who speaks it?', 'How is it used in media?'],
+    outline: [
+      'Where does it come from?',
+      'Who speaks it?',
+      'How is it used in media?',
+    ],
   ),
 ];

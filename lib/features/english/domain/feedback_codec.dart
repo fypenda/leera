@@ -38,7 +38,9 @@ SessionFeedback decodeFeedback(Object? json) {
       recurringMistakesSeen: _strings(map, 'recurringMistakesSeen'),
     );
   } on ArgumentError catch (e) {
-    throw FormatException('The feedback breaks a rule: ${e.name ?? e.message}.');
+    throw FormatException(
+      'The feedback breaks a rule: ${e.name ?? e.message}.',
+    );
   }
 }
 

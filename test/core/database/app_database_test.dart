@@ -95,28 +95,34 @@ void main() {
       (3, ['app_settings', 'word_triage']),
       (4, ['word_triage']),
     ]) {
-      test('a version $version file is brought up and keeps its data', () async {
-        // A file at that version: the current schema without the tables
-        // added since.
-        final current = AppDatabase(NativeDatabase(file));
-        await _createScratchTable(current);
-        await _insertNote(current, 'kept');
-        for (final table in dropped) {
-          await current.customStatement('DROP TABLE $table');
-        }
-        await current.customStatement('PRAGMA user_version = $version');
-        await current.close();
+      test(
+        'a version $version file is brought up and keeps its data',
+        () async {
+          // A file at that version: the current schema without the tables
+          // added since.
+          final current = AppDatabase(NativeDatabase(file));
+          await _createScratchTable(current);
+          await _insertNote(current, 'kept');
+          for (final table in dropped) {
+            await current.customStatement('DROP TABLE $table');
+          }
+          await current.customStatement('PRAGMA user_version = $version');
+          await current.close();
 
-        final migrated = AppDatabase(NativeDatabase(file));
-        addTearDown(migrated.close);
+          final migrated = AppDatabase(NativeDatabase(file));
+          addTearDown(migrated.close);
 
-        expect(await _readNotes(migrated), ['kept']);
-        expect(await _pragma(migrated, 'user_version'), 5);
-        expect(await migrated.select(migrated.wordReviews).get(), isEmpty);
-        expect(await migrated.select(migrated.preferredThemes).get(), isEmpty);
-        expect(await migrated.select(migrated.appSettings).get(), isEmpty);
-        expect(await migrated.select(migrated.wordTriage).get(), isEmpty);
-      });
+          expect(await _readNotes(migrated), ['kept']);
+          expect(await _pragma(migrated, 'user_version'), 5);
+          expect(await migrated.select(migrated.wordReviews).get(), isEmpty);
+          expect(
+            await migrated.select(migrated.preferredThemes).get(),
+            isEmpty,
+          );
+          expect(await migrated.select(migrated.appSettings).get(), isEmpty);
+          expect(await migrated.select(migrated.wordTriage).get(), isEmpty);
+        },
+      );
     }
 
     test(

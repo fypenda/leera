@@ -17,6 +17,7 @@ import '../data/practice_session_repository_provider.dart';
 import '../data/topic_catalog.dart';
 import '../domain/practice_session.dart';
 import '../domain/practice_session_repository.dart';
+import '../domain/practice_topic.dart';
 import '../domain/rewards.dart';
 import '../domain/restitution_format.dart';
 import '../english_routes.dart';
@@ -117,19 +118,14 @@ class _ResearchState extends ConsumerState<_Research> {
     }
   }
 
-  Future<void> _anotherTopic() => _run(
-    () {
-      Haptics.light();
-      return ref.read(practiceSessionActionsProvider).reroll(widget.session);
-    },
-    'Another topic could not be drawn.',
-  );
+  Future<void> _anotherTopic() => _run(() {
+    Haptics.light();
+    return ref.read(practiceSessionActionsProvider).reroll(widget.session);
+  }, 'Another topic could not be drawn.');
 
   /// Another roll after the free one, for gems.
   Future<void> _anotherTopicPaid() => _run(() async {
-    final paid = await ref
-        .read(rewardActionsProvider)
-        .spend(GemPrices.reroll);
+    final paid = await ref.read(rewardActionsProvider).spend(GemPrices.reroll);
     if (!paid) {
       _say('You need ${GemPrices.reroll} gems for another roll.');
       return;
@@ -173,127 +169,135 @@ class _ResearchState extends ConsumerState<_Research> {
         backgroundColor: AppColors.highlight,
         body: Stack(
           children: [
-          const Positioned.fill(child: _RevealBackdrop()),
-          SafeArea(
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: Column(
-                children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.xl,
-                        AppSpacing.md,
-                        AppSpacing.xl,
-                        AppSpacing.xl,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Row(
+            const Positioned.fill(child: _RevealBackdrop()),
+            SafeArea(
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 560),
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.fromLTRB(
+                            AppSpacing.xl,
+                            AppSpacing.md,
+                            AppSpacing.xl,
+                            AppSpacing.xl,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              RoundIconButton(
-                                key: const ValueKey('session-leave'),
-                                icon: Icons.chevron_left_rounded,
-                                label: 'Back to Today',
-                                onTap: leave,
+                              Row(
+                                children: [
+                                  RoundIconButton(
+                                    key: const ValueKey('session-leave'),
+                                    icon: Icons.chevron_left_rounded,
+                                    label: 'Back to Today',
+                                    onTap: leave,
+                                  ),
+                                  const Expanded(
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Illustration(
+                                          challengeDie,
+                                          width: 28,
+                                          height: 28,
+                                        ),
+                                        SizedBox(width: AppSpacing.sm),
+                                        Text(
+                                          'The dice picked…',
+                                          style: TextStyle(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w800,
+                                            color: AppColors.ink,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const SizedBox(width: 44),
+                                ],
                               ),
-                              const Expanded(
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Illustration(
-                                      challengeDie,
-                                      width: 28,
-                                      height: 28,
-                                    ),
-                                    SizedBox(width: AppSpacing.sm),
-                                    Text(
-                                      'The dice picked…',
-                                      style: TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w800,
-                                        color: AppColors.ink,
-                                      ),
-                                    ),
-                                  ],
+                              const SizedBox(height: AppSpacing.lg + 2),
+                              // Flips in on arrival, and again for another topic.
+                              FlipIn(
+                                key: ValueKey('flip-${topic.id}'),
+                                child: _TopicCard(
+                                  title: topic.title,
+                                  prompt: topic.prompt,
+                                  categories: topic.categories,
                                 ),
                               ),
-                              const SizedBox(width: 44),
+                              const SizedBox(height: AppSpacing.lg + 2),
+                              RiseIn(
+                                key: ValueKey('format-${topic.id}'),
+                                delay: const Duration(milliseconds: 450),
+                                child: _FormatRow(format: session.format),
+                              ),
+                              const SizedBox(height: AppSpacing.md),
+                              // Another roll: free once, then for gems.
+                              if (session.canReroll)
+                                _RerollButton(
+                                  buttonKey: const ValueKey('another-topic'),
+                                  label: 'Re-roll · 1 free',
+                                  onTap: _busy ? null : _anotherTopic,
+                                )
+                              else if (session.canRerollPaid)
+                                _RerollButton(
+                                  buttonKey: const ValueKey(
+                                    'another-topic-paid',
+                                  ),
+                                  label: 'Re-roll · ${GemPrices.reroll} gems',
+                                  onTap: _busy || gems < GemPrices.reroll
+                                      ? null
+                                      : _anotherTopicPaid,
+                                ),
+                              const SizedBox(height: AppSpacing.lg + 2),
+                              _NotesCard(
+                                controller: _notes,
+                                onChanged: _notesChanged,
+                              ),
+                              const SizedBox(height: AppSpacing.lg + 2),
+                              Container(
+                                padding: const EdgeInsets.fromLTRB(
+                                  16,
+                                  14,
+                                  16,
+                                  14,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.surface,
+                                  borderRadius: BorderRadius.circular(22),
+                                  boxShadow: AppShadows.card,
+                                ),
+                                child: _ResearchTimer(elapsed: elapsed),
+                              ),
                             ],
                           ),
-                          const SizedBox(height: AppSpacing.lg + 2),
-                          // Flips in on arrival, and again for another topic.
-                          FlipIn(
-                            key: ValueKey('flip-${topic.id}'),
-                            child: _TopicCard(
-                              title: topic.title,
-                              prompt: topic.prompt,
-                              categories: topic.categories,
-                            ),
-                          ),
-                          const SizedBox(height: AppSpacing.lg + 2),
-                          RiseIn(
-                            key: ValueKey('format-${topic.id}'),
-                            delay: const Duration(milliseconds: 450),
-                            child: _FormatRow(format: session.format),
-                          ),
-                          const SizedBox(height: AppSpacing.md),
-                          // Another roll: free once, then for gems.
-                          if (session.canReroll)
-                            _RerollButton(
-                              buttonKey: const ValueKey('another-topic'),
-                              label: 'Re-roll · 1 free',
-                              onTap: _busy ? null : _anotherTopic,
-                            )
-                          else if (session.canRerollPaid)
-                            _RerollButton(
-                              buttonKey: const ValueKey('another-topic-paid'),
-                              label: 'Re-roll · ${GemPrices.reroll} gems',
-                              onTap: _busy || gems < GemPrices.reroll
-                                  ? null
-                                  : _anotherTopicPaid,
-                            ),
-                          const SizedBox(height: AppSpacing.lg + 2),
-                          _NotesCard(
-                            controller: _notes,
-                            onChanged: _notesChanged,
-                          ),
-                          const SizedBox(height: AppSpacing.lg + 2),
-                          Container(
-                            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-                            decoration: BoxDecoration(
-                              color: AppColors.surface,
-                              borderRadius: BorderRadius.circular(22),
-                              boxShadow: AppShadows.card,
-                            ),
-                            child: _ResearchTimer(elapsed: elapsed),
-                          ),
-                        ],
+                        ),
                       ),
-                    ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          AppSpacing.xl,
+                          AppSpacing.sm,
+                          AppSpacing.xl,
+                          AppSpacing.lg,
+                        ),
+                        child: BottomActionButton(
+                          buttonKey: const ValueKey('done-researching'),
+                          label: "I'm ready, let's explain",
+                          icon: Icons.arrow_forward_rounded,
+                          onTap: _busy ? null : _doneResearching,
+                        ),
+                      ),
+                    ],
                   ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.xl,
-                      AppSpacing.sm,
-                      AppSpacing.xl,
-                      AppSpacing.lg,
-                    ),
-                    child: BottomActionButton(
-                      buttonKey: const ValueKey('done-researching'),
-                      label: "I'm ready, let's explain",
-                      icon: Icons.arrow_forward_rounded,
-                      onTap: _busy ? null : _doneResearching,
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
-          ),
-        ),
           ],
         ),
       ),

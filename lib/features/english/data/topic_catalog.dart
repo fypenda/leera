@@ -66,7 +66,8 @@ const _firstTopics = [
   PracticeTopic(
     id: 'search-engines',
     title: 'How a search engine ranks pages',
-    prompt: 'Find out how pages are found, indexed and ordered when you search.',
+    prompt:
+        'Find out how pages are found, indexed and ordered when you search.',
     categories: ['💻 Technology'],
     emoji: '🔎',
     outline: [

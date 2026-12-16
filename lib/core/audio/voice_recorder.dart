@@ -91,8 +91,9 @@ class PluginVoiceRecorder implements VoiceRecorder {
   }
 
   @override
-  Stream<RecordingProgress> get progress =>
-      _recorder.onAmplitudeChanged(_tick).map(
+  Stream<RecordingProgress> get progress => _recorder
+      .onAmplitudeChanged(_tick)
+      .map(
         (amplitude) => (
           elapsed: _elapsed.elapsed,
           // dBFS, from about -60 (silence) to 0 (as loud as it gets).

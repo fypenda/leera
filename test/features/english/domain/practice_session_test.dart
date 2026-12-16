@@ -68,7 +68,10 @@ void main() {
       final noted = session.withNotes('Opened in 1869', _later);
       expect(noted.notes, 'Opened in 1869');
       expect(noted.updatedAt, _later);
-      expect(identical(noted.withNotes('Opened in 1869', _later), noted), isTrue);
+      expect(
+        identical(noted.withNotes('Opened in 1869', _later), noted),
+        isTrue,
+      );
     });
 
     test('can no longer change once the session is completed', () {
@@ -126,14 +129,8 @@ void main() {
     });
 
     test('a blank or spoken presentation keeps no text', () {
-      expect(
-        _researching().completedWith(null, _later).presentation,
-        isNull,
-      );
-      expect(
-        _researching().completedWith('   ', _later).presentation,
-        isNull,
-      );
+      expect(_researching().completedWith(null, _later).presentation, isNull);
+      expect(_researching().completedWith('   ', _later).presentation, isNull);
     });
   });
 }

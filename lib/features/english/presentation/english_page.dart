@@ -67,7 +67,9 @@ class EnglishPage extends ConsumerWidget {
                   // Keeps the streak with a freeze, on a day just missed.
                   const FreezeKeeper(),
                   _Header(
-                    date: formatLongDate(DateTime(today.year, today.month, today.day)),
+                    date: formatLongDate(
+                      DateTime(today.year, today.month, today.day),
+                    ),
                     greeting: _greeting(hour),
                     onOpenAccount: () => context.pushNamed(accountRouteName),
                   ),
@@ -141,7 +143,9 @@ class EnglishPage extends ConsumerWidget {
                       ),
                       const SizedBox(width: AppSpacing.md),
                       Expanded(
-                        child: _WordsTile(words: history?.vocabulary.length ?? 0),
+                        child: _WordsTile(
+                          words: history?.vocabulary.length ?? 0,
+                        ),
                       ),
                     ],
                   ),
@@ -391,11 +395,7 @@ class _PlanLine extends StatelessWidget {
 }
 
 class _Day extends StatelessWidget {
-  const _Day({
-    required this.letter,
-    required this.done,
-    required this.isToday,
-  });
+  const _Day({required this.letter, required this.done, required this.isToday});
 
   final String letter;
   final bool done;
@@ -476,7 +476,16 @@ class _LevelTile extends StatelessWidget {
           ? const Text('Level')
           : Row(
               key: const ValueKey('english-level'),
-              children: [const Text('Level '), Text(level)],
+              children: [
+                const Text('Level '),
+                Flexible(
+                  child: Text(
+                    level,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
             ),
       subtitle: level == null
           ? 'Estimated after your first correction'
@@ -668,7 +677,9 @@ class PracticeSessionTile extends ConsumerWidget {
                 child: Icon(
                   spoken ? Icons.mic_none_rounded : Icons.edit_outlined,
                   size: 20,
-                  color: spoken ? AppColors.coralStrong : AppColors.accentStrong,
+                  color: spoken
+                      ? AppColors.coralStrong
+                      : AppColors.accentStrong,
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
@@ -691,7 +702,10 @@ class PracticeSessionTile extends ConsumerWidget {
                         if (recording != null)
                           formatRecordingLength(recording.duration),
                         if (finished != null)
-                          formatRelativeDay(CalendarDate.ofLocal(finished), today),
+                          formatRelativeDay(
+                            CalendarDate.ofLocal(finished),
+                            today,
+                          ),
                       ].join(' · '),
                       style: textTheme.bodySmall?.copyWith(fontSize: 12),
                     ),

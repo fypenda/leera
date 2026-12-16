@@ -11,8 +11,8 @@ import 'pump_app.dart';
 /// The app opens on it; this is for coming back to it after a test has
 /// changed something behind its back (in the database, say).
 Future<void> openEnglishHome(WidgetTester tester) async {
-  ProviderScope.containerOf(
-    tester.element(find.byType(EnglishApp)),
-  ).read(routerProvider).goNamed(englishRouteName);
+  ProviderScope.containerOf(tester.element(find.byType(EnglishApp)))
+      .read(routerProvider)
+      .goNamed(englishRouteName);
   await settle(tester);
 }

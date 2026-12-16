@@ -3,16 +3,37 @@ import 'package:leera/core/time/calendar_date.dart';
 import 'package:leera/features/english/data/idiom_bank.dart';
 import 'package:leera/features/english/domain/idiom.dart';
 
-const _a = Idiom(id: 'a', level: 'B1', expression: 'a', meaning: '', example: '');
-const _b = Idiom(id: 'b', level: 'B1', expression: 'b', meaning: '', example: '');
-const _c = Idiom(id: 'c', level: 'B1', expression: 'c', meaning: '', example: '');
+const _a = Idiom(
+  id: 'a',
+  level: 'B1',
+  expression: 'a',
+  meaning: '',
+  example: '',
+);
+const _b = Idiom(
+  id: 'b',
+  level: 'B1',
+  expression: 'b',
+  meaning: '',
+  example: '',
+);
+const _c = Idiom(
+  id: 'c',
+  level: 'B1',
+  expression: 'c',
+  meaning: '',
+  example: '',
+);
 
 void main() {
   final today = CalendarDate(2026, 11, 13);
 
   test('the bank has distinct, complete expressions', () {
     expect(idiomBank.length, greaterThanOrEqualTo(100));
-    expect(idiomBank.map((idiom) => idiom.id).toSet(), hasLength(idiomBank.length));
+    expect(
+      idiomBank.map((idiom) => idiom.id).toSet(),
+      hasLength(idiomBank.length),
+    );
     for (final idiom in idiomBank) {
       expect(idiom.meaning, isNotEmpty, reason: idiom.id);
       expect(idiom.example, isNotEmpty, reason: idiom.id);
@@ -35,17 +56,20 @@ void main() {
     expect(parseGifts('garbage,2026-02-30:a:1,2026-11-12::0'), isEmpty);
   });
 
-  test("today's expression is the one given today, or the next never given", () {
-    const bank = [_a, _b, _c];
-    expect(idiomOfTheDay(bank, const {}, today), _a);
+  test(
+    "today's expression is the one given today, or the next never given",
+    () {
+      const bank = [_a, _b, _c];
+      expect(idiomOfTheDay(bank, const {}, today), _a);
 
-    final yesterday = today.addDays(-1);
-    final gifts = {yesterday: IdiomGift(day: yesterday, idiomId: 'a')};
-    expect(idiomOfTheDay(bank, gifts, today), _b);
+      final yesterday = today.addDays(-1);
+      final gifts = {yesterday: IdiomGift(day: yesterday, idiomId: 'a')};
+      expect(idiomOfTheDay(bank, gifts, today), _b);
 
-    gifts[today] = IdiomGift(day: today, idiomId: 'c');
-    expect(idiomOfTheDay(bank, gifts, today), _c);
-  });
+      gifts[today] = IdiomGift(day: today, idiomId: 'c');
+      expect(idiomOfTheDay(bank, gifts, today), _c);
+    },
+  );
 
   test('once all were given, the oldest comes back', () {
     const bank = [_a, _b];

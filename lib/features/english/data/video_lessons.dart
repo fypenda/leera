@@ -253,7 +253,8 @@ const videoLessons = [
   VideoLesson(
     id: 'good-life',
     youtubeId: '8KkKuTCFvzI',
-    title: 'What makes a good life? Lessons from the longest study on '
+    title:
+        'What makes a good life? Lessons from the longest study on '
         'happiness',
     speaker: 'Robert Waldinger',
     minutes: 13,
