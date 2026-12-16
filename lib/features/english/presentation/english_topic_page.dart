@@ -207,13 +207,17 @@ class _ResearchState extends ConsumerState<_Research> {
                                           height: 28,
                                         ),
                                         SizedBox(width: AppSpacing.sm),
-                                        Text(
+                                        Flexible(
+                                          child: Text(
                                           'The dice picked…',
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
                                             fontSize: 15,
                                             fontWeight: FontWeight.w800,
                                             color: AppColors.ink,
                                           ),
+                                        ),
                                         ),
                                       ],
                                     ),
@@ -482,12 +486,14 @@ class _TopicCard extends StatelessWidget {
                       color: AppColors.textMuted,
                     ),
                     const SizedBox(width: 6),
-                    Text(
-                      '${researchTime.inMinutes} min research · then explain it',
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textMuted,
+                    Expanded(
+                      child: Text(
+                        '${researchTime.inMinutes} min research · then explain it',
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textMuted,
+                        ),
                       ),
                     ),
                   ],
@@ -549,16 +555,24 @@ class _FormatRow extends StatelessWidget {
     ),
     child: Row(
       children: [
-        Text(
-          "The dice says you'll",
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
-            color: AppColors.surface,
+        // Both shrink on narrow screens and large text, rather than
+        // pushing the row off the edge.
+        Flexible(
+          flex: 2,
+          child: Text(
+            "The dice says you'll",
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: AppColors.surface,
+            ),
           ),
         ),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
+          flex: 3,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
             decoration: BoxDecoration(

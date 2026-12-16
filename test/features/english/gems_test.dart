@@ -43,9 +43,10 @@ void main() {
 
     await _tap(tester, _key('home-gems'));
     expect(find.text('150 gems'), findsOneWidget);
-    await _tap(tester, _key('buy-freeze'));
-
-    expect(find.text('50 gems'), findsOneWidget);
+    await tester.tap(_key('buy-freeze'));
+    // Buying reads and writes the settings a few times: wait for the new
+    // balance rather than a single turn.
+    await pumpUntil(tester, find.text('50 gems'));
     expect(
       await runInApp(
         tester,

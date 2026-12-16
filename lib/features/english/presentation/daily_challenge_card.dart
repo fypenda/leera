@@ -92,7 +92,9 @@ class _DailyChallengeCardState extends State<DailyChallengeCard> {
 
     return Container(
       key: const ValueKey('daily-challenge'),
-      height: 236,
+      // At least the scene's height; taller when the text needs it (larger
+      // text sizes), rather than overflowing.
+      constraints: const BoxConstraints(minHeight: 236),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: const Color(0xFF17505A),
@@ -118,6 +120,7 @@ class _DailyChallengeCardState extends State<DailyChallengeCard> {
           Padding(
             padding: const EdgeInsets.all(22),
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
@@ -143,7 +146,7 @@ class _DailyChallengeCardState extends State<DailyChallengeCard> {
                     ),
                   ),
                 ),
-                const Spacer(),
+                const SizedBox(height: 34),
                 _RollButton(
                   label: continuing
                       ? 'Continue my session'
@@ -205,12 +208,16 @@ class _RollButtonState extends State<_RollButton> {
           children: [
             const Icon(Icons.casino_outlined, size: 20, color: AppColors.ink),
             const SizedBox(width: 8),
-            Text(
-              widget.label,
-              style: const TextStyle(
+            Flexible(
+              child: Text(
+                widget.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w800,
-                color: AppColors.ink,
+                  color: AppColors.ink,
+                ),
               ),
             ),
           ],

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_theme.dart';
+import '../../../app/theme/illustrations.dart';
 import '../../../core/common/widgets/edge_swipe_back.dart';
 import '../application/english_sessions.dart';
 import '../data/topic_catalog.dart';
@@ -35,7 +36,6 @@ class ExploreThemePage extends ConsumerWidget {
           in ref.watch(practiceStatsProvider).value?.completed ?? const [])
         session.topicId,
     };
-    final style = themeStyle(theme);
 
     return EdgeSwipeBack(
       onBack: () => _leave(context),
@@ -68,17 +68,19 @@ class ExploreThemePage extends ConsumerWidget {
                     const SizedBox(height: AppSpacing.xl),
                     Row(
                       children: [
+                        // The theme's drawing, as on its Explore tile.
                         Container(
-                          width: 48,
-                          height: 48,
+                          width: 60,
+                          height: 60,
+                          alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: style.background,
-                            borderRadius: BorderRadius.circular(15),
+                            color: ThemeArt.background(theme),
+                            borderRadius: BorderRadius.circular(18),
                           ),
-                          child: Icon(
-                            style.icon,
-                            size: 24,
-                            color: style.foreground,
+                          child: Illustration(
+                            ThemeArt.svg(theme),
+                            width: 40,
+                            height: 40,
                           ),
                         ),
                         const SizedBox(width: AppSpacing.md),
